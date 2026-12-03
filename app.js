@@ -15,7 +15,7 @@ const strings = {
   confirmPassYes:['Yes, control in place','نعم، الضابط قائم'], confirmGapYes:['Yes, record the gap','نعم، سجّل الفجوة'], says:['says','يقول'], clarify:['Should I clarify?','هل أوضّح؟'], hideClarify:['Got it','فهمت'], preflight:['Pre-flight check','فحص ما قبل الإقلاع'], passLamp:['Control verified','الضابط مُتحقَّق منه'], gapLamp:['Gap flagged','تم رصد فجوة'], checkLine:['Check','الفحص'], fixLine:['Fix','المعالجة'],
   noGaps:['No active gaps recorded.','لا توجد فجوات نشطة مسجّلة.'],
   empty:['No checklist items to show.','لا توجد بنود لعرضها.'], 
-  hide:['Hide completed','إخفاء البنود المكتملة'], details:['Justification','المبرر'],
+  hide:['Hide completed','إخفاء البنود المكتملة'], doneBtn:['View completed items','عرض البنود المكتملة'], doneTitle:['Completed items','البنود المكتملة'], reopen:['Mark uncompleted','إعادة فتح البند'], noneDone:['Nothing is marked complete yet.','لا توجد بنود مكتملة بعد.'], milky:['Meh, even Milky would understand it','عادي، حتى ميلكي هتفهمها'], details:['Justification','المبرر'],
   example:['Clarification example','مثال توضيحي'], actions:['Action items','الإجراءات المطلوبة'],
   why:['Justification','المبرر'], standard:['Standard & Control','المعيار والضابط'],
   comment:['Comments','التعليقات'], result:['Audit result','نتيجة التدقيق'], goToItem:['Go to item','انتقل إلى البند'],
@@ -197,12 +197,13 @@ function resultBar(item) {
 let openSay = new Set();
 function sayBubble(item) {
   const who = auditors.find(person => person.key === item.auditor) || auditors[0];
-  if (!who || !String(localized(item.example) || '').trim()) return '';
+  if (!who) return '';
+  const said = String(localized(item.example) || '').trim() || t('milky');
   const open = openSay.has(item.id);
   return `<div class="say ${open ? 'open' : ''}"><button type="button" class="mini" data-action="say" data-id="${escape(item.id)}" aria-expanded="${open}" aria-label="${t('clarify')}">${person(who, false, '16 14 108 96')}</button>
     <span class="trail" aria-hidden="true"><i></i><i></i></span>
     <button type="button" class="say-text ask" data-action="say" data-id="${escape(item.id)}" aria-expanded="${open}">${t('clarify')}</button>
-    <div class="say-text full"><small>${localized(who.name)} ${t('says')}</small><span class="preserve">${localized(item.example)}</span>
+    <div class="say-text full"><small>${localized(who.name)} ${t('says')}</small><span class="preserve">${escape(said)}</span>
       <button type="button" class="say-close" data-action="say" data-id="${escape(item.id)}">${t('hideClarify')}</button></div></div>`;
 }
 
@@ -256,6 +257,15 @@ function showPlan() {
   const gaps = gapList(state.items);
   dialog(t('plan'), `<div class="dialog-content"><p class="muted">${t('order')}</p>
     ${gaps.map(gapCard).join('') || `<p class="muted">${t('noGaps')}</p>`}</div>`);
+}
+
+// Brief look at everything already marked done, with a way to take an item back out of that list.
+function showDone() {
+  const done = state.items.filter(item => item.outcome).sort(byPriority);
+  dialog(t('doneTitle'), `<div class="dialog-content done-list">${done.map(item => `<article class="done-row"><div class="row"><small><bdi>${escape(item.id)}</bdi></small>
+      <span class="tag done-${item.outcome}">${t(item.outcome === 'pass' ? 'passLamp' : 'gapLamp')}</span></div>
+      <p>${localized(item.question)}</p>
+      <button type="button" class="reopen" data-action="reopen" data-id="${escape(item.id)}">${t('reopen')}</button></article>`).join('') || `<p class="muted">${t('noneDone')}</p>`}</div>`, 'done');
 }
 
 function gapCard(item) {
@@ -469,7 +479,8 @@ function render() {
         <span class="arrow ${state.sort === 'asc' ? 'on' : ''}" title="${t('sortAsc')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V4M3.5 8 8 3l4.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <span class="lcd" aria-live="polite">&gt; ${t(state.sort === 'asc' ? 'sortAsc' : 'sortDesc')}</span></div>
       <div class="tool"><span class="tool-name">${t('hide')}</span><div class="sort-rig"><i class="lamp-dot ${state.hide ? 'on' : ''}"></i>
-        <button type="button" class="toggle ${state.hide ? 'up' : ''}" data-action="hide" role="switch" aria-checked="${state.hide}" aria-label="${t('hide')}"><i></i></button></div></div>
+        <button type="button" class="toggle ${state.hide ? 'up' : ''}" data-action="hide" role="switch" aria-checked="${state.hide}" aria-label="${t('hide')}"><i></i></button>
+        <button type="button" class="peek" data-action="done" aria-label="${t('doneBtn')}" title="${t('doneBtn')}"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>${items.filter(item => item.outcome).length}</b></button></div></div>
       <button type="button" class="notebook" data-action="plan"><svg viewBox="0 0 40 48" aria-hidden="true" focusable="false"><rect x="6" y="3" width="30" height="42" rx="3" fill="#1d4f91" stroke="#0a1a2e" stroke-width="2"/><rect x="11" y="9" width="21" height="14" rx="1.5" fill="#fdfaf0"/><path d="M14 14h15M14 18h10" stroke="#8a93a0" stroke-width="1.4"/><g fill="#d7dee8" stroke="#0a1a2e" stroke-width="1.2"><circle cx="6" cy="10" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="6" cy="28" r="2.4"/><circle cx="6" cy="37" r="2.4"/></g></svg>
         <span class="nb-text">${t('plan')}</span><span class="nb-count">${teamGaps.length}</span></button>
 </div></div>
@@ -627,6 +638,8 @@ document.addEventListener('click', event => {
     case 'menu': setMenu(!filterOpen); break;
     case 'auditor': state.auditor = id; animateCards = true; refocus = `button[data-action="auditor"][data-id="${id}"]`; save(); break;
     case 'plan': showPlan(); break;
+    case 'done': showDone(); break;
+    case 'reopen': item.outcome = undefined; flipId = item.id; save(); showDone(); break;
     case 'sort': state.sort = state.sort === 'asc' ? 'desc' : 'asc'; animateCards = true; refocus = 'button[data-action="sort"]'; save(); break;
     case 'hide': state.hide = !state.hide; refocus = 'button[data-action="hide"]'; save(); break;
     case 'tab': setView(id); break;
