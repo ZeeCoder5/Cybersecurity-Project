@@ -13,12 +13,12 @@
       "ar": "هل حددت مصر للطيران أنظمتها وبياناتها الحرجة، وقيّمت المخاطر السيبرانية عليها، وطبّقت ضوابط حماية بناءً على هذا التقييم؟"
     },
     "example": {
-      "en": "Take your baggage tracking system. Is it or any of its data considered critical? If so, has your team assessed the risk of losing access to the baggage records, and what safeguard is in place?",
-      "ar": "لنأخذ نظام تتبّع الأمتعة. هل يُعد النظام أو أي من بياناته حرجًا؟ إذا كان كذلك، فهل قيّم فريقكم خطر فقدان الوصول إلى سجلات الأمتعة، وما الضابط المطبّق لمواجهته؟"
+      "en": "Take your baggage tracking system, is it considered critical? If so, has your team assessed the various potential risks such as losing access to the baggage records? What safeguards do you have in place to protect it?",
+      "ar": "خذ نظام تتبع الأمتعة مثالًا: هل يُعد نظامًا حرجًا؟ وإن كان كذلك، فهل قيّم فريقكم المخاطر المحتملة المختلفة، مثل فقدان الوصول إلى سجلات الأمتعة؟ وما الضوابط التي وضعتموها لحمايته؟"
     },
     "why": {
-      "en": "A critical system or its data can be overlooked during risk assessment and left without appropriate protection.",
-      "ar": "قد يُغفل نظام حرج أو بياناته أثناء تقييم المخاطر فيُترك دون حماية مناسبة."
+      "en": "If a critical system is unidentified, it will be left unsecured leading to a potential compromise of integrity, confidentiality or availability.",
+      "ar": "إذا لم يُحدَّد النظام الحرج فسيبقى بلا حماية، مما قد يؤدي إلى المساس بسلامة البيانات أو سريتها أو إتاحتها."
     },
     "standard": {
       "name": {
@@ -40,12 +40,12 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Ask the client to pick one critical system. Check its inventory entry, the risks assessed for it, and evidence that a safeguard was implemented for one of those risks.",
-      "ar": "اطلب من العميل اختيار نظام حرج واحد. راجع بنده في سجل الأصول، والمخاطر التي جرى تقييمها له، ودليل تطبيق ضابط حماية لأحد هذه المخاطر."
+      "en": "Review EgyptAir's list of critical systems and data. Select one system and review its risk assessment. Check that it identifies what could go wrong and how that would affect operations. Ask the owner to show one safeguard linked to an identified risk.",
+      "ar": "راجع قائمة الأنظمة والبيانات الحرجة لدى مصر للطيران. اختر نظامًا واحدًا وراجع تقييم المخاطر الخاص به. تحقق من أنه يحدد ما قد يحدث من خلل وكيف سيؤثر ذلك على العمليات. اطلب من مالك النظام أن يعرض ضابط حماية واحدًا مرتبطًا بخطر تم تحديده."
     },
     "remedy": {
-      "en": "Update the inventory or risk assessment as needed. Assign an owner and due date for any missing safeguard.",
-      "ar": "حدّث سجل الأصول أو تقييم المخاطر عند الحاجة، وعيّن مسؤولًا وموعدًا نهائيًا لأي ضابط ناقص."
+      "en": "Identify any missing critical systems. Assess the threats and vulnerabilities for each system. Rate the risks by how likely a compromise is and how much disruption or loss it could cause. Address the highest risks first. Assign an owner to implement and test safeguards that reduce it.",
+      "ar": "حدد أي أنظمة حرجة مفقودة من القائمة. قيّم التهديدات ونقاط الضعف لكل نظام. صنّف المخاطر بحسب احتمال حدوث الاختراق وحجم التعطيل أو الخسارة الذي قد يسببه. عالج المخاطر الأعلى أولًا. كلّف مالكًا بتنفيذ ضوابط الحماية التي تقلل من المخاطر واختبارها."
     },
     "evidence": {
       "en": [
@@ -101,8 +101,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Request the cybersecurity risk management policy and review the documented criteria for selecting risk responses. Check whether all four options (accept, avoid, mitigate, transfer) are addressed, and review the risk registers for documented response decisions and approvals.",
-      "ar": "اطلب سياسة إدارة مخاطر الأمن السيبراني وراجع المعايير الموثّقة لاختيار الاستجابات للمخاطر. تحقق من أن الخيارات الأربعة (القبول والتجنب والتخفيف والنقل) مشمولة، وراجع سجلات المخاطر بحثًا عن قرارات الاستجابة الموثّقة واعتماداتها."
+      "en": "Request the cybersecurity risk management policy. Review documented criteria for selecting risk responses. Check whether the four risk response options are addressed. Review risk registers for documented response decisions and approvals.",
+      "ar": "اطلب سياسة إدارة مخاطر الأمن السيبراني. راجع المعايير الموثقة لاختيار الاستجابة للمخاطر. تحقق من أن خيارات الاستجابة الأربعة مشمولة. راجع سجلات المخاطر للتأكد من توثيق قرارات الاستجابة والموافقات عليها."
     },
     "evidence": {
       "en": [
@@ -117,7 +117,7 @@
       ]
     },
     "remedy": {
-      "en": "Establish clear criteria for selecting risk responses and define when each of the four options should be used. Assign approval responsibilities, then document and monitor risk response decisions.",
+      "en": "Establish clear criteria for selecting risk responses. Define when each of the four options should be used. Assign appropriate approval responsibilities. Document and monitor risk response decisions.",
       "ar": "ضع معايير واضحة لاختيار الاستجابات للمخاطر وحدّد متى يُستخدم كل خيار من الخيارات الأربعة. أسند مسؤوليات الاعتماد، ثم وثّق قرارات الاستجابة للمخاطر وتابعها."
     }
   },
@@ -166,8 +166,8 @@
     },
     "auditor": "fareed",
     "verify": {
-      "en": "Ask for the asset inventory and when it was last updated. Pick a few devices on site and check they are listed, and pick a few listed items and check they exist. Ask whether each asset has an owner.",
-      "ar": "اطلب سجل جرد الأصول وتاريخ آخر تحديث له. اختر بضعة أجهزة في الموقع وتحقق من وجودها في السجل، واختر بضعة بنود من السجل وتحقق من وجودها فعليًا. واسأل هل لكل أصل مالك."
+      "en": "Ask for the asset inventory and when it was last updated. Pick a few devices on site and check they are listed, and vice versa. Check that each asset has an owner.",
+      "ar": "اطلب سجل الأصول وتاريخ آخر تحديث له. اختر بعض الأجهزة في الموقع وتحقق من أنها مدرجة في السجل، وافعل العكس أيضًا. تحقق من أن لكل أصل مالكًا."
     },
     "evidence": {
       "en": [
@@ -200,12 +200,12 @@
       "ar": "هل تضع مصر للطيران إعدادات تهيئة آمنة لأجهزتها وبرمجياتها وأنظمتها وتحافظ عليها، بما في ذلك تعطيل الخدمات والمنافذ والميزات غير الضرورية؟"
     },
     "example": {
-      "en": "Suppose a server has a service enabled that EgyptAir does not actually need. Could it create an unnecessary entry point for attackers? Are there standard secure settings that ensure unnecessary services and features are disabled?",
+      "en": "Suppose a server has a service enabled that EgyptAir does not actually need. Could this service create an unnecessary entry point for attackers? or Are there standard secure settings that ensure unnecessary services and features are disabled?",
       "ar": "لنفترض أن في أحد الخوادم خدمة مفعّلة لا تحتاج إليها مصر للطيران فعليًا. هل يمكن أن تصبح نقطة دخول غير ضرورية للمهاجمين؟ وهل توجد إعدادات آمنة قياسية تضمن تعطيل الخدمات والميزات غير الضرورية؟"
     },
     "why": {
-      "en": "Setting secure baselines, checking existing systems against them, and correcting deviations needs coordination across many hardware and software environments. It is a planned organization-wide improvement that can be done within months.",
-      "ar": "يتطلب وضع خطوط أساس آمنة وفحص الأنظمة القائمة مقارنةً بها وتصحيح الانحرافات تنسيقًا عبر بيئات أجهزة وبرمجيات كثيرة. فهو تحسين مخطط على مستوى المؤسسة يمكن إنجازه خلال أشهر."
+      "en": "Establishing secure configuration baselines, assessing existing systems against them, and correcting deviations requires coordination across multiple hardware and software environments. This makes it a planned organization-wide improvement that can be implemented within months.",
+      "ar": "يتطلب وضع خطوط أساس للإعدادات الآمنة، وتقييم الأنظمة القائمة مقارنة بها، وتصحيح الانحرافات، تنسيقًا بين بيئات أجهزة وبرامج متعددة. وهذا يجعله تحسينًا مخططًا له على مستوى المؤسسة، ويمكن تنفيذه خلال أشهر."
     },
     "standard": {
       "name": {
@@ -231,8 +231,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Ask for the approved secure configuration baselines for servers, workstations, and other critical systems. Pick a sample of systems and compare their actual settings with the baselines. Ask whether deviations are documented, justified, and approved.",
-      "ar": "اطلب خطوط الأساس الآمنة المعتمدة للخوادم وأجهزة العمل والأنظمة الحرجة الأخرى. اختر عيّنة من الأنظمة وقارن إعداداتها الفعلية بخطوط الأساس. واسأل هل تُوثَّق الانحرافات وتُبرَّر وتُعتمد."
+      "en": "Ask for the approved secure configuration baselines used for servers, workstations, and other critical systems. Select a sample of systems and compare their actual configurations against the approved security baselines. Check whether deviations from approved configurations are documented, justified, and approved.",
+      "ar": "اطلب خطوط الأساس المعتمدة للإعدادات الآمنة المستخدمة للخوادم وأجهزة العمل وغيرها من الأنظمة الحرجة. اختر عينة من الأنظمة وقارن إعداداتها الفعلية بخطوط الأساس الأمنية المعتمدة. تحقق من أن الانحرافات عن الإعدادات المعتمدة موثقة ومبررة ومعتمدة."
     },
     "evidence": {
       "en": [
@@ -247,8 +247,8 @@
       ]
     },
     "remedy": {
-      "en": "If no baselines exist, create standard secure configurations for hardware and software. Disable or correct unnecessary services, ports, and insecure settings. If deviations are uncontrolled, set a process to document, approve, and review exceptions.",
-      "ar": "إذا لم توجد خطوط أساس، فأنشئ تهيئات آمنة قياسية للأجهزة والبرمجيات. عطّل أو صحّح الخدمات والمنافذ غير الضرورية والإعدادات غير الآمنة. وإذا كانت الانحرافات غير مضبوطة، فضع عملية لتوثيق الاستثناءات واعتمادها ومراجعتها."
+      "en": "The actions depend on the case. If secure configuration baselines do not exist, establish standard security configurations for the organization's hardware and software. If systems contain unnecessary services, ports, or insecure settings, disable or correct them. If configuration deviations are not controlled, establish a process to document, approve, and review exceptions.",
+      "ar": "تختلف الإجراءات بحسب الحالة. إذا لم تكن خطوط الأساس للإعدادات الآمنة موجودة، فضع إعدادات أمنية قياسية لأجهزة المؤسسة وبرامجها. وإذا كانت الأنظمة تحتوي على خدمات أو منافذ غير ضرورية أو إعدادات غير آمنة، فعطّلها أو صحّحها. وإذا لم تكن الانحرافات عن الإعدادات خاضعة للرقابة، فضع عملية لتوثيق الاستثناءات والموافقة عليها ومراجعتها."
     }
   },
   {
@@ -293,7 +293,7 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Check a sample of devices for active, up-to-date antivirus. Confirm that EDR monitors those devices and sends alerts to the security team. Ask the client to describe a past incident showing that IT can isolate a device and quarantine malware. Verify that unapproved software is blocked and security updates are installed.",
+      "en": "Check a sample of devices for active, up-to-date antivirus protection. Confirm that EDR monitors those devices and sends alerts to the security team. Ask client to describe a past incident showing that IT can isolate a device and quarantine malware. Verify that unapproved software is blocked from being installed and security updates are installed.",
       "ar": "افحص عيّنة من الأجهزة للتأكد من وجود برنامج مكافحة فيروسات مفعّل ومحدّث. وتأكد من أن نظام EDR يراقب تلك الأجهزة ويرسل تنبيهات إلى فريق الأمن. واطلب من العميل وصف حادث سابق يثبت قدرة فريق تقنية المعلومات على عزل جهاز واحتواء برمجية خبيثة. وتحقق من حجب البرمجيات غير المعتمدة ومن تثبيت التحديثات الأمنية."
     },
     "evidence": {
@@ -311,8 +311,8 @@
       ]
     },
     "remedy": {
-      "en": "Install antivirus on supported company devices with real-time protection and automatic updates. Deploy and configure EDR to monitor continuously and alert the security team on suspicious behavior. Restrict software installation to approved applications.",
-      "ar": "ثبّت برنامج مكافحة فيروسات على أجهزة الشركة المدعومة مع الحماية الفورية والتحديث التلقائي. وانشر نظام EDR وهيّئه للمراقبة المستمرة وتنبيه فريق الأمن عند رصد سلوك مشبوه. وقيّد تثبيت البرمجيات بالتطبيقات المعتمدة."
+      "en": "Install antivirus software on supported company devices. Enable real-time protection and automatic updates so the antivirus can detect and block malware. Deploy and configure Endpoint Detection and Response (EDR) on supported devices. Configure it to monitor activity continuously and alert the IT security team when it detects suspicious behavior. Restrict software installation to approved applications.",
+      "ar": "ثبّت برنامج مكافحة الفيروسات على أجهزة الشركة المدعومة. فعّل الحماية الفورية والتحديثات التلقائية ليتمكن البرنامج من اكتشاف البرمجيات الخبيثة وحجبها. انشر وهيّئ أداة الكشف والاستجابة على النقاط الطرفية (EDR) على الأجهزة المدعومة. اضبطها لتراقب النشاط باستمرار وتنبّه فريق أمن تقنية المعلومات عند اكتشاف سلوك مشبوه. اقصر تثبيت البرامج على التطبيقات المعتمدة."
     }
   },
   {
@@ -356,8 +356,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask whether USB and unused Ethernet ports on kiosks and gate PCs are physically blocked or logically disabled. Ask whether kiosks are bolted down and locked into single-app kiosk mode. Ask whether gate monitors use privacy filters and short auto-lock timeouts.",
-      "ar": "اسأل هل منافذ USB ومنافذ الإيثرنت غير المستخدمة في الأكشاك وحواسيب البوابات محجوبة ماديًا أو معطلة برمجيًا. اسأل هل الأكشاك مثبتة بالأرض ومقفلة في وضع التطبيق الواحد. اسأل هل تستخدم شاشات البوابات مرشحات خصوصية ومهلة قفل تلقائي قصيرة."
+      "en": "Ask the client whether USB and unused Ethernet ports on kiosks and gate PCs are physically blocked or logically disabled, whether kiosks are bolted down and locked into single-app kiosk mode, and whether gate monitors use privacy filters and short auto-lock timeouts. Inspect a sample of kiosks and gate terminals at the airport.",
+      "ar": "اسأل العميل عمّا إذا كانت منافذ USB ومنافذ Ethernet غير المستخدمة في الأكشاك وأجهزة البوابات محجوبة فعليًا أو معطلة منطقيًا، وهل الأكشاك مثبتة بإحكام ومقفلة على وضع التطبيق الواحد، وهل تستخدم شاشات البوابات مرشحات الخصوصية ومهلًا قصيرة للقفل التلقائي. افحص عينة من الأكشاك وأجهزة البوابات في المطار."
     },
     "evidence": {
       "en": [
@@ -416,8 +416,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask whether all EFBs are enrolled in a Mobile Device Management (MDM) platform. Ask whether app installation is restricted to an approved company store. Ask whether USB and file-sharing ports are locked down.",
-      "ar": "اسأل هل جميع أجهزة EFB مسجّلة في منصة إدارة الأجهزة المحمولة (MDM). اسأل هل يقتصر تثبيت التطبيقات على متجر معتمد للشركة. اسأل هل منافذ USB ومشاركة الملفات مقفلة."
+      "en": "Ask the client whether all Electronic Flight Bags are enrolled in a Mobile Device Management (MDM) platform, whether app installation is restricted to an approved company store, and whether USB and file-sharing ports are locked down. Request the MDM enrollment report and the approved app list.",
+      "ar": "اسأل العميل عمّا إذا كانت جميع حقائب الطيران الإلكترونية مسجلة في منصة إدارة الأجهزة المحمولة (MDM)، وهل تقتصر عملية تثبيت التطبيقات على متجر معتمد للشركة، وهل منافذ USB ومشاركة الملفات مقفلة. اطلب تقرير التسجيل في MDM وقائمة التطبيقات المعتمدة."
     },
     "evidence": {
       "en": [
@@ -517,8 +517,8 @@
       "ar": "لنفترض أن مصر للطيران استعانت بخبير أمن مستقل لاختبار موقع الحجز لديها. يجرّب الخبير طرقًا مختلفة لاختراق الموقع والوصول إلى معلومات يجب أن تبقى محمية. متى كانت آخر مرة أجرت فيها مصر للطيران هذا النوع من الاختبارات، وماذا حدث للثغرات التي اكتُشفت؟"
     },
     "why": {
-      "en": "Since such tests are not done frequently but annually, this is a regular security activity that should be planned and scheduled. Therefore, it takes time.",
-      "ar": "بما أن هذه الاختبارات لا تُجرى بتكرار عالٍ بل سنويًا، فهي نشاط أمني دوري ينبغي تخطيطه وجدولته، ولذلك يستغرق وقتًا."
+      "en": "Such tests are not done frequently, usually annually, which means this is a regular security activity that should be planned and scheduled. Therefore, it takes time.",
+      "ar": "هذه الاختبارات لا تُجرى بصورة متكررة، بل سنويًا، مما يعني أنها نشاط أمني دوري ينبغي التخطيط له وجدولته. لذلك يستغرق تنفيذه وقتًا."
     },
     "standard": {
       "name": {
@@ -544,8 +544,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Request the latest penetration testing report and confirm an independent tester performed it. Check which systems were tested, including the booking website and mobile app, so nothing critical was excluded. Review the weaknesses found, whether they were fixed and retested, and whether the test was approved and planned to avoid disrupting live systems.",
-      "ar": "اطلب أحدث تقرير لاختبار الاختراق وتأكد من أن جهة مستقلة نفّذته. تحقق من الأنظمة التي شملها الاختبار، ومنها موقع الحجز والتطبيق، حتى لا يُستثنى أي نظام حرج. راجع الثغرات المكتشفة وهل أُصلحت وأُعيد اختبارها، وهل اعتُمد الاختبار وخُطّط له بما لا يعطّل الأنظمة العاملة."
+      "en": "Request the latest penetration testing report and confirm that an independent tester performed the test. Check which systems were tested and whether important systems, such as the booking website and mobile app, were included, to ensure that nothing critical was excluded. Review the weaknesses found and check whether they were fixed. Check whether the fixes were tested again to confirm that the weaknesses were resolved. Check whether the test was approved and planned to avoid disrupting live systems.",
+      "ar": "اطلب أحدث تقرير لاختبار الاختراق وتأكد من أن جهة مستقلة أجرت الاختبار. تحقق من الأنظمة التي شملها الاختبار وهل أُدرجت الأنظمة المهمة، مثل موقع الحجز وتطبيق الجوال، وذلك لضمان عدم استبعاد أي شيء حرج. راجع نقاط الضعف المكتشفة وتحقق من إصلاحها. تحقق من إعادة اختبار الإصلاحات للتأكد من معالجة نقاط الضعف. تحقق من أن الاختبار كان معتمدًا ومخططًا له بحيث لا يعطل الأنظمة العاملة."
     },
     "evidence": {
       "en": [
@@ -562,8 +562,8 @@
       ]
     },
     "remedy": {
-      "en": "Arrange independent penetration testing of high-risk systems at least annually, based on their importance and risks. Approve rules of engagement before testing (scope, permitted activities, timing, contacts, and handling of unexpected disruption). Track every weakness with an owner and deadline, prioritize serious findings, and retest after fixes.",
-      "ar": "رتّب اختبار اختراق مستقلًا للأنظمة عالية الخطورة مرة سنويًا على الأقل بحسب أهميتها والمخاطر التي تواجهها. اعتمد قواعد الاشتباك قبل الاختبار (النطاق والأنشطة المسموحة والتوقيت وجهات الاتصال وآلية التعامل مع أي تعطّل غير متوقع). تتبّع كل ثغرة مع تحديد مسؤول وموعد نهائي، وأعطِ الأولوية للنتائج الخطيرة، وأعد الاختبار بعد الإصلاح."
+      "en": "Arrange independent penetration testing of high-risk systems at least annually, based on their importance and the risks they face. Define and approve rules of engagement before testing, including the testing scope, permitted activities, timing, responsible contacts, and procedures for handling unexpected disruptions. Track all identified weaknesses, assign responsible owners and deadlines, and prioritize serious findings for remediation. Retest identified weaknesses after fixes are implemented to confirm that they have been resolved.",
+      "ar": "رتّب إجراء اختبارات اختراق مستقلة للأنظمة عالية الخطورة مرة واحدة على الأقل سنويًا، بحسب أهميتها والمخاطر التي تواجهها. حدد قواعد الاشتباك واعتمدها قبل الاختبار، بما في ذلك نطاق الاختبار والأنشطة المسموح بها والتوقيت وجهات الاتصال المسؤولة وإجراءات التعامل مع أي تعطيل غير متوقع. تتبع جميع نقاط الضعف المكتشفة، وعيّن لكل منها مالكًا ومهلة، وأعطِ أولوية المعالجة للنتائج الخطيرة. أعد اختبار نقاط الضعف بعد تنفيذ الإصلاحات للتأكد من معالجتها."
     }
   },
   {
@@ -714,8 +714,8 @@
       "ar": "لنفترض أن أحد الموردين يشغّل نظام تتبّع الأمتعة لديكم. ما متطلبات الأمن السيبراني التي تضمّنونها عقده؟ على سبيل المثال، هل تحددون معيارًا يجب اتباعه أو تشترطون تشفير البيانات عند تخزينها أو مشاركتها؟"
     },
     "why": {
-      "en": "A delayed supplier alert can leave EgyptAir unaware that a critical system or its data may have been compromised, delaying investigation and containment.",
-      "ar": "قد يؤدي تأخر تنبيه المورد إلى بقاء مصر للطيران غير مدركة لاحتمال اختراق نظام حرج أو بياناته، مما يؤخر التحقيق والاحتواء."
+      "en": "A weakness in a supplier's systems could expose shared data or disrupt airline services, even when EgyptAir's own safeguards are working.",
+      "ar": "قد يعرّض الضعف في أنظمة المورد البيانات المشتركة للخطر أو يعطل خدمات الطيران، حتى عندما تكون ضوابط مصر للطيران نفسها فعّالة."
     },
     "standard": {
       "name": {
@@ -737,12 +737,12 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Ask the client to pick one supplier supporting a critical system. Check the contract or security agreement for what the supplier must report, who receives the notice, and when it is due. If there’s a gap. Add or clarify the reporting terms and confirm that both parties have current incident contact details.",
-      "ar": "اطلب من العميل اختيار مورد واحد يدعم نظامًا حرجًا. راجع العقد أو اتفاقية الأمان لمعرفة ما يجب على المورد الإبلاغ عنه، ومن يتلقى الإشعار، وموعد تقديمه."
+      "en": "Select one supplier that supports a critical airline system and check that its contract specifies cybersecurity safeguards related to the service it provides.",
+      "ar": "اختر موردًا واحدًا يدعم نظامًا حرجًا للطيران وتحقق من أن عقده ينص على ضوابط الأمن السيبراني المتعلقة بالخدمة التي يقدمها."
     },
     "remedy": {
-      "en": "placeholder text",
-      "ar": "نص مؤقت"
+      "en": "Define safeguards for each critical supplier and include them in the contract and specify what evidence the supplier must provide and how often. Assign an EgyptAir owner to review that evidence. If a safeguard is missing, agree on a correction deadline with the supplier and verify the fix before closing the issue.",
+      "ar": "حدد ضوابط الحماية لكل مورد حرج وضمّنها في العقد، وحدد الأدلة التي يجب أن يقدمها المورد ومدى تكرارها. كلّف مالكًا من مصر للطيران بمراجعة تلك الأدلة. وإذا كان أحد الضوابط مفقودًا، فاتفق مع المورد على مهلة للتصحيح وتحقق من الإصلاح قبل إغلاق المسألة."
     },
     "evidence": {
       "en": [
@@ -802,8 +802,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Request the third-party access termination procedure and review records of recently terminated supplier contracts. Check whether their system accounts, VPN access, and access cards were revoked, and that the removal was completed and documented.",
-      "ar": "اطلب إجراء إنهاء وصول الأطراف الخارجية وراجع سجلات عقود الموردين التي انتهت مؤخرًا. تحقق من إلغاء حسابات أنظمتهم ووصولهم عبر VPN وبطاقات دخولهم، ومن اكتمال الإلغاء وتوثيقه."
+      "en": "Request the third-party access termination procedure. Review records of recently terminated supplier contracts. Check whether their system accounts, VPN access, and access cards were revoked. Verify that access removal was completed and documented.",
+      "ar": "اطلب إجراء إنهاء وصول الأطراف الخارجية. راجع سجلات العقود التي أُنهيت مؤخرًا مع الموردين. تحقق من سحب حسابات أنظمتهم ووصولهم عبر VPN وبطاقات دخولهم. تحقق من إتمام إزالة الوصول وتوثيقها."
     },
     "evidence": {
       "en": [
@@ -818,8 +818,8 @@
       ]
     },
     "remedy": {
-      "en": "Establish a formal supplier offboarding procedure and revoke all supplier access when contracts end, including system accounts, remote access, credentials, and physical access. Keep records confirming the access was removed.",
-      "ar": "ضع إجراءً رسميًا لإنهاء علاقة الموردين وألغِ كل صلاحيات الوصول عند انتهاء العقود، بما فيها حسابات الأنظمة والوصول عن بُعد وبيانات الاعتماد والوصول المادي. احتفظ بسجلات تؤكد إزالة الصلاحيات."
+      "en": "Establish a formal supplier offboarding procedure. Revoke all supplier access when contracts end. Include system accounts, remote access, credentials, and physical access. Maintain records confirming access removal.",
+      "ar": "ضع إجراءً رسميًا لإنهاء تعامل الموردين. اسحب جميع صلاحيات الوصول الممنوحة للمورد عند انتهاء العقد، بما يشمل حسابات الأنظمة والوصول عن بُعد وبيانات الاعتماد والوصول المادي. احتفظ بسجلات تؤكد إزالة الوصول."
     }
   },
   {
@@ -867,8 +867,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Ask for the background check policy and check which employees it covers. Pick a sample of recently hired employees and contractors and check whether their checks were completed before access to important systems was given, including contractors hired through external companies.",
-      "ar": "اطلب سياسة التحري عن الخلفية وتحقق من الموظفين الذين تشملهم. اختر عيّنة من الموظفين والمتعاقدين المعيّنين مؤخرًا وتحقق من اكتمال التحري عنهم قبل منحهم الوصول إلى الأنظمة المهمة، بمن فيهم المتعاقدون عبر شركات خارجية."
+      "en": "Ask for the background check policy and check which employees it covers. Select a sample of recently hired employees and contractors and check whether their background checks were completed. Check whether background checks are completed before access to important systems is given. Check whether contractors hired through external companies are also included.",
+      "ar": "اطلب سياسة فحص الخلفية وتحقق من الموظفين الذين تشملهم. اختر عينة من الموظفين والمتعاقدين المعيّنين حديثًا وتحقق من إتمام فحوص الخلفية الخاصة بهم. تحقق من إتمام فحوص الخلفية قبل منح الوصول إلى الأنظمة المهمة. تحقق من أن المتعاقدين الذين تم توظيفهم عبر شركات خارجية مشمولون أيضًا."
     },
     "evidence": {
       "en": [
@@ -885,8 +885,8 @@
       ]
     },
     "remedy": {
-      "en": "Set background check requirements based on the employee's job and level of access, and complete them before giving access to important systems. Include contractors and temporary workers, and repeat checks when needed for employees in sensitive roles.",
-      "ar": "ضع متطلبات للتحري عن الخلفية بحسب وظيفة الموظف ومستوى وصوله، واستكملها قبل منح الوصول إلى الأنظمة المهمة. اشمل المتعاقدين والعمالة المؤقتة، وكرّر التحري عند الحاجة للموظفين في الأدوار الحساسة."
+      "en": "Set clear background check requirements based on the employee's job and level of access. Make sure background checks are completed before giving employees access to important systems. Include contractors and temporary workers in the checks. Repeat background checks when needed for employees in sensitive roles.",
+      "ar": "ضع متطلبات واضحة لفحص الخلفية بحسب وظيفة الموظف ومستوى وصوله. تأكد من إتمام فحوص الخلفية قبل منح الموظفين الوصول إلى الأنظمة المهمة. أدرج المتعاقدين والعاملين المؤقتين ضمن هذه الفحوص. كرّر فحوص الخلفية عند الحاجة للموظفين في الأدوار الحساسة."
     }
   },
   {
@@ -903,12 +903,12 @@
       "ar": "قبل إنشاء حساب على نظام حرج في شركة الطيران، كيف تتحققون من هوية الموظف؟"
     },
     "example": {
-      "en": "Say a new airport operations employee needs an account. Does IT confirm their identity through HR’s onboarding process before creating the account? Is the employee’s security key or authenticator app then registered to that account?",
-      "ar": "لنفترض أن موظفًا جديدًا في عمليات المطار يحتاج إلى حساب. هل تؤكد إدارة تقنية المعلومات هويته عبر عملية التعيين لدى الموارد البشرية قبل إنشاء الحساب؟ وهل يُسجَّل بعد ذلك مفتاح الأمان أو تطبيق المصادقة الخاص بالموظف على هذا الحساب؟"
+      "en": "Suppose someone emails IT saying, 'I just joined EgyptAir's airport operations team and need an account.' How would IT check that the person is who they say they are before creating the account?",
+      "ar": "لنفترض أن شخصًا أرسل بريدًا إلى قسم تقنية المعلومات يقول فيه: «انضممت للتو إلى فريق عمليات المطار في مصر للطيران وأحتاج إلى حساب». كيف سيتحقق القسم من أن هذا الشخص هو من يدّعي قبل إنشاء الحساب؟"
     },
     "why": {
-      "en": "If an account is issued to the wrong person or linked to the wrong credential, that person could gain access under another employee’s identity.",
-      "ar": "إذا صدر حساب لشخص خطأ أو ارتبط ببيانات اعتماد خاطئة، فقد يتمكن ذلك الشخص من الدخول بهوية موظف آخر."
+      "en": "If an account is issued to the wrong person, that person could gain access under another employee's identity and perform malicious acts or gain access to sensitive information.",
+      "ar": "إذا صدر حساب لشخص غير صحيح، فقد يتمكن هذا الشخص من الوصول بهوية موظف آخر وتنفيذ أعمال خبيثة أو الاطلاع على معلومات حساسة."
     },
     "standard": {
       "name": {
@@ -930,12 +930,12 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Verify verbally. Ask the TA whether IT uses a verified HR record to create the account in an identity tool such as Microsoft Entra ID, and whether credential registration is tied to that account. Record both answers.",
-      "ar": "شفهيًا: اسأل المعيد (TA) هل تستخدم إدارة تقنية المعلومات سجلًا موثّقًا من الموارد البشرية لإنشاء الحساب في أداة إدارة الهوية مثل Microsoft Entra ID، وهل يرتبط تسجيل بيانات الاعتماد بهذا الحساب. سجّل الإجابتين."
+      "en": "Ask for an example of an identity check during onboarding. Ask how IT is informed of the result of the identity check from HR.",
+      "ar": "اطلب مثالًا على التحقق من الهوية أثناء الانضمام. اسأل كيف يُبلَّغ قسم تقنية المعلومات بنتيجة التحقق من الهوية من الموارد البشرية."
     },
     "remedy": {
-      "en": "Require identity verification before account activation and correct any credentials linked to the wrong account.",
-      "ar": "اشترط التحقق من الهوية قبل تفعيل الحساب، وصحّح أي بيانات اعتماد مرتبطة بحساب خاطئ."
+      "en": "If the identity of an active account's owner is uncertain, suspend access until HR verifies the employee's identity. Update the onboarding process so IT creates the account only after HR confirms the identity check. Give the verified employee the enrollment instructions directly through a verified contact method.",
+      "ar": "إذا كانت هوية صاحب حساب نشط غير مؤكدة، فعلّق الوصول إلى أن تتحقق الموارد البشرية من هوية الموظف. حدّث عملية الانضمام بحيث ينشئ قسم تقنية المعلومات الحساب فقط بعد أن تؤكد الموارد البشرية إتمام التحقق من الهوية. زوّد الموظف الذي جرى التحقق منه بتعليمات التسجيل مباشرة عبر وسيلة اتصال موثقة."
     },
     "evidence": {
       "en": [
@@ -993,8 +993,8 @@
     },
     "auditor": "fareed",
     "verify": {
-      "en": "Ask to see the account list for the check-in system and look for generic accounts such as “gate1” or “ops”. Ask whether the activity logs show a named person, not a counter.",
-      "ar": "اطلب قائمة الحسابات في نظام التسجيل وابحث عن حسابات عامة مثل «gate1» أو «ops». واسأل هل تُظهر سجلات النشاط اسم شخص بعينه لا اسم كاونتر."
+      "en": "Look for generic accounts (e.g., \"gate1\", \"ops\") in the check-in system. Check that activity logs show a named person, not a counter.",
+      "ar": "ابحث عن الحسابات العامة (مثل «gate1» و«ops») في نظام إنهاء إجراءات السفر. تحقق من أن سجلات النشاط تُظهر شخصًا محددًا بالاسم وليس عدّادًا."
     },
     "evidence": {
       "en": [
@@ -1007,7 +1007,7 @@
       ]
     },
     "remedy": {
-      "en": "Replace shared logins with personal accounts, and make screens sign out automatically at shift change.",
+      "en": "Replace shared logins with personal accounts. Make screens sign out automatically at shift change.",
       "ar": "استبدل الحسابات المشتركة بحسابات شخصية، واجعل الشاشات تُسجّل الخروج تلقائيًا عند تغيير المناوبة."
     }
   },
@@ -1029,8 +1029,8 @@
       "ar": "لنفترض أن أحد الموظفين يسجّل الدخول عن بُعد إلى نظام تتبّع الأمتعة. إذا أدخل كلمة المرور الصحيحة وتخطى الخطوة الثانية، مثل استخدام مفتاح أمان أو تطبيق مصادقة، فهل يُحظر دخوله؟"
     },
     "why": {
-      "en": "Staff accounts can access passenger data and operational records. MFA is critical because a stolen password could otherwise let an attacker sign in as an employee, view passenger data, or change records the airline relies on.",
-      "ar": "تتيح حسابات الموظفين الوصول إلى بيانات الركاب والسجلات التشغيلية. وتبرز أهمية المصادقة متعددة العوامل لأن سرقة كلمة المرور وحدها قد تمكّن مهاجمًا من الدخول بصفة موظف، والاطلاع على بيانات الركاب، أو تعديل سجلات تعتمد عليها الشركة."
+      "en": "Staff accounts can access passenger data and operational records. MFA is critical because a stolen password could otherwise let an attacker sign in as an employee, perform malicious acts or gain access to sensitive information.",
+      "ar": "تستطيع حسابات الموظفين الوصول إلى بيانات الركاب والسجلات التشغيلية. وتبرز أهمية MFA لأن كلمة المرور المسروقة قد تتيح لمهاجم تسجيل الدخول كأنه موظف وتنفيذ أعمال خبيثة أو الوصول إلى معلومات حساسة."
     },
     "standard": {
       "name": {
@@ -1052,12 +1052,12 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Verify verbally. Ask the TA which sign-in tool enforces MFA, such as Microsoft Entra ID or Okta. Confirm whether MFA is mandatory for staff, whether it also covers remote access, and whether any accounts are exempt.",
-      "ar": "شفهيًا: اسأل المعيد (TA) عن أداة تسجيل الدخول التي تفرض المصادقة متعددة العوامل، مثل Microsoft Entra ID أو Okta. تأكد من أن المصادقة إلزامية للموظفين، وأنها تشمل الدخول عن بُعد، وهل توجد حسابات مستثناة."
+      "en": "Review the sign-in settings with IT. Confirm that MFA is required for staff accessing critical airline systems both on-site and remotely. Ask which accounts or systems, if any, are exempt. Ask IT to demonstrate a new sign-in with a test account. Verify that access is denied when the correct password is entered but the second authentication step is left incomplete.",
+      "ar": "راجع إعدادات تسجيل الدخول مع قسم تقنية المعلومات. تأكد من أن MFA مطلوبة للموظفين الذين يصلون إلى أنظمة الطيران الحرجة داخل الموقع وعن بُعد. اسأل عن الحسابات أو الأنظمة المستثناة، إن وُجدت. اطلب من القسم إجراء تسجيل دخول جديد بحساب تجريبي. تحقق من رفض الوصول عند إدخال كلمة المرور الصحيحة مع ترك خطوة المصادقة الثانية غير مكتملة."
     },
     "remedy": {
-      "en": "Assign the identity and access management team to enforce MFA on the affected sign-in path and confirm that a password alone cannot grant access.",
-      "ar": "كلّف فريق إدارة الهوية والوصول بفرض المصادقة على مسار الدخول المعني والتأكد من أن كلمة المرور وحدها لا تمنح الوصول."
+      "en": "Sign out all staff from the affected critical airline system by ending their active sessions. Coordinate the sign-out with operations staff so it can be carried out safely. At the next sign-in, require each employee to verify their identity and set up MFA using a security key or authenticator app before they can access the system.",
+      "ar": "سجّل خروج جميع الموظفين من النظام الحرج المتأثر بإنهاء جلساتهم النشطة. نسّق عملية تسجيل الخروج مع موظفي العمليات لتتم بأمان. وعند تسجيل الدخول التالي، اطلب من كل موظف التحقق من هويته وإعداد المصادقة متعددة العوامل (MFA) باستخدام مفتاح أمان أو تطبيق مصادقة قبل أن يتمكن من الوصول إلى النظام."
     },
     "evidence": {
       "en": [
@@ -1088,8 +1088,8 @@
       "ar": "لنفترض أن نظام التسجيل يرسل بيانات بطاقة الحقيبة إلى نظام تتبّع الأمتعة. هل يرفض نظام الأمتعة الطلب إذا لم تقدّم خدمة التسجيل بيانات اعتماد صالحة؟"
     },
     "why": {
-      "en": "Airline systems rely on data sent by other applications. Service authentication is critical because an unauthorized application could impersonate a trusted system and submit false data.",
-      "ar": "تعتمد أنظمة الطيران على بيانات ترسلها تطبيقات أخرى. وتبرز أهمية مصادقة الخدمات لأن تطبيقًا غير مصرّح له قد ينتحل صفة نظام موثوق ويرسل بيانات مزيفة."
+      "en": "Airline systems rely on data sent by other applications. Application authentication is critical because an unauthorized application could impersonate a trusted system and perform malicious acts.",
+      "ar": "تعتمد أنظمة الطيران على بيانات ترسلها تطبيقات أخرى. وتبرز أهمية مصادقة التطبيقات لأن تطبيقًا غير مصرح له قد ينتحل صفة نظام موثوق وينفذ أعمالًا خبيثة."
     },
     "standard": {
       "name": {
@@ -1111,12 +1111,12 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Verify verbally. Ask whether the receiving system checks the calling service’s credential and rejects requests when it is missing or invalid.",
-      "ar": "شفهيًا: اسأل هل يفحص النظام المستقبِل بيانات اعتماد الخدمة المتصلة ويرفض الطلبات عند غيابها أو عدم صلاحيتها."
+      "en": "Ask IT to walk through one connection between two applications. For example, how does the baggage tracking system confirm that bag tag data came from the check-in application? Identify the credential it checks. Review the receiving system's settings or a test result with IT. Confirm that it rejects requests when the sending application provides no credential or an invalid credential.",
+      "ar": "اطلب من قسم تقنية المعلومات أن يشرح اتصالًا واحدًا بين تطبيقين. على سبيل المثال: كيف يتأكد نظام تتبع الأمتعة من أن بيانات ملصق الحقيبة جاءت من تطبيق إنهاء إجراءات السفر؟ حدد بيانات الاعتماد التي يتحقق منها. راجع إعدادات النظام المستقبِل أو نتيجة اختبار مع القسم. تأكد من أنه يرفض الطلبات عندما لا يقدم التطبيق المرسِل أي بيانات اعتماد أو يقدم بيانات غير صالحة."
     },
     "remedy": {
-      "en": "Assign the application team to enforce service authentication and test that invalid requests are rejected.",
-      "ar": "كلّف فريق التطبيقات بفرض مصادقة الخدمات واختبار رفض الطلبات غير الصالحة."
+      "en": "Issue a unique client certificate to each approved application. Configure the receiving system to require that certificate and verify that it belongs to an approved application before accepting data. Test that the receiving system accepts the approved application's connection and rejects connections when the certificate is missing, expired, revoked, or issued by an untrusted authority.",
+      "ar": "أصدر شهادة عميل فريدة لكل تطبيق معتمد. اضبط النظام المستقبِل ليشترط هذه الشهادة ويتحقق من انتمائها إلى تطبيق معتمد قبل قبول البيانات. اختبر أن النظام المستقبِل يقبل اتصال التطبيق المعتمد ويرفض الاتصالات عندما تكون الشهادة مفقودة أو منتهية أو ملغاة أو صادرة عن جهة غير موثوقة."
     },
     "evidence": {
       "en": [
@@ -1147,7 +1147,7 @@
       "ar": "إذا وصل شخص حاسوبًا محمولًا لا يملك شهادة جهاز صالحة بمنفذ شبكة في منطقة عمليات الأمتعة، فهل يمنعه ضابط مثل 802.1X المعتمد على الشهادات من الانضمام إلى الشبكة المقيَّدة؟"
     },
     "why": {
-      "en": "Restricted networks give devices a path to operational systems. Device authentication is critical because an unauthorized laptop connected to a network port could otherwise gain that foothold and attempt to access or disrupt those systems.",
+      "en": "Restricted networks give devices a path to operational systems. Device authentication is critical because an unauthorized device connected to a network port could otherwise gain that foothold and attempt to access or disrupt those systems.",
       "ar": "تمنح الشبكات المقيَّدة الأجهزة مسارًا إلى الأنظمة التشغيلية. وتبرز أهمية مصادقة الأجهزة لأن حاسوبًا محمولًا غير مصرّح له يُوصَّل بمنفذ شبكة قد يحصل على موطئ قدم ويحاول الوصول إلى تلك الأنظمة أو تعطيلها."
     },
     "standard": {
@@ -1170,12 +1170,12 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Verify verbally. Ask the TA whether the network checks device credentials on restricted network ports and what happens when a device fails authentication. If there’s a gap, assign the network team to enforce device authentication and test that a device without a valid credential cannot join the restricted network",
-      "ar": "شفهيًا: اسأل المعيد (TA) هل تفحص الشبكة بيانات اعتماد الأجهزة على منافذ الشبكة المقيَّدة، وماذا يحدث عند فشل مصادقة الجهاز."
+      "en": "Review the network settings with IT. Confirm which ports require a valid device certificate before granting access to a restricted network and whether any ports are exempt. Ask IT to show a test result for a port in the baggage operations area. Verify that an approved laptop with a valid certificate can join the restricted network and that a laptop without a valid certificate is denied access.",
+      "ar": "راجع إعدادات الشبكة مع قسم تقنية المعلومات. تأكد من المنافذ التي تشترط شهادة جهاز صالحة قبل منح الوصول إلى الشبكة المقيّدة ومن وجود منافذ مستثناة. اطلب من القسم عرض نتيجة اختبار لمنفذ في منطقة عمليات الأمتعة. تحقق من أن حاسبًا محمولًا معتمدًا يحمل شهادة صالحة يستطيع الانضمام إلى الشبكة المقيّدة، وأن حاسبًا محمولًا بلا شهادة صالحة يُرفض وصوله."
     },
     "remedy": {
-      "en": "placeholder text",
-      "ar": "نص مؤقت"
+      "en": "Issue a unique device certificate to each device approved for the restricted network. Configure the network ports to enforce certificate-based 802.1X authentication (EAP-TLS).",
+      "ar": "أصدر شهادة جهاز فريدة لكل جهاز معتمد للشبكة المقيّدة. اضبط منافذ الشبكة لفرض المصادقة المبنية على الشهادات وفق 802.1X (EAP-TLS)."
     },
     "evidence": {
       "en": [
@@ -1230,8 +1230,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask the client whether admin passwords are stored in a secure password vault. Ask whether staff only get admin rights when they need them for a specific task. Ask whether admin actions on critical servers are recorded.",
-      "ar": "اسأل العميل هل تُحفظ كلمات مرور المسؤولين في خزنة كلمات مرور آمنة. اسأل هل يحصل الموظفون على صلاحيات المسؤول فقط عند حاجتهم إليها لمهمة محددة. اسأل هل تُسجَّل إجراءات المسؤولين على الخوادم الحرجة."
+      "en": "Ask the client whether admin passwords are stored in a secure password vault, whether staff only get admin rights when they need them for a specific task, and whether admin actions on critical servers are recorded. Request the list of privileged accounts, a screenshot of the vault or approval workflow, and a sample of admin activity logs.",
+      "ar": "اسأل العميل عمّا إذا كانت كلمات مرور المسؤولين مخزنة في خزنة كلمات مرور آمنة، وهل يحصل الموظفون على صلاحيات المسؤول فقط عند حاجتهم إليها لمهمة محددة، وهل تُسجَّل إجراءات المسؤولين على الخوادم الحرجة. اطلب قائمة الحسابات ذات الصلاحيات المرتفعة، ولقطة شاشة للخزنة أو لمسار الموافقة، وعينة من سجلات نشاط المسؤولين."
     },
     "evidence": {
       "en": [
@@ -1264,12 +1264,12 @@
       "ar": "هل لدى مصر للطيران سياسة للتحكم في من يحق له الوصول عن بُعد إلى أنظمة الطيران الحرجة، وما يمكنه الوصول إليه، ومتى ينتهي هذا الوصول؟"
     },
     "example": {
-      "en": "For example, suppose a vendor needs to connect from outside EgyptAir to troubleshoot a maintenance system. Who decides what the vendor can access, and how do you make sure that access ends when the job is done?",
-      "ar": "على سبيل المثال، لنفترض أن أحد الموردين يحتاج إلى الاتصال من خارج مصر للطيران لإصلاح عطل في نظام الصيانة. من يقرر ما يمكن للمورد الوصول إليه، وكيف تتأكدون من انتهاء هذا الوصول عند إنجاز العمل؟"
+      "en": "Suppose a vendor needs remote access to fix a problem with EgyptAir's check-in system. Who approves the request? How do you limit the technician's access to what they need for the fix, and how do you confirm they can no longer connect once the work is complete?",
+      "ar": "لنفترض أن أحد الموردين يحتاج إلى وصول عن بُعد لإصلاح مشكلة في نظام إنهاء إجراءات السفر لدى مصر للطيران. من يوافق على الطلب؟ وكيف تقصرون وصول الفني على ما يحتاجه للإصلاح، وكيف تتأكدون من أنه لم يعد قادرًا على الاتصال بعد انتهاء العمل؟"
     },
     "why": {
-      "en": "Unnecessary remote access creates a path into systems that support aviation operations.",
-      "ar": "الوصول غير الضروري عن بُعد يفتح مسارًا إلى الأنظمة التي تدعم عمليات الطيران."
+      "en": "Unnecessary remote access creates a path into systems that support aviation operations, which could lead to unauthorized changes, exposure of sensitive data, or service outages that disrupt airline operations.",
+      "ar": "يوفر الوصول عن بُعد غير الضروري مسارًا إلى الأنظمة التي تدعم عمليات الطيران، مما قد يؤدي إلى تغييرات غير مصرح بها، أو كشف بيانات حساسة، أو انقطاع خدمات يعطل عمليات الطيران."
     },
     "standard": {
       "name": {
@@ -1291,12 +1291,12 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Ask the client to choose one system with remote access and explain how access is approved, limited, and removed. Ask what record would show this.",
-      "ar": "اطلب من العميل اختيار نظام واحد يتيح الوصول عن بُعد وشرح كيفية اعتماد الوصول وتقييده وإلغائه، ثم اسأل عن السجل الذي يثبت ذلك."
+      "en": "Check the documented remote access policy. Ask IT to describe a recent remote access request. Who approved it, and what was the person allowed to access? Ask how IT confirmed that the person could no longer reconnect once the work was finished.",
+      "ar": "راجع سياسة الوصول عن بُعد الموثقة. اطلب من قسم تقنية المعلومات أن يصف طلب وصول عن بُعد حديثًا: من وافق عليه، وما الذي سُمح للشخص بالوصول إليه؟ واسأل كيف تأكد القسم من أن الشخص لم يعد قادرًا على إعادة الاتصال بعد انتهاء العمل."
     },
     "remedy": {
-      "en": "Remove unnecessary access, correct the approval or expiry process, and verify the change.",
-      "ar": "أزل الوصول غير الضروري، وصحّح آلية الاعتماد أو انتهاء الصلاحية، وتحقق من التغيير."
+      "en": "Revoke any remote access that is still active after the approved work has ended. Reduce permissions that exceed what an ongoing job requires. Set remote access to expire at the approved end time. If the job finishes early, have IT end the session and revoke access when the ticket closes.",
+      "ar": "اسحب أي وصول عن بُعد لا يزال نشطًا بعد انتهاء العمل المعتمد. قلّص الصلاحيات التي تتجاوز ما تتطلبه المهمة الجارية. اضبط الوصول عن بُعد لينتهي في وقت الانتهاء المعتمد. وإذا انتهت المهمة مبكرًا، فليُنهِ قسم تقنية المعلومات الجلسة ويسحب الوصول عند إغلاق التذكرة."
     },
     "evidence": {
       "en": [
@@ -1323,12 +1323,12 @@
       "ar": "هل تراجع مصر للطيران صلاحيات الموظفين وتحدّثها عند انتقالهم إلى منصب مختلف، وتُلغي صلاحياتهم عند مغادرتهم الشركة؟"
     },
     "example": {
-      "en": "A job promotion can be an example of an employee's job change. When this happens, their previous access permissions should be reviewed and updated to match their new responsibilities. Similarly, if they leave the company completely, their access should be removed. The idea is that we want to make sure they do not keep access that they no longer need.",
+      "en": "A job promotion can be an example of an employee's job change. When this happens, their previous access permissions should be reviewed and updated to match their new responsibilities. Similarly,If they leave the company completely, their access should be removed. Therefore, the idea is that we want to make sure they do not keep access that they no longer need.",
       "ar": "الترقية مثال على تغيّر وظيفة الموظف. وعند حدوثها ينبغي مراجعة صلاحياته السابقة وتحديثها لتناسب مسؤولياته الجديدة. وبالمثل، إذا غادر الشركة نهائيًا فيجب إلغاء صلاحياته. والفكرة هي التأكد من أنه لا يحتفظ بصلاحيات لم يعد يحتاج إليها."
     },
     "why": {
-      "en": "Severity depends on the type of access an employee kept. Ordinary business records are less serious than administrative privileges or access to critical aviation systems, so the general weakness fits a 1–2 week timeline. If anyone with unauthorized access to critical systems or highly sensitive information is found, treat it as an emergency and act immediately.",
-      "ar": "تعتمد خطورة المشكلة على نوع الصلاحيات التي احتفظ بها الموظف. فالاحتفاظ بصلاحيات على سجلات أعمال عادية أقل خطورة من الاحتفاظ بصلاحيات إدارية أو بالوصول إلى أنظمة طيران حرجة، ولذلك يناسب الضعفَ العام إطارٌ زمني من أسبوع إلى أسبوعين. وإذا اتضح أن موظفًا يملك وصولًا غير مصرّح به إلى أنظمة حرجة أو معلومات شديدة الحساسية، فيُعامل الأمر كحالة طارئة ويُعالج فورًا."
+      "en": "It is not considered an Immediate urgency level because the severity of the risk depends on the type of access an employee has and how sensitive the information or systems they can access are. For example, keeping access to ordinary business records is not as serious as keeping administrative privileges or access to critical aviation systems. Therefore, although these issues need to be addressed quickly, not every case should automatically be treated as a critical issue that requires immediate action. A 1–2 week timeline is more suitable for addressing the general weakness. However, if we identify any employee with unauthorized access to critical systems or highly sensitive information, the issue should be treated as an emergency and addressed immediately.",
+      "ar": "لا يُصنَّف هذا الأمر على مستوى الإلحاح الفوري لأن شدة الخطر تعتمد على نوع الوصول الذي يملكه الموظف ومدى حساسية المعلومات أو الأنظمة التي يمكنه الوصول إليها. فالاحتفاظ بالوصول إلى سجلات الأعمال العادية، مثلًا، أقل خطورة من الاحتفاظ بصلاحيات إدارية أو بالوصول إلى أنظمة الطيران الحرجة. لذلك، ورغم ضرورة معالجة هذه المسائل بسرعة، لا ينبغي التعامل مع كل حالة تلقائيًا بوصفها مسألة حرجة تتطلب إجراءً فوريًا. ويناسب الإطار الزمني من أسبوع إلى أسبوعين معالجة نقطة الضعف العامة. أما إذا اكتشفنا موظفًا يملك وصولًا غير مصرح به إلى أنظمة حرجة أو معلومات شديدة الحساسية، فيجب التعامل مع المسألة بوصفها حالة طارئة ومعالجتها فورًا."
     },
     "standard": {
       "name": {
@@ -1354,8 +1354,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Ask for the records of role changes and departures. For leavers, pick a sample and check their accounts were deactivated and their access revoked. For role changes, pick a sample and check old permissions were removed and current ones match the new responsibilities.",
-      "ar": "اطلب سجلات تغيّر الوظائف والمغادرات. بالنسبة لمن غادروا، اختر عيّنة وتحقق من تعطيل حساباتهم وإلغاء صلاحياتهم. وبالنسبة لمن غيّروا وظائفهم، اختر عيّنة وتحقق من إزالة صلاحياتهم السابقة ومن أن صلاحياتهم الحالية تطابق مسؤولياتهم الجديدة."
+      "en": "Review existing records documenting employee role changes and departures. For employees who left: Identify a sample of employees who left the company, check whether their accounts were deactivated, and verify that their access to relevant systems and networks was revoked. For employees who changed roles: Identify a sample of employees who changed roles, check whether their previous permissions were removed, and then verify that their current permissions match their new responsibilities. Review records again to confirm whether access permissions were updated or removed when necessary.",
+      "ar": "راجع السجلات الموثقة لتغييرات أدوار الموظفين ومغادرتهم. بالنسبة للموظفين الذين غادروا: اختر عينة منهم وتحقق من تعطيل حساباتهم ومن سحب وصولهم إلى الأنظمة والشبكات ذات الصلة. بالنسبة للموظفين الذين تغيرت أدوارهم: اختر عينة منهم وتحقق من سحب صلاحياتهم السابقة ثم تحقق من توافق صلاحياتهم الحالية مع مسؤولياتهم الجديدة. راجع السجلات مرة أخرى للتأكد من تحديث صلاحيات الوصول أو سحبها عند الحاجة."
     },
     "evidence": {
       "en": [
@@ -1370,8 +1370,8 @@
       ]
     },
     "remedy": {
-      "en": "Deactivate leavers' accounts and revoke their access. For role changes, remove permissions that are no longer required and match them to the new responsibilities. Set a formal procedure requiring a review whenever someone changes position or leaves, and keep records of who changed what and when.",
-      "ar": "عطّل حسابات من غادروا وألغِ صلاحياتهم. وعند تغيّر الوظيفة، أزل الصلاحيات التي لم تعد لازمة وطابقها مع المسؤوليات الجديدة. ضع إجراءً رسميًا يوجب المراجعة كلما تغيّر منصب موظف أو غادر، واحتفظ بسجلات توثّق من نفّذ التغيير ومتى."
+      "en": "Review existing records documenting employee role changes and departures. For employees who left: Identify a sample of employees who left the company, deactivate their accounts, and revoke access to relevant systems and networks. For employees who changed roles: Identify a sample of employees who changed roles, remove access permissions that are no longer required, and then update their permissions to match their new responsibilities. Establish a formal procedure requiring access permissions to be reviewed whenever an employee changes positions or leaves. Maintain records documenting when access was changed or removed and who completed the action.",
+      "ar": "راجع السجلات الموثقة لتغييرات أدوار الموظفين ومغادرتهم. بالنسبة للموظفين الذين غادروا: اختر عينة منهم وعطّل حساباتهم واسحب وصولهم إلى الأنظمة والشبكات ذات الصلة. بالنسبة للموظفين الذين تغيرت أدوارهم: اختر عينة منهم واسحب صلاحيات الوصول التي لم تعد مطلوبة ثم حدّث صلاحياتهم لتتوافق مع مسؤولياتهم الجديدة. ضع إجراءً رسميًا يتطلب مراجعة صلاحيات الوصول كلما غيّر الموظف منصبه أو غادر. احتفظ بسجلات توثق وقت تغيير الوصول أو سحبه ومن نفذ الإجراء."
     }
   },
   {
@@ -1415,8 +1415,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Review EgyptAir's physical access policies and procedures and identify the facilities with restricted access. Review the list of people authorized to enter, and check access logs or entry records to confirm access is given only to those whose job requires it. Check that visitors and external contractors receive authorization before entering and that their visits are recorded.",
-      "ar": "راجع سياسات الوصول المادي وإجراءاته في مصر للطيران وحدّد المنشآت ذات الوصول المقيّد. راجع قائمة المصرّح لهم بالدخول، وافحص سجلات الدخول للتأكد من أن الوصول يُمنح فقط لمن تتطلبه وظيفته. تحقق من حصول الزوار والمتعاقدين الخارجيين على تصريح قبل الدخول ومن تسجيل زياراتهم."
+      "en": "Review EgyptAir's physical access policies and procedures, and identify the facilities with restricted access. Review the list of people who are authorized to enter these facilities. Check whether access is granted only to employees whose job responsibilities require it by reviewing access logs or entry records to verify who entered these facilities and when. Check whether visitors and external contractors receive authorization before entering and whether their visits are recorded.",
+      "ar": "راجع سياسات وإجراءات الوصول المادي لدى مصر للطيران وحدد المنشآت ذات الوصول المقيّد. راجع قائمة الأشخاص المصرح لهم بدخول هذه المنشآت. تحقق من أن الوصول يُمنح فقط للموظفين الذين تتطلبه مسؤولياتهم الوظيفية، وذلك بمراجعة سجلات الدخول لمعرفة من دخل هذه المنشآت ومتى. تحقق من حصول الزوار والمتعاقدين الخارجيين على إذن وتسجيل زياراتهم."
     },
     "evidence": {
       "en": [
@@ -1435,8 +1435,8 @@
       ]
     },
     "remedy": {
-      "en": "The actions depend on the case. No physical access controls at all: install card readers, locks, biometric systems, or other suitable measures. Access given to people who do not need it: remove unnecessary permissions so staff can enter only what their job requires. Shared access cards or keys: enforce biometric systems and penalize sharing. Lost or stolen cards or keys: deactivate access immediately. In every case, require visitors and external contractors to get approval and be accompanied by authorized employees, and regularly review the list of authorized personnel, updating access when employees change roles or no longer need it.",
-      "ar": "تختلف الإجراءات بحسب الحالة. إذا لم توجد ضوابط للوصول المادي أصلًا: ركّب قارئات بطاقات أو أقفالًا أو أنظمة بصمة أو أي إجراءات مناسبة أخرى. إذا مُنح الوصول لمن لا يحتاج إليه: أزل الصلاحيات غير الضرورية ليدخل الموظفون ما تتطلبه وظائفهم فقط. إذا تشارك الموظفون البطاقات أو المفاتيح: فرض أنظمة البصمة وعاقب على المشاركة. إذا فُقدت البطاقات أو المفاتيح أو سُرقت: عطّل الوصول فورًا. وفي كل الحالات، اشترط حصول الزوار والمتعاقدين الخارجيين على موافقة ومرافقتهم بموظفين مصرّح لهم، وراجع قائمة المصرّح لهم دوريًا وحدّث الصلاحيات عند تغيّر أدوار الموظفين أو انتفاء حاجتهم إليها."
+      "en": "The actions depend on the case. Case 1, no physical access controls at all: Install access card readers, locks, biometric systems, or other suitable security measures to prevent unauthorized people from entering restricted facilities. Case 2, access is given to people who do not need it: Remove unnecessary access permissions and ensure that employees can only enter facilities required for their job responsibilities. Case 3, employees share access cards or keys: Prevent this by enforcing biometric systems and penalize employees if this happens. Case 4, lost or stolen access cards or keys: Deactivate access immediately. Other: Require visitors and external contractors to receive approval before entering restricted facilities and ensure they are accompanied by authorized employees. Regularly review the list of authorized personnel and update access permissions when employees change roles or no longer need access.",
+      "ar": "تعتمد الإجراءات على الحالة. الحالة الأولى، لا توجد ضوابط وصول مادي إطلاقًا: ركّب قارئات بطاقات الدخول والأقفال وأنظمة القياسات الحيوية أو غيرها من إجراءات الأمان المناسبة لمنع غير المصرح لهم من دخول المنشآت المقيّدة. الحالة الثانية، يُمنح الوصول لأشخاص لا يحتاجون إليه: اسحب صلاحيات الوصول غير الضرورية وتأكد من أن الموظفين لا يدخلون إلا المنشآت التي تتطلبها مسؤولياتهم الوظيفية. الحالة الثالثة، يتشارك الموظفون بطاقات الدخول أو المفاتيح: امنع ذلك بفرض أنظمة القياسات الحيوية وعاقب الموظفين عند حدوثه. الحالة الرابعة، فقدان بطاقات الدخول أو المفاتيح أو سرقتها: عطّل الوصول فورًا. حالات أخرى: اشترط حصول الزوار والمتعاقدين الخارجيين على موافقة قبل دخول المنشآت المقيّدة وتأكد من مرافقة موظفين مصرح لهم لهم. راجع بانتظام قائمة الأشخاص المصرح لهم وحدّث صلاحيات الوصول عندما يغيّر الموظفون أدوارهم أو لا يعودون بحاجة إلى الوصول."
     }
   },
   {
@@ -1480,7 +1480,7 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Ask for an example from the most recent cybersecurity training for all staff: what did they learn, and who provided it?",
+      "en": "Ask for an example from the most recent cybersecurity training for all staff. What did they learn? Who provided the training?",
       "ar": "اطلب مثالًا من أحدث تدريب على الأمن السيبراني لجميع الموظفين: ماذا تعلموا، ومن قدّم التدريب؟"
     },
     "evidence": {
@@ -1496,7 +1496,7 @@
       ]
     },
     "remedy": {
-      "en": "Provide all staff with cybersecurity training. Give staff in specialized roles practical exercises based on their duties. Test trained staff on what they have learned.",
+      "en": "Provide all staff members with cybersecurity training. Give staff in specialized roles practical exercises based on their duties. Test trained staff on what they have learned.",
       "ar": "وفّر تدريبًا على الأمن السيبراني لجميع الموظفين. وأعطِ العاملين في الأدوار المتخصصة تمارين عملية مرتبطة بمهامهم. واختبر المتدربين فيما تعلموه."
     }
   },
@@ -1542,7 +1542,7 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Request the information-handling policy and review the training materials to confirm they cover secure storage, sharing, and disposal of sensitive information. Check employee training records, and ask a sample of employees how they securely handle sensitive information.",
+      "en": "Request the information-handling policy. Review training materials to confirm they cover secure storage, sharing, and disposal of sensitive information. Check employee training records. Ask a sample of employees how they securely handle sensitive information.",
       "ar": "اطلب سياسة التعامل مع المعلومات وراجع المواد التدريبية للتأكد من أنها تغطي التخزين الآمن للمعلومات الحساسة ومشاركتها والتخلص منها. افحص سجلات تدريب الموظفين، واسأل عيّنة منهم عن كيفية تعاملهم الآمن مع المعلومات الحساسة."
     },
     "evidence": {
@@ -1558,7 +1558,7 @@
       ]
     },
     "remedy": {
-      "en": "Establish clear rules for handling sensitive information and train employees on secure storage, sharing, and disposal. Provide regular refresher training and test employees' understanding of the procedures.",
+      "en": "Establish clear rules for handling sensitive information. Train employees on secure storage, sharing, and disposal. Provide regular refresher training. Test employees' understanding of the procedures.",
       "ar": "ضع قواعد واضحة للتعامل مع المعلومات الحساسة ودرّب الموظفين على تخزينها ومشاركتها والتخلص منها بأمان. وفّر تدريبًا تنشيطيًا دوريًا واختبر فهم الموظفين للإجراءات."
     }
   },
@@ -1604,8 +1604,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Request the cybersecurity training schedule and review recent training materials for updates on new threats. Check employee attendance and training records, and ask employees about the cybersecurity training they recently received.",
-      "ar": "اطلب جدول التدريب في الأمن السيبراني وراجع المواد التدريبية الحديثة بحثًا عن تحديثات حول التهديدات الجديدة. افحص سجلات حضور الموظفين وتدريبهم، واسأل الموظفين عن التدريب السيبراني الذي تلقّوه مؤخرًا."
+      "en": "Request the cybersecurity training schedule. Review recent training materials for updates on new threats. Check employee attendance and training records. Ask employees about recent cybersecurity training.",
+      "ar": "اطلب جدول التدريب على الأمن السيبراني. راجع المواد التدريبية الحديثة للتأكد من تضمينها تحديثات عن التهديدات الجديدة. تحقق من حضور الموظفين وسجلات التدريب. اسأل الموظفين عن التدريب الأخير الذي تلقوه في الأمن السيبراني."
     },
     "evidence": {
       "en": [
@@ -1620,8 +1620,8 @@
       ]
     },
     "remedy": {
-      "en": "Establish a regular refresher training schedule and update the materials to cover new threats. Share important threat updates with employees and test their understanding of the updated material.",
-      "ar": "ضع جدولًا منتظمًا للتدريب التنشيطي وحدّث المواد لتغطي التهديدات الجديدة. شارك الموظفين التحديثات المهمة عن التهديدات واختبر فهمهم للمواد المحدّثة."
+      "en": "Establish a regular refresher training schedule. Update training materials to cover new threats. Share important threat updates with employees. Test employees' understanding of the updated material.",
+      "ar": "ضع جدولًا منتظمًا للتدريب التنشيطي. حدّث المواد التدريبية لتغطي التهديدات الجديدة. شارك الموظفين التحديثات المهمة عن التهديدات. اختبر فهم الموظفين للمواد المحدّثة."
     }
   },
   {
@@ -1669,7 +1669,7 @@
     },
     "auditor": "fareed",
     "verify": {
-      "en": "Ask to check a sample of network devices for default passwords. Ask whether admin pages can only be reached from an admin network. Ask whether device configurations are backed up.",
+      "en": "Check a sample of network devices for default passwords. Confirm admin pages can only be reached from an admin network. Ask whether device configurations are backed up.",
       "ar": "اطلب فحص عيّنة من أجهزة الشبكة بحثًا عن كلمات مرور افتراضية. واسأل هل لا يمكن الوصول إلى صفحات الإدارة إلا من شبكة المسؤولين. واسأل هل تُنسخ إعدادات الأجهزة احتياطيًا."
     },
     "evidence": {
@@ -1685,7 +1685,7 @@
       ]
     },
     "remedy": {
-      "en": "Change default passwords and give each admin their own account. Turn off Telnet and HTTP management, and back up configurations.",
+      "en": "Change default passwords and give each admin their own account. Turn off Telnet/HTTP management and back up configurations.",
       "ar": "غيّر كلمات المرور الافتراضية وامنح كل مسؤول حسابه الخاص. أوقف الإدارة عبر Telnet وHTTP، وانسخ الإعدادات احتياطيًا."
     }
   },
@@ -1703,12 +1703,12 @@
       "ar": "هل تحظر قواعد جدار الحماية لديكم حركة البيانات بين مناطق الشبكة افتراضيًا، وتسمح فقط بالاتصالات المعتمدة بأنظمة الطيران الحرجة؟"
     },
     "example": {
-      "en": "When a bag is checked in, the check-in system needs to send the bag tag number to the baggage tracking system. Do your firewall rules allow that specific connection while blocking the check-in system from connecting directly to the baggage database?",
-      "ar": "عند تسجيل حقيبة، يحتاج نظام التسجيل إلى إرسال رقم بطاقة الحقيبة إلى نظام تتبّع الأمتعة. هل تسمح قواعد جدار الحماية بهذا الاتصال تحديدًا مع منع نظام التسجيل من الاتصال مباشرة بقاعدة بيانات الأمتعة؟"
+      "en": "When a bag is checked in, the check-in system needs to send the bag tag number to the baggage tracking system. Do your firewall rules allow that specific connection while blocking other unauthorized connections?",
+      "ar": "عند إنهاء إجراءات سفر حقيبة، يحتاج نظام إنهاء الإجراءات إلى إرسال رقم ملصق الحقيبة إلى نظام تتبع الأمتعة. هل تسمح قواعد جدار الحماية لديكم بهذا الاتصال المحدد مع حجب الاتصالات الأخرى غير المصرح بها؟"
     },
     "why": {
-      "en": "If the check-in system is compromised, restricting its network access can limit an attacker’s ability to reach baggage records.",
-      "ar": "إذا جرى اختراق نظام التسجيل، فإن تقييد وصوله إلى الشبكة يحدّ من قدرة المهاجم على الوصول إلى سجلات الأمتعة."
+      "en": "If one system is compromised, an overly broad firewall rule could let an attacker reach other airline systems. Limiting each connection to its approved purpose helps contain an incident.",
+      "ar": "إذا تعرض أحد الأنظمة للاختراق، فقد تتيح قاعدة جدار حماية واسعة أكثر من اللازم للمهاجم الوصول إلى أنظمة طيران أخرى. ويساعد حصر كل اتصال في غرضه المعتمد على احتواء الحادثة."
     },
     "standard": {
       "name": {
@@ -1730,12 +1730,12 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Verify verbally. Ask the TA two yes/no questions. “Is the check-in system allowed to send baggage tag data to the baggage tracking application?” and “Is the check-in system blocked from connecting directly to the baggage database?”",
-      "ar": "شفهيًا: اطرح على المعيد (TA) سؤالين بنعم/لا: «هل يُسمح لنظام التسجيل بإرسال بيانات بطاقة الحقيبة إلى تطبيق تتبّع الأمتعة؟» و«هل يُمنع نظام التسجيل من الاتصال مباشرة بقاعدة بيانات الأمتعة؟»."
+      "en": "Review firewall logs. Look for two outcomes: an approved connection was allowed, and a connection outside the approved rule was blocked. Compare the network diagram with the current network configuration. Confirm that traffic between zones must pass through a firewall and that no alternate route bypasses it.",
+      "ar": "راجع سجلات جدار الحماية. ابحث عن نتيجتين: السماح باتصال معتمد، وحجب اتصال خارج القاعدة المعتمدة. قارن مخطط الشبكة بإعدادات الشبكة الحالية. تأكد من أن حركة المرور بين المناطق يجب أن تمر عبر جدار حماية وأنه لا يوجد مسار بديل يتجاوزه."
     },
     "remedy": {
-      "en": "Record which connection is missing or too permissive. Assign the network team to adjust the firewall rule and confirm that the required connection works and direct database access is blocked.",
-      "ar": "سجّل الاتصال المفقود أو المفرط في السماح، وكلّف فريق الشبكات بتعديل قاعدة جدار الحماية والتأكد من عمل الاتصال المطلوب ومنع الوصول المباشر إلى قاعدة البيانات."
+      "en": "Have the network team and system owners identify which connections are needed between the zones. Remove unnecessary rules and narrow broad rules to the approved source, destination, and service. Set the firewall to block all remaining traffic between the zones.",
+      "ar": "اطلب من فريق الشبكة ومالكي الأنظمة تحديد الاتصالات المطلوبة بين المناطق. أزل القواعد غير الضرورية وضيّق القواعد الواسعة لتقتصر على المصدر والوجهة والخدمة المعتمدة. اضبط جدار الحماية لحجب جميع حركة المرور المتبقية بين المناطق."
     },
     "evidence": {
       "en": [
@@ -1793,7 +1793,7 @@
     },
     "auditor": "fareed",
     "verify": {
-      "en": "Ask which web filtering tool is used and which categories it blocks. Ask whether it also covers laptops used outside the office.",
+      "en": "Ask which web filtering tool is used and which categories it blocks. Check that it also covers laptops used outside the office.",
       "ar": "اسأل عن أداة تصفية المواقع المستخدمة وعن فئات المواقع التي تحجبها. واسأل هل تغطي أيضًا الحواسيب المحمولة المستخدمة خارج المكتب."
     },
     "evidence": {
@@ -1827,8 +1827,8 @@
       "ar": "هل تراقب مصر للطيران حركة البيانات على شبكتها لتحديد الأنشطة المشبوهة والاتصالات غير المعتادة والهجمات السيبرانية المحتملة؟"
     },
     "example": {
-      "en": "If an employee's computer suddenly starts communicating with an unfamiliar external server or sending unusually large amounts of data, would EgyptAir's monitoring systems detect it and alert the security team? Or, if someone outside EgyptAir attacks a server with unusual traffic, repeated access attempts, or suspicious requests, would monitoring detect it and alert the team?",
-      "ar": "إذا بدأ حاسوب موظف فجأة بالاتصال بخادم خارجي غير معروف أو بإرسال كميات كبيرة غير معتادة من البيانات، فهل ستكتشف أنظمة المراقبة ذلك وتنبّه فريق الأمن؟ أو إذا هاجم شخص من خارج الشركة أحد الخوادم بحركة غير معتادة أو بمحاولات دخول متكررة أو بطلبات مشبوهة، فهل ستكتشف المراقبة ذلك وتنبّه الفريق؟"
+      "en": "For example, if an employee's computer suddenly starts communicating with an unfamiliar external server or sending unusually large amounts of data, would EgyptAir's monitoring systems detect and alert the security team? Or if someone outside EgyptAir attempts to attack one of its servers by sending unusual amounts of traffic, repeatedly attempting to access it, or sending suspicious requests, would EgyptAir's monitoring systems detect this activity and alert the security team?",
+      "ar": "على سبيل المثال، إذا بدأ حاسوب أحد الموظفين فجأة بالتواصل مع خادم خارجي غير معروف أو بإرسال كميات غير معتادة من البيانات، فهل ستكتشف أنظمة المراقبة لدى مصر للطيران ذلك وتنبّه فريق الأمن؟ أو إذا حاول شخص من خارج مصر للطيران مهاجمة أحد خوادمها بإرسال كميات غير معتادة من حركة المرور، أو بتكرار محاولات الوصول إليه، أو بإرسال طلبات مشبوهة، فهل ستكتشف أنظمة المراقبة هذا النشاط وتنبّه فريق الأمن؟"
     },
     "why": {
       "en": "Without effective network monitoring, attackers may remain undetected while accessing systems, spreading malware, or extracting sensitive information.",
@@ -1854,8 +1854,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Ask to review the network monitoring tools and confirm they cover critical systems and are set to detect suspicious activity. Run safe, controlled tests such as repeated unauthorized connection attempts or unusual traffic. Then check that the activity was detected, alerts reached the responsible people, and the alerts were investigated.",
-      "ar": "اطلب مراجعة أدوات مراقبة الشبكة والتأكد من أنها تغطي الأنظمة الحرجة ومهيأة لاكتشاف النشاط المشبوه. أجرِ اختبارات آمنة ومضبوطة مثل محاولات اتصال غير مصرّح بها متكررة أو حركة بيانات غير معتادة. ثم تحقق من اكتشاف النشاط ووصول التنبيهات إلى المسؤولين والتحقيق فيها."
+      "en": "Review EgyptAir's network monitoring tools and their configurations to confirm that they cover critical systems and are set up to detect suspicious activities. Perform safe and controlled tests that simulate suspicious network activities, such as repeated unauthorized connection attempts, unusual traffic patterns, or suspicious requests sent to servers. Review the test results to verify that the suspicious activities were detected, the appropriate alerts were generated and sent to the responsible security personnel, and the alerts were properly investigated.",
+      "ar": "راجع أدوات مراقبة الشبكة لدى مصر للطيران وإعداداتها للتأكد من أنها تغطي الأنظمة الحرجة ومضبوطة لاكتشاف الأنشطة المشبوهة. أجرِ اختبارات آمنة ومضبوطة تحاكي أنشطة شبكة مشبوهة، مثل محاولات الاتصال المتكررة غير المصرح بها، أو أنماط حركة المرور غير المعتادة، أو الطلبات المشبوهة المرسلة إلى الخوادم. راجع نتائج الاختبار للتحقق من اكتشاف الأنشطة المشبوهة، ومن إصدار التنبيهات المناسبة وإرسالها إلى المسؤولين عن الأمن، ومن التحقيق فيها بصورة سليمة."
     },
     "evidence": {
       "en": [
@@ -1870,8 +1870,8 @@
       ]
     },
     "remedy": {
-      "en": "If no suitable monitoring exists, put tools in place across critical systems, servers, and key network segments. If tools exist but miss suspicious activity in testing, update their settings and detection rules, then repeat the tests.",
-      "ar": "إذا لم توجد أدوات مراقبة مناسبة، فركّبها على الأنظمة الحرجة والخوادم وقطاعات الشبكة المهمة. وإذا كانت موجودة لكنها لم تكتشف النشاط المشبوه في الاختبار، فحدّث إعداداتها وقواعد الكشف ثم أعد الاختبار."
+      "en": "Case 1, no appropriate network monitoring tools in place: Implement suitable network monitoring tools to monitor traffic across critical systems, servers, and important network segments and detect suspicious activities. Case 2, network monitoring tools are in place but fail to detect suspicious activities or generate appropriate alerts during testing: Review and update the monitoring tools' configurations and detection rules to address the identified weaknesses, and repeat the tests to confirm that the issues have been resolved.",
+      "ar": "الحالة الأولى، لا توجد أدوات مناسبة لمراقبة الشبكة: طبّق أدوات مناسبة لمراقبة الشبكة لمتابعة حركة المرور عبر الأنظمة الحرجة والخوادم وأجزاء الشبكة المهمة واكتشاف الأنشطة المشبوهة. الحالة الثانية، أدوات المراقبة موجودة لكنها تخفق في اكتشاف الأنشطة المشبوهة أو في إصدار التنبيهات المناسبة أثناء الاختبار: راجع إعدادات أدوات المراقبة وقواعد الكشف وحدّثها لمعالجة نقاط الضعف المحددة، وكرّر الاختبارات للتأكد من حل المشكلات."
     }
   },
   {
@@ -1915,8 +1915,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask the client to confirm whether cabin Wi-Fi and in-flight entertainment networks are physically separated from the Aircraft Control Domain, or separated by certified aviation firewalls or gateways. Ask whether those interfaces are documented in the airline's risk assessment.",
-      "ar": "اطلب من العميل تأكيد ما إذا كانت شبكات الواي فاي والترفيه في المقصورة مفصولة فعليًا عن نطاق التحكم في الطائرة، أو مفصولة ببوابات أو جدران حماية معتمدة للطيران. اسأل هل هذه الواجهات موثقة في تقييم المخاطر لدى الشركة."
+      "en": "Ask the client to confirm whether cabin Wi-Fi and in-flight entertainment networks are physically separated from the Aircraft Control Domain, or separated by certified aviation firewalls or gateways, and whether those interfaces are documented in the airline's risk assessment. Request the onboard network architecture document from the aircraft manufacturer or connectivity vendor and the latest interface risk register.",
+      "ar": "اطلب من العميل تأكيد ما إذا كانت شبكة Wi-Fi في المقصورة وشبكات الترفيه على متن الطائرة معزولة فعليًا عن نطاق التحكم في الطائرة، أو مفصولة بجدران حماية أو بوابات معتمدة في مجال الطيران، وهل هذه الواجهات موثقة في تقييم المخاطر لدى شركة الطيران. اطلب وثيقة بنية الشبكة على متن الطائرة من الشركة المصنّعة للطائرة أو مزوّد الاتصال، وأحدث سجل لمخاطر الواجهات."
     },
     "evidence": {
       "en": [
@@ -1975,8 +1975,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask how Field Loadable Software is checked for tampering when it is received from the manufacturer (for example, checksums or digital signatures). Ask whether portable data loaders and maintenance laptops are dedicated to aircraft software, access-controlled, and scanned or air-gapped before they connect to an aircraft.",
-      "ar": "اسأل كيف يُفحص البرنامج القابل للتحميل ميدانيًا للتأكد من عدم العبث به عند استلامه من الشركة المصنّعة (مثل المجاميع الاختبارية أو التوقيعات الرقمية). اسأل هل أجهزة تحميل البيانات المحمولة وحواسيب الصيانة مخصصة لبرمجيات الطائرات ومحكومة الوصول ويتم فحصها أو عزلها عن الشبكات قبل توصيلها بالطائرة."
+      "en": "Ask the client how Field Loadable Software is checked for tampering when it is received from the manufacturer (for example, checksums or digital signatures), and whether portable data loaders and maintenance laptops are dedicated to aircraft software, access-controlled, and scanned or air-gapped before they connect to an aircraft. Request the software loading procedure and a sample load record.",
+      "ar": "اسأل العميل كيف يُفحص البرنامج القابل للتحميل في الميدان للتأكد من عدم العبث به عند استلامه من الشركة المصنّعة (مثل مجاميع التحقق أو التواقيع الرقمية)، وهل أجهزة تحميل البيانات المحمولة وحواسيب الصيانة المحمولة مخصصة لبرمجيات الطائرات ومضبوطة الوصول ويجري فحصها أو عزلها عن الشبكات قبل توصيلها بالطائرة. اطلب إجراء تحميل البرنامج وعينة من سجل تحميل."
     },
     "evidence": {
       "en": [
@@ -2039,8 +2039,8 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Ask for the procedure developers follow to include security in application development. Select a sample of recent application updates and check whether security requirements were considered, whether developers reviewed the code for security problems before release, and whether identified problems were fixed before the application was released.",
-      "ar": "اطلب الإجراء الذي يتبعه المطورون لإدراج الأمن في تطوير التطبيقات. اختر عيّنة من تحديثات التطبيقات الحديثة وتحقق من مراعاة المتطلبات الأمنية، ومن مراجعة المطورين للشيفرة بحثًا عن المشكلات الأمنية قبل الإطلاق، ومن إصلاح المشكلات المكتشفة قبل إطلاق التطبيق."
+      "en": "Ask for the procedure developers follow to include security in application development. Select a sample of recent application updates and check whether security requirements were considered. Check whether developers review the code for security problems before releasing updates. Check whether identified security problems were fixed before the application was released.",
+      "ar": "اطلب الإجراء الذي يتبعه المطورون لتضمين الأمن في تطوير التطبيقات. اختر عينة من تحديثات التطبيقات الحديثة وتحقق من مراعاة المتطلبات الأمنية فيها. تحقق من أن المطورين يراجعون الشيفرة بحثًا عن المشكلات الأمنية قبل إصدار التحديثات. تحقق من إصلاح المشكلات الأمنية المحددة قبل إصدار التطبيق."
     },
     "evidence": {
       "en": [
@@ -2057,8 +2057,8 @@
       ]
     },
     "remedy": {
-      "en": "Establish security requirements developers must follow when building or updating applications. Require code review for common security problems before release, make sure identified problems are fixed before the application is released, and train developers on secure coding practices.",
-      "ar": "ضع متطلبات أمنية يلتزم بها المطورون عند بناء التطبيقات أو تحديثها. اشترط مراجعة الشيفرة بحثًا عن المشكلات الأمنية الشائعة قبل الإطلاق، وتأكد من إصلاح المشكلات المكتشفة قبل إطلاق التطبيق، ودرّب المطورين على ممارسات البرمجة الآمنة."
+      "en": "Establish security requirements that developers must follow when building or updating applications. Require developers to review code for common security problems before releasing updates. Make sure identified security problems are fixed before the application is released. Train developers on secure coding practices.",
+      "ar": "ضع متطلبات أمنية يجب على المطورين الالتزام بها عند بناء التطبيقات أو تحديثها. اشترط أن يراجع المطورون الشيفرة بحثًا عن المشكلات الأمنية الشائعة قبل إصدار التحديثات. تأكد من إصلاح المشكلات الأمنية المحددة قبل إصدار التطبيق. درّب المطورين على ممارسات البرمجة الآمنة."
     }
   },
   {
@@ -2079,7 +2079,7 @@
       "ar": ""
     },
     "why": {
-      "en": "Unauthorized access to source code could allow someone to introduce malicious changes or create software vulnerabilities, whether intentionally or unintentionally.",
+      "en": "Unauthorized access to their source code could allow someone to introduce malicious changes or create software vulnerabilities whether intentionally or unintentionally.",
       "ar": "قد يتيح الوصول غير المصرّح به إلى الشيفرة المصدرية لشخص ما إدخال تعديلات خبيثة أو إحداث ثغرات برمجية، عمدًا أو دون قصد."
     },
     "standard": {
@@ -2103,8 +2103,8 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Review the source code access policy and who can approve requests to view or change code. Ask the application owner to show the access settings for one critical application and check them against the policy. Review a recent read-only request and confirm the person cannot make changes.",
-      "ar": "راجع سياسة الوصول إلى الشيفرة المصدرية ومن يملك الموافقة على طلبات الاطلاع أو التعديل. واطلب من مالك التطبيق إظهار إعدادات الوصول لأحد التطبيقات الحرجة وتحقق منها مقابل السياسة. وراجع طلب وصول للقراءة فقط حديثًا وتأكد من أن صاحبه لا يستطيع إجراء تغييرات."
+      "en": "Review the policy for source code access. Check who can approve requests to view code and who can approve requests to change it. Ask the application owner to show the access settings for one critical application. Check who currently has permission to change and view its code and that the access permissions comply with the access policy. Review a recent request for read-only access. Confirm that the person who received the approved permission cannot make changes.",
+      "ar": "راجع سياسة الوصول إلى الشيفرة المصدرية. تحقق ممن يستطيع الموافقة على طلبات الاطلاع على الشيفرة ومن يستطيع الموافقة على طلبات تعديلها. اطلب من مالك التطبيق أن يعرض إعدادات الوصول لتطبيق حرج واحد. تحقق ممن لديه حاليًا صلاحية تعديل شيفرته والاطلاع عليها، ومن توافق صلاحيات الوصول مع سياسة الوصول. راجع طلبًا حديثًا للوصول بصلاحية القراءة فقط. تأكد من أن الشخص الذي مُنح الصلاحية المعتمدة لا يستطيع إجراء تغييرات."
     },
     "evidence": {
       "en": [
@@ -2119,8 +2119,8 @@
       ]
     },
     "remedy": {
-      "en": "If there is no policy, develop a source code access policy and assign an owner to enforce it. Review the current permissions for each critical application and revoke access that is no longer needed.",
-      "ar": "إذا لم توجد سياسة، فضع سياسة للوصول إلى الشيفرة المصدرية وعيّن مالكًا لتطبيقها. راجع الصلاحيات الحالية لكل تطبيق حرج وألغِ ما لم يعد لازمًا منها."
+      "en": "If there is no policy, develop a source code access policy. Assign an owner to be accountable for enforcing this policy. Review the current access permissions for each critical application. Revoke access that is no longer needed.",
+      "ar": "إذا لم توجد سياسة، فضع سياسة للوصول إلى الشيفرة المصدرية. كلّف مالكًا بالمسؤولية عن فرض هذه السياسة. راجع صلاحيات الوصول الحالية لكل تطبيق حرج. اسحب الوصول الذي لم يعد مطلوبًا."
     }
   },
   {
@@ -2165,8 +2165,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask whether the security requirements for the booking site, mobile app, and EgyptAir Plus portal include bot protection (such as a web firewall) and a limit on login and booking-lookup attempts. Ask how often these applications are tested for security flaws.",
-      "ar": "اسأل هل تتضمن المتطلبات الأمنية لموقع الحجز والتطبيق وبوابة مصر للطيران بلس حماية من برامج الروبوت (مثل جدار حماية تطبيقات الويب) وحدًا لمحاولات تسجيل الدخول والاستعلام عن الحجز. اسأل عن عدد مرات اختبار هذه التطبيقات بحثًا عن الثغرات الأمنية."
+      "en": "Ask the client whether the security requirements for the booking site, mobile app, and EgyptAir Plus portal include bot protection (such as a web firewall) and a limit on login and booking-lookup attempts, and how often these applications are tested for security flaws. Request the application security requirements document and the latest web security test report.",
+      "ar": "اسأل العميل عمّا إذا كانت المتطلبات الأمنية لموقع الحجز وتطبيق الجوال وبوابة EgyptAir Plus تشمل الحماية من الروبوتات (مثل جدار حماية الويب) وحدًا لمحاولات تسجيل الدخول والاستعلام عن الحجوزات، وكم مرة تُختبر هذه التطبيقات بحثًا عن الثغرات الأمنية. اطلب وثيقة المتطلبات الأمنية للتطبيقات وأحدث تقرير لاختبار أمن الويب."
     },
     "evidence": {
       "en": [
@@ -2224,8 +2224,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Verify that TLS 1.2 or higher with strong ciphers (such as AES-256) is enforced for all web applications connecting to the passenger service system. Verify that strong encryption such as AES-256 is applied to the database fields holding passport and payment data.",
-      "ar": "تحقق من فرض بروتوكول TLS بإصدار 1.2 أو أحدث مع خوارزميات تشفير قوية (مثل AES-256) على جميع تطبيقات الويب المتصلة بنظام خدمات الركاب. وتحقق من تطبيق تشفير قوي مثل AES-256 على حقول قاعدة البيانات التي تحوي بيانات جوازات السفر والدفع."
+      "en": "Request the database schema and the encryption key management policy. Verify that TLS 1.2 or higher is enforced for all web applications connecting to the passenger service system, and that strong encryption (such as AES-256) is applied to database fields holding passport and payment data.",
+      "ar": "اطلب مخطط قاعدة البيانات وسياسة إدارة مفاتيح التشفير. تحقق من فرض TLS 1.2 أو أعلى على جميع تطبيقات الويب المتصلة بنظام خدمة الركاب، ومن تطبيق تشفير قوي (مثل AES-256) على حقول قاعدة البيانات التي تحتوي على بيانات جوازات السفر والدفع."
     },
     "evidence": {
       "en": [
@@ -2238,8 +2238,8 @@
       ]
     },
     "remedy": {
-      "en": "Encrypt the database fields holding passport and payment data with strong encryption such as AES-256, enforce TLS 1.2 or higher with strong ciphers on all connections to the passenger service system, and put key management controls in place.",
-      "ar": "شفّر حقول قاعدة البيانات التي تحوي بيانات جوازات السفر والدفع بتشفير قوي مثل AES-256، وافرض TLS 1.2 أو أحدث بخوارزميات قوية على جميع الاتصالات بنظام خدمات الركاب، وطبّق ضوابط لإدارة المفاتيح."
+      "en": "Encrypt the database fields holding passport and payment data, enforce TLS 1.2 or higher on all connections to the passenger service system, and put key management controls in place.",
+      "ar": "شفّر حقول قاعدة البيانات التي تحتوي على بيانات جوازات السفر والدفع، وافرض بروتوكول TLS 1.2 أو أعلى على جميع الاتصالات بنظام خدمة الركاب، وطبّق ضوابط إدارة المفاتيح."
     }
   },
   {
@@ -2287,8 +2287,8 @@
     },
     "auditor": "fareed",
     "verify": {
-      "en": "Ask where encryption keys are stored, for example an HSM or key management service versus files on servers. Check that certificate expiry dates are tracked.",
-      "ar": "اسأل أين تُخزَّن مفاتيح التشفير، مثل وحدة HSM أو خدمة إدارة مفاتيح مقابل ملفات على الخوادم. وتحقق من تتبّع تواريخ انتهاء الشهادات."
+      "en": "Ask where encryption keys are stored (HSM / key management service vs. files on servers). Check that certificate expiry dates are tracked.",
+      "ar": "اسأل أين تُخزَّن مفاتيح التشفير (وحدة أمان العتاد HSM أو خدمة إدارة المفاتيح، أم ملفات على الخوادم). تحقق من تتبع تواريخ انتهاء صلاحية الشهادات."
     },
     "evidence": {
       "en": [
@@ -2346,8 +2346,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask where card numbers are processed and stored. Ask whether a certified payment gateway or token vault handles tokenization. Ask whether any raw card numbers or security codes appear in application logs, backups, or call-center recordings.",
-      "ar": "اسأل أين تُعالَج أرقام البطاقات وأين تُخزَّن. اسأل هل تتولى بوابة دفع معتمدة أو خزنة رموز عملية الترميز البديل. اسأل هل تظهر أرقام بطاقات خام أو رموز أمان في سجلات التطبيقات أو النسخ الاحتياطية أو تسجيلات مركز الاتصال."
+      "en": "Ask the client where card numbers are processed and stored, whether a certified payment gateway or token vault handles tokenization, and whether any raw card numbers or security codes appear in application logs, backups, or call-center recordings. Request the payment data flow diagram and the latest PCI DSS attestation of compliance.",
+      "ar": "اسأل العميل أين تُعالَج أرقام البطاقات وتُخزَّن، وهل تتولى بوابة دفع معتمدة أو خزنة رموز مميزة عملية الترميز، وهل تظهر أي أرقام بطاقات خام أو رموز أمان في سجلات التطبيقات أو النسخ الاحتياطية أو تسجيلات مركز الاتصال. اطلب مخطط تدفق بيانات الدفع وأحدث شهادة امتثال لمعيار PCI DSS."
     },
     "evidence": {
       "en": [
@@ -2382,7 +2382,7 @@
       "ar": ""
     },
     "why": {
-      "en": "Access to or distribution of unmasked PII defies customer confidentiality. EgyptAir must mask this data and stop distribution of any unmasked data immediately to contain the issue.",
+      "en": "The access to or distribution of unmasked PII defies customer confidentiality. EgyptAir must mask this data and stop distribution of any unmasked data immediately to contain the issue.",
       "ar": "الوصول إلى البيانات الشخصية غير المُخفاة أو توزيعها يخلّ بسرية بيانات العملاء. ويجب على مصر للطيران إخفاء هذه البيانات ووقف توزيع أي بيانات غير مُخفاة فورًا لاحتواء المشكلة."
     },
     "standard": {
@@ -2406,8 +2406,8 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Ask to see the documented data masking policy. Review a sample of a masked PII export, such as a report or test data, and check that it follows the policy.",
-      "ar": "اطلب الاطلاع على سياسة إخفاء البيانات الموثّقة. وراجع عيّنة من تصدير بيانات شخصية مُخفاة، مثل تقرير أو بيانات اختبار، وتحقق من التزامها بالسياسة."
+      "en": "Ask to see the documented data masking policy. Review a sample of a masked PII export (report or test data), ensure that it complies with the policy.",
+      "ar": "اطلب الاطلاع على سياسة إخفاء البيانات الموثقة. راجع عينة من تصدير معلومات شخصية مخفاة (تقرير أو بيانات اختبار) وتأكد من توافقها مع السياسة."
     },
     "evidence": {
       "en": [
@@ -2420,8 +2420,8 @@
       ]
     },
     "remedy": {
-      "en": "If there is no policy, develop a data masking policy. For each PII field, specify when masking is required and which technique to use, and assign an owner to enforce it. Generate a new sample report or test dataset and compare it with the policy to confirm each field is masked as specified.",
-      "ar": "إذا لم توجد سياسة، فضع سياسة لإخفاء البيانات. حدّد لكل حقل من البيانات الشخصية متى يلزم إخفاؤه وبأي أسلوب، وعيّن مالكًا لتطبيقها. ثم أنشئ تقريرًا أو مجموعة بيانات اختبار جديدة وقارنها بالسياسة للتأكد من إخفاء كل حقل كما هو محدد."
+      "en": "If there is no policy, develop a data masking policy. For each PII field, specify when masking is required and which technique to use. Assign an owner to be accountable for enforcing this policy. Generate a new sample report or test dataset and compare it with the policy to confirm that each field is masked as specified.",
+      "ar": "إذا لم توجد سياسة، فضع سياسة لإخفاء البيانات. حدد لكل حقل من حقول المعلومات الشخصية المحددة للهوية (PII) متى يكون الإخفاء مطلوبًا وأي تقنية تُستخدم. كلّف مالكًا بالمسؤولية عن فرض هذه السياسة. أنشئ تقريرًا نموذجيًا جديدًا أو مجموعة بيانات اختبار جديدة وقارنها بالسياسة للتأكد من إخفاء كل حقل على النحو المحدد."
     }
   },
   {
@@ -2531,8 +2531,8 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Ask to see the documented retention and deletion policy. Ask who is responsible for enforcing it. Ask for an example of data that was recently deleted.",
-      "ar": "اطلب الاطلاع على سياسة الاحتفاظ والحذف الموثّقة. واسأل من المسؤول عن تطبيقها. واطلب مثالًا على بيانات حُذفت مؤخرًا."
+      "en": "Ask to see the documented retention/deletion policy. Ask who is responsible for enforcing this policy. Ask the client to provide you with an example of data that was recently deleted.",
+      "ar": "اطلب الاطلاع على سياسة الاحتفاظ والحذف الموثقة. اسأل من المسؤول عن فرض هذه السياسة. اطلب من العميل أن يقدم لك مثالًا على بيانات حُذفت مؤخرًا."
     },
     "evidence": {
       "en": [
@@ -2547,8 +2547,8 @@
       ]
     },
     "remedy": {
-      "en": "If there is no policy, develop a data retention and deletion policy and assign an owner to enforce it. Create a retention schedule for each type of information: when the period starts, how long it lasts, and who deletes. Use the schedule to find overdue records and copies and delete them securely.",
-      "ar": "إذا لم توجد سياسة، فضع سياسة للاحتفاظ بالبيانات وحذفها وعيّن مالكًا لتطبيقها. أنشئ جدول احتفاظ لكل نوع من المعلومات يحدد متى تبدأ المدة وكم تستمر ومن يتولى الحذف. واستخدم الجدول لاكتشاف السجلات والنسخ المتأخرة وحذفها بأمان."
+      "en": "If there is no policy, develop a data retention and deletion policy. Assign an owner to be accountable for enforcing this policy. Create a retention schedule for each type of information based on the policy. Define when the retention period starts, how long it lasts and who carries out deletion. Use the schedule to identify overdue records and copies and delete them securely.",
+      "ar": "إذا لم توجد سياسة، فضع سياسة للاحتفاظ بالبيانات وحذفها. كلّف مالكًا بالمسؤولية عن فرض هذه السياسة. أنشئ جدولًا للاحتفاظ لكل نوع من المعلومات استنادًا إلى السياسة. حدد متى تبدأ مدة الاحتفاظ وكم تستمر ومن ينفذ الحذف. استخدم الجدول لتحديد السجلات والنسخ المتأخرة عن موعدها واحذفها بأمان."
     }
   },
   {
@@ -2592,8 +2592,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask how backups for flight operations, crew schedules, and booking systems are kept separate from the main network. Ask whether those backups are locked so they cannot be edited or deleted. Ask when the last full restore test happened.",
-      "ar": "اسأل كيف تُفصل النسخ الاحتياطية لعمليات الرحلات وجداول الطاقم وأنظمة الحجز عن الشبكة الرئيسية. اسأل هل هذه النسخ مقفلة بحيث لا يمكن تعديلها أو حذفها. اسأل متى أُجري آخر اختبار استعادة كامل."
+      "en": "Ask the client how backups for flight operations, crew schedules, and booking systems are kept separate from the main network, whether those backups are locked so they cannot be edited or deleted, and when the last full restore test happened. Request the backup configuration and the last restore test report.",
+      "ar": "اسأل العميل كيف تُحفظ النسخ الاحتياطية لعمليات الطيران وجداول الطواقم وأنظمة الحجز منفصلة عن الشبكة الرئيسية، وهل هذه النسخ مقفلة بحيث لا يمكن تعديلها أو حذفها، ومتى أُجري آخر اختبار لاستعادة كاملة. اطلب إعدادات النسخ الاحتياطي وتقرير آخر اختبار للاستعادة."
     },
     "evidence": {
       "en": [
@@ -2651,8 +2651,8 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Ask the client for examples of the open sources they follow and for examples of notifications received.",
-      "ar": "اطلب من العميل أمثلة على المصادر المفتوحة التي يتابعها وأمثلة على الإشعارات التي وصلته."
+      "en": "Ask the client to provide examples of those sources and show examples of notifications received.",
+      "ar": "اطلب من العميل تقديم أمثلة على تلك المصادر وعرض أمثلة على الإشعارات الواردة."
     },
     "evidence": {
       "en": [
@@ -2665,7 +2665,7 @@
       ]
     },
     "remedy": {
-      "en": "Subscribe to public cybersecurity alerts and notifications from national cybersecurity agencies, aviation authorities, and the vendors whose products EgyptAir uses.",
+      "en": "Subscribe to public cybersecurity alerts and notifications from national cybersecurity agencies, aviation authorities, and vendors whose products EgyptAir uses.",
       "ar": "اشترك في التنبيهات والإشعارات الأمنية السيبرانية العامة الصادرة عن الجهات الوطنية للأمن السيبراني وسلطات الطيران والجهات المصنّعة للمنتجات التي تستخدمها مصر للطيران."
     }
   },
@@ -2687,8 +2687,8 @@
       "ar": ""
     },
     "why": {
-      "en": "Some warnings relevant to airline operations may reach designated contacts before they are made public. If EgyptAir does not get early access to this information, its systems may remain exposed and remedy or prevention measures will be delayed.",
-      "ar": "قد تصل بعض التحذيرات المتعلقة بعمليات الطيران إلى جهات اتصال محددة قبل نشرها علنًا. وإذا لم تحصل مصر للطيران على هذه المعلومات مبكرًا، فقد تبقى أنظمتها مكشوفة وتتأخر إجراءات المعالجة والوقاية."
+      "en": "Some warnings relevant to airline operations may reach designated contacts before they are made public. If EgyptAir does not get early access to this information, its systems may remain exposed to security threats because remedy or prevention measures will be delayed.",
+      "ar": "قد تصل بعض التحذيرات المتعلقة بعمليات الطيران إلى جهات اتصال محددة قبل نشرها علنًا. وإذا لم تحصل مصر للطيران على هذه المعلومات مبكرًا، فقد تظل أنظمتها معرضة للتهديدات الأمنية لأن إجراءات المعالجة أو الوقاية ستتأخر."
     },
     "standard": {
       "name": {
@@ -2710,8 +2710,8 @@
     },
     "auditor": "zaina",
     "verify": {
-      "en": "Ask the client for examples of the restricted sources they receive and for examples of notifications received.",
-      "ar": "اطلب من العميل أمثلة على المصادر المقيّدة التي يتلقى منها معلومات وأمثلة على الإشعارات التي وصلته."
+      "en": "Ask the client to provide examples of those sources and show examples of notifications received.",
+      "ar": "اطلب من العميل تقديم أمثلة على تلك المصادر وعرض أمثلة على الإشعارات الواردة."
     },
     "evidence": {
       "en": [
@@ -2724,7 +2724,7 @@
       ]
     },
     "remedy": {
-      "en": "Identify the restricted aviation security channels EgyptAir is eligible to join, and register in them.",
+      "en": "Identify restricted aviation security channels EgyptAir is eligible to join and register in them",
       "ar": "حدّد قنوات أمن الطيران المقيّدة التي يحق لمصر للطيران الانضمام إليها وسجّل فيها."
     }
   },
@@ -2769,8 +2769,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask whether regulator contact lists and report forms are ready in advance. Ask who is responsible for sending the report. Ask whether legal reporting deadlines are included in the incident plan.",
-      "ar": "اسأل هل قوائم جهات اتصال الجهة التنظيمية ونماذج البلاغ جاهزة مسبقًا. اسأل من المسؤول عن إرسال البلاغ. اسأل هل المواعيد القانونية للإبلاغ مدرجة في خطة الاستجابة للحوادث."
+      "en": "Ask the client whether EgyptAir receives threat updates from aviation security groups (for example Aviation ISAC), whether regulator contact lists and report forms are ready in advance, and whether legal reporting deadlines are included in the incident plan. Request the incident response plan and the regulator reporting procedure.",
+      "ar": "اسأل العميل عمّا إذا كانت مصر للطيران تتلقى تحديثات عن التهديدات من مجموعات أمن الطيران (مثل Aviation ISAC)، وهل قوائم الاتصال بالجهات التنظيمية ونماذج البلاغات جاهزة مسبقًا، وهل المهل القانونية للإبلاغ مدرجة في خطة الحوادث. اطلب خطة الاستجابة للحوادث وإجراء الإبلاغ إلى الجهة التنظيمية."
     },
     "evidence": {
       "en": [
@@ -2783,8 +2783,8 @@
       ]
     },
     "remedy": {
-      "en": "Add clear regulator reporting steps to the incident response plan, including contacts, report forms, and deadlines.",
-      "ar": "أضف خطوات واضحة للإبلاغ للجهة التنظيمية إلى خطة الاستجابة للحوادث، تشمل جهات الاتصال ونماذج البلاغ والمواعيد النهائية."
+      "en": "Add clear regulator reporting steps to the incident response plan and sign up for an aviation cyber threat alert service.",
+      "ar": "أضف خطوات واضحة للإبلاغ إلى الجهة التنظيمية في خطة الاستجابة للحوادث، واشترك في خدمة تنبيهات التهديدات السيبرانية في مجال الطيران."
     }
   },
   {
@@ -2828,8 +2828,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask which centralized logging or SIEM platform is used. Ask which critical systems feed into it. Ask which alerts exist for high-risk events (for example repeated failed admin logins, mass passenger data queries, or off-hours privilege changes). Ask who monitors them around the clock.",
-      "ar": "اسأل عن منصة التسجيل المركزي أو SIEM المستخدمة. اسأل عن الأنظمة الحرجة التي تغذّيها. اسأل عن التنبيهات الموجودة للأحداث عالية الخطورة (مثل تكرار فشل دخول المسؤولين أو الاستعلامات الجماعية عن بيانات الركاب أو تغيير الصلاحيات خارج ساعات العمل). اسأل من يراقبها على مدار الساعة."
+      "en": "Ask the client which centralized logging or SIEM platform is used, which critical systems feed into it, which alerts exist for high-risk events (for example repeated failed admin logins, mass passenger data queries, or off-hours privilege changes), and who monitors them around the clock. Request the list of systems feeding the SIEM and the alert rules.",
+      "ar": "اسأل العميل عن منصة التسجيل المركزي أو SIEM المستخدمة، وأي الأنظمة الحرجة تغذّيها، وما التنبيهات الموجودة للأحداث عالية الخطورة (مثل تكرار محاولات دخول المسؤولين الفاشلة، أو الاستعلامات الجماعية عن بيانات الركاب، أو تغييرات الصلاحيات خارج ساعات العمل)، ومن يراقبها على مدار الساعة. اطلب قائمة الأنظمة التي تغذّي SIEM وقواعد التنبيه."
     },
     "evidence": {
       "en": [
@@ -2907,7 +2907,7 @@
       ]
     },
     "remedy": {
-      "en": "Write the plan with roles, contacts, and ransomware and data breach playbooks. Run a tabletop exercise every year and keep a printed copy.",
+      "en": "Write the plan with roles, contacts, and ransomware/data breach playbooks. Run a tabletop exercise yearly and keep a printed copy.",
       "ar": "اكتب الخطة بأدوارها وجهات اتصالها وأدلة تشغيل لبرامج الفدية وتسريب البيانات. أجرِ تمرينًا نظريًا (Tabletop) كل عام واحتفظ بنسخة مطبوعة."
     }
   },
@@ -2957,7 +2957,7 @@
     },
     "auditor": "fareed",
     "verify": {
-      "en": "Ask what channels staff use to report events, such as a hotline or a “report phishing” button. Check that these are covered in training and available 24/7 at all stations.",
+      "en": "Ask what channels staff use to report events (hotline, \"report phishing\" button). Check that these are covered in training and available 24/7 at all stations.",
       "ar": "اسأل عن القنوات التي يستخدمها الموظفون للإبلاغ عن الأحداث، مثل خط ساخن أو زر «الإبلاغ عن تصيّد». وتحقق من أنها مشمولة بالتدريب ومتاحة على مدار الساعة في جميع المحطات."
     },
     "evidence": {
@@ -2992,7 +2992,7 @@
     },
     "example": {
       "en": "After an incident caused by an attack, does EgyptAir's IT team have procedures or plans to restore the compromised systems, such as using backups, verifying that the system is safe to use, and returning it to normal operation?",
-      "ar": "بعد حادث ناتج عن هجوم، هل لدى فريق تقنية المعلومات في مصر للطيران إجراءات أو خطط لاستعادة الأنظمة المتضررة، مثل استخدام النسخ الاحتياطية والتحقق من أن النظام آمن للاستخدام وإعادته إلى التشغيل الطبيعي؟"
+      "ar": "بعد وقوع حادثة نتيجة هجوم ما، هل لدى فريق تقنية المعلومات في مصر للطيران إجراءات أو خطط لاستعادة الأنظمة المخترقة، مثل النسخ الاحتياطية، والتحقق من أن النظام آمن للاستخدام، وإعادته إلى التشغيل الطبيعي؟"
     },
     "why": {
       "en": "Time is needed to identify critical systems, define restoration steps, verify backup reliability, and test the recovery process to ensure systems can be restored safely.",
@@ -3022,7 +3022,7 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Request the IT system recovery procedures and review the backup and restoration procedures. Check records of previous recovery tests or exercises, and verify that restored systems are checked for security before returning to operation.",
+      "en": "Request the IT system recovery procedures. Review backup and restoration procedures. Check records of previous recovery tests or exercises. Verify that restored systems are checked for security before returning to operation.",
       "ar": "اطلب إجراءات استعادة أنظمة تقنية المعلومات وراجع إجراءات النسخ الاحتياطي والاستعادة. افحص سجلات اختبارات الاستعادة أو التمارين السابقة، وتحقق من فحص الأنظمة المستعادة أمنيًا قبل إعادتها إلى التشغيل."
     },
     "evidence": {
@@ -3040,8 +3040,8 @@
       ]
     },
     "remedy": {
-      "en": "Establish documented system recovery procedures and maintain secure, regularly tested backups. Verify restored systems are free from compromise before reconnecting them, and test the recovery procedures regularly, updating them when necessary.",
-      "ar": "ضع إجراءات موثّقة لاستعادة الأنظمة وحافظ على نسخ احتياطية آمنة تُختبر بانتظام. تحقق من خلو الأنظمة المستعادة من الاختراق قبل إعادة ربطها، واختبر إجراءات الاستعادة بانتظام وحدّثها عند الحاجة."
+      "en": "Establish documented system recovery procedures. Maintain secure and regularly tested backups. Verify restored systems are free from compromise before reconnecting them. Test recovery procedures regularly and update them when necessary.",
+      "ar": "ضع إجراءات موثقة لاستعادة الأنظمة. احتفظ بنسخ احتياطية آمنة تُختبر بانتظام. تحقق من خلو الأنظمة المستعادة من الاختراق قبل إعادة توصيلها. اختبر إجراءات الاستعادة بانتظام وحدّثها عند الحاجة."
     }
   },
   {
@@ -3062,8 +3062,8 @@
       "ar": "إذا أدى هجوم سيبراني أو عطل في النظام إلى توقف حواسيب تسجيل الوصول والصعود في مطار القاهرة الدولي وقت الذروة، فهل يستطيع موظفو الأرض التحول إلى القوائم الورقية والنماذج اليدوية لمواصلة الرحلات بأمان، ومتى تدرّبوا على ذلك آخر مرة؟"
     },
     "why": {
-      "en": "Even with good backups, recovery takes hours. Without practiced manual backup steps, check-in and boarding stop during that time, causing delays, cancellations, and major costs.",
-      "ar": "حتى مع وجود نسخ احتياطية جيدة تستغرق الاستعادة ساعات. وبدون خطوات احتياطية يدوية مجرَّبة يتوقف تسجيل الوصول والصعود خلال هذه الفترة، مما يسبب تأخيرات وإلغاءات وتكاليف كبيرة."
+      "en": "Airlines run on tight schedules. Without practiced manual backup steps, even a short computer outage or ransomware attack can stop flights, cause major delays, and cost a lot of money.",
+      "ar": "تعمل شركات الطيران وفق جداول زمنية دقيقة. وبدون خطوات احتياطية يدوية جرى التدرب عليها، قد يوقف حتى انقطاع قصير في الحواسيب أو هجوم فدية الرحلات ويسبب تأخيرات كبيرة وخسائر مالية جسيمة."
     },
     "standard": {
       "name": {
@@ -3085,8 +3085,8 @@
     },
     "auditor": "youssef",
     "verify": {
-      "en": "Ask whether written manual backup guides exist for check-in, baggage tracking, and flight weight sheets. Ask how often ground staff practice them. Ask how long systems can be down before flights get canceled.",
-      "ar": "اسأل هل توجد أدلة احتياطية يدوية مكتوبة لتسجيل الوصول وتتبع الأمتعة وأوراق وزن الرحلة. اسأل عن عدد مرات تدرب موظفي الأرض عليها. اسأل عن المدة التي يمكن أن تتوقف فيها الأنظمة قبل إلغاء الرحلات."
+      "en": "Ask the client if written manual backup guides exist for check-in, baggage tracking, and flight weight sheets, how often ground staff practice them, and how long systems can be down before flights get canceled. Request the continuity plan and the record of the last drill.",
+      "ar": "اسأل العميل عمّا إذا كانت توجد أدلة احتياطية يدوية مكتوبة لإنهاء إجراءات السفر وتتبع الأمتعة وأوراق أوزان الرحلات، وكم مرة يتدرب عليها موظفو الخدمات الأرضية، وكم من الوقت يمكن أن تتوقف الأنظمة قبل أن تُلغى الرحلات. اطلب خطة استمرارية الأعمال وسجل آخر تمرين."
     },
     "evidence": {
       "en": [
