@@ -506,7 +506,7 @@
         "ar": "PAN is rendered unreadable anywhere it is stored."
       },
       "type": "secondary",
-      "url": "https://www.pcisecuritystandards.org/document_library?category=pcidss",
+      "url": "https://docs-prv.pcisecuritystandards.org/PCI%20DSS/Standard/PCI-DSS-v4_0_1.pdf",
       "publicationUrl": "",
       "summary": {
         "en": "Make stored card numbers unreadable.",
@@ -1989,8 +1989,8 @@
       },
       "clause": "8.10",
       "excerpt": {
-        "en": "…should be deleted when no longer required",
-        "ar": "…should be deleted when no longer required"
+        "en": "Information stored in information systems, devices or in any other storage media should be deleted when no longer required",
+        "ar": "Information stored in information systems, devices or in any other storage media should be deleted when no longer required"
       },
       "type": "secondary",
       "url": "https://www.educacao.pr.gov.br/sites/seed/files/documento/2025-08/sd_iso_27002_controles_seguranca_informacao.pdf",
@@ -2307,8 +2307,8 @@
       },
       "clause": "8.4",
       "excerpt": {
-        "en": "Read and write access to source code … should be appropriately managed",
-        "ar": "Read and write access to source code … should be appropriately managed"
+        "en": "Read and write access to source code, development tools and software libraries should be appropriately managed",
+        "ar": "Read and write access to source code, development tools and software libraries should be appropriately managed"
       },
       "type": "secondary",
       "url": "https://www.educacao.pr.gov.br/sites/seed/files/documento/2025-08/sd_iso_27002_controles_seguranca_informacao.pdf",

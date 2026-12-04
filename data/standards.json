@@ -30,8 +30,8 @@
       "ar": "ISO/IEC 27002:2022"
     },
     "description": {
-      "en": "An international code of practice with 93 information security controls in four themes (organizational, people, physical, technological). It is the guidance that accompanies the certifiable ISO/IEC 27001. The full text is paywalled, so the wording shown here was confirmed from public control summaries.",
-      "ar": "مدوّنة ممارسات دولية تضم 93 ضابطًا لأمن المعلومات في أربعة محاور (تنظيمية وبشرية ومادية وتقنية)، وهي الإرشاد المرافق للمعيار ISO/IEC 27001 القابل للاعتماد. النص الكامل مدفوع، لذا تم التأكد من الصياغة المعروضة هنا من ملخصات عامة للضوابط."
+      "en": "An international code of practice with 93 information security controls in four themes (organizational, people, physical, technological). It is the guidance that accompanies the certifiable ISO/IEC 27001.",
+      "ar": "مدوّنة ممارسات دولية تضم 93 ضابطًا لأمن المعلومات في أربعة محاور (تنظيمية وبشرية ومادية وتقنية)، وهي الإرشاد المرافق للمعيار ISO/IEC 27001 القابل للاعتماد."
     },
     "url": "https://www.educacao.pr.gov.br/sites/seed/files/documento/2025-08/sd_iso_27002_controles_seguranca_informacao.pdf"
   },
@@ -57,7 +57,7 @@
       "en": "The Payment Card Industry Data Security Standard: technical and operational requirements for every organization that stores, processes, or transmits payment card data. It is set by the card brands, not by law.",
       "ar": "معيار أمن بيانات صناعة بطاقات الدفع: متطلبات تقنية وتشغيلية لكل جهة تخزّن بيانات بطاقات الدفع أو تعالجها أو تنقلها. تضعه شبكات البطاقات وليس القانون."
     },
-    "url": "https://www.pcisecuritystandards.org/document_library?category=pcidss"
+    "url": "https://docs-prv.pcisecuritystandards.org/PCI%20DSS/Standard/PCI-DSS-v4_0_1.pdf"
   },
   {
     "key": "IATA IOSA Standards Manual, Edition 16 Revision 3",
@@ -90,8 +90,8 @@
       "ar": "ISO/IEC 27001:2022"
     },
     "description": {
-      "en": "The international standard for an information security management system. It is the certifiable standard; ISO/IEC 27002 gives the detailed controls that support it. The full text is paywalled.",
-      "ar": "المعيار الدولي لنظام إدارة أمن المعلومات، وهو المعيار القابل للحصول على شهادة، بينما يقدّم ISO/IEC 27002 الضوابط التفصيلية الداعمة له. والنص الكامل مدفوع."
+      "en": "The international standard for an information security management system. It is the certifiable standard; ISO/IEC 27002 gives the detailed controls that support it.",
+      "ar": "المعيار الدولي لنظام إدارة أمن المعلومات، وهو المعيار القابل للحصول على شهادة، بينما يقدّم ISO/IEC 27002 الضوابط التفصيلية الداعمة له."
     },
     "url": ""
   }

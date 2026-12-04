@@ -15,7 +15,7 @@ const strings = {
   confirmPassYes:['Yes, control in place','نعم، الضابط قائم'], confirmGapYes:['Yes, record the gap','نعم، سجّل الفجوة'], says:['says','يقول'], clarify:['Should I clarify?','هل أوضّح؟'], hideClarify:['Got it','فهمت'], preflight:['Pre-flight check','فحص ما قبل الإقلاع'], passLamp:['Control verified','الضابط مُتحقَّق منه'], gapLamp:['Gap flagged','تم رصد فجوة'], checkLine:['Check','الفحص'], fixLine:['Fix','المعالجة'],
   noGaps:['No active gaps recorded.','لا توجد فجوات نشطة مسجّلة.'],
   empty:['No checklist items to show.','لا توجد بنود لعرضها.'], 
-  hide:['Hide completed','إخفاء البنود المكتملة'], doneBtn:['View completed items','عرض البنود المكتملة'], doneTitle:['Completed items','البنود المكتملة'], reopen:['Mark uncompleted','إعادة فتح البند'], noneDone:['Nothing is marked complete yet.','لا توجد بنود مكتملة بعد.'], milky:['Meh, even Milky would understand it','عادي، حتى ميلكي هتفهمها'], details:['Justification','المبرر'],
+  hide:['Hide completed','إخفاء البنود المكتملة'], doneBtn:['View completed items','عرض البنود المكتملة'], doneTitle:['Completed items','البنود المكتملة'], reopen:['Mark uncompleted','إعادة فتح البند'], pasteStd:['Paste standard procedure','لصق الإجراء القياسي'], noneDone:['Nothing is marked complete yet.','لا توجد بنود مكتملة بعد.'], milky:['Meh, even Milky would understand it','عادي، حتى ميلكي هتفهمها'], details:['Justification','المبرر'],
   example:['Clarification example','مثال توضيحي'], actions:['Action items','الإجراءات المطلوبة'],
   why:['Justification','المبرر'], standard:['Standard & Control','المعيار والضابط'],
   comment:['Comments','التعليقات'], result:['Audit result','نتيجة التدقيق'], goToItem:['Go to item','انتقل إلى البند'],
@@ -26,8 +26,7 @@ const strings = {
   id:['Item ID','معرّف البند'], name:['Standard name and edition','اسم المعيار وإصداره'],
   clause:['Clause / control ID','رقم البند أو الضابط'], excerpt:['Relevant excerpt','المقتطف ذي الصلة'],
   url:['Source URL','رابط المصدر'], type:['Excerpt status','حالة المقتطف'],
-  verified:['Verified excerpt (English) / Arabic translation','مقتطف إنجليزي موثّق / ترجمة عربية'],
-  paraphrase:['Paraphrase','إعادة صياغة'], unverified:['Needs verification','يحتاج إلى تحقق'],
+  paraphrase:['Paraphrase','إعادة صياغة'],
   source:['Open ICAO source excerpt','فتح مصدر المقتطف من الإيكاو'], publication:['Full publication URL','رابط الإصدار الكامل'], full:['View full publication','عرض الإصدار الكامل'], close:['Close','إغلاق'], save:['Save','حفظ'],
   cancel:['Cancel','إلغاء'], gapText:['Gap description','وصف الفجوة'], follow:['Follow-up action','إجراء المتابعة'],
   loadError:['Could not load the checklist. Refresh to try again.','تعذّر تحميل القائمة. أعد تحميل الصفحة للمحاولة مرة أخرى.'],
@@ -38,7 +37,6 @@ const strings = {
   other:['Other','أخرى'],
   noMatch:['No items in the selected domains match the current view.','لا توجد بنود مطابقة في المجالات المحددة.'],
   plan:['Action plan','خطة العمل'],
-  secondary:['Wording confirmed from public summaries','صياغة مؤكدة من ملخصات عامة'],
   tabChecklist:['Checklist','قائمة التدقيق'], tabInfo:['Extra information','معلومات إضافية'],
   tabChecklistSub:['Flight deck','قمرة القيادة'], tabInfoSub:['Navigation chart','خريطة الملاحة'],
   moreInfo:['Extra information','معلومات إضافية'],
@@ -183,13 +181,13 @@ const resultIcons = {
   pass:'<path d="m4 12 5 5L20 6"/>',
   gap:'<path d="M12 4 2.5 20h19Z"/><path d="M12 10v4.5M12 17.5v.5"/>'
 };
-const followOf = item => item.follow ?? localized(item.remedy);
+const followOf = item => item.follow ?? '';
 function resultBar(item) {
   const buttons = ['pass','gap'].map(key => `<button type="button" class="res res-${key}" data-action="result" data-id="${escape(item.id)}" data-value="${key}"
     aria-pressed="${item.outcome === key}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${resultIcons[key]}</svg>${t(key)}</button>`).join('');
   const notes = item.outcome === 'gap' ? `<div class="gap-fields">
     <label class="field">${t('gapText')}<textarea rows="2" dir="auto" data-gap="gapText" data-id="${escape(item.id)}" placeholder="${t('gapPlaceholder')}">${escape(item.gapText ?? '')}</textarea></label>
-    <label class="field">${t('follow')}<textarea rows="2" dir="auto" data-gap="follow" data-id="${escape(item.id)}">${escape(followOf(item))}</textarea></label></div>` : '';
+    <div class="field"><span class="field-head"><label for="follow-${escape(item.id)}">${t('follow')}</label><button type="button" class="paste" data-action="paste" data-id="${escape(item.id)}">${t('pasteStd')}</button></span><textarea id="follow-${escape(item.id)}" rows="2" dir="auto" data-gap="follow" data-id="${escape(item.id)}">${escape(followOf(item))}</textarea></div></div>` : '';
   return `<div class="result" role="group" aria-label="${t('result')}"><span class="result-label">${t('result')}:</span>${buttons}</div>${notes}`;
 }
 
@@ -262,10 +260,10 @@ function showPlan() {
 // Brief look at everything already marked done, with a way to take an item back out of that list.
 function showDone() {
   const done = state.items.filter(item => item.outcome).sort(byPriority);
-  dialog(t('doneTitle'), `<div class="dialog-content done-list">${done.map(item => `<article class="done-row"><div class="row"><small><bdi>${escape(item.id)}</bdi></small>
-      <span class="tag done-${item.outcome}">${t(item.outcome === 'pass' ? 'passLamp' : 'gapLamp')}</span></div>
+  dialog(t('doneTitle'), `<div class="dialog-content done-list">${done.map(item => `<article class="done-row done-${item.outcome}">
+      <div class="panel-top"><span class="lamp" aria-hidden="true"></span><span class="lamp-text">${t(item.outcome === 'pass' ? 'passLamp' : 'gapLamp')}</span><span class="panel-id"><bdi>${escape(item.id)}</bdi></span></div>
       <p>${localized(item.question)}</p>
-      <button type="button" class="reopen" data-action="reopen" data-id="${escape(item.id)}">${t('reopen')}</button></article>`).join('') || `<p class="muted">${t('noneDone')}</p>`}</div>`, 'done');
+      <button type="button" class="reopen" data-action="reopen" data-id="${escape(item.id)}"><i aria-hidden="true"></i>${t('reopen')}</button></article>`).join('') || `<p class="muted">${t('noneDone')}</p>`}</div>`, 'done');
 }
 
 function gapCard(item) {
@@ -517,7 +515,7 @@ function infoPage() {
       const hit = highlight?.std === nameEn && highlight?.clause === clause;
       const first = index === 0 ? `<td class="std" rowspan="${clauses.length}"><strong>${localized(info.name)}</strong>${info.description ? `<p>${localized(info.description)}</p>` : ''}</td>` : '';
       return `<tr class="ctl ${hit ? 'hl' : ''}">${first}<td><span class="stub-clause"><bdi>${escape(clause)}</bdi></span>${ref.summary ? `<span class="tag">${localized(ref.summary)}</span>` : ''}${ref.also ? `<span class="tag also"><bdi>${t('alsoLabel')} ${localized(ref.also)}</bdi></span>` : ''}</td>
-        <td><blockquote class="preserve"><bdi>${localized(ref.excerpt)}</bdi></blockquote><span class="tag">${t(ref.type)}</span>${url ? `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${t('openSource')}</a>` : ''}</td>
+        <td><blockquote class="preserve"><bdi>${localized(ref.excerpt)}</bdi></blockquote>${url ? `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${t('openSource')}</a>` : ''}</td>
       </tr>`;
     }).join('');
   }).join('');
@@ -605,7 +603,7 @@ function showInfo(item) {
       <article class="pop-card bag-open"><small>${t('standard')}</small>
         <h3>${localized(ref.name || {})}</h3><span class="stub-clause"><bdi>${escape(ref.clause || '')}</bdi></span>
         ${ref.excerpt ? `<blockquote class="preserve"><bdi>${localized(ref.excerpt)}</bdi></blockquote>` : ''}
-        ${ref.also ? `<p class="also-line"><bdi>${t('alsoLabel')} ${localized(ref.also)}</bdi></p>` : ''}<p><span class="tag">${t(ref.type || 'unverified')}</span></p>
+        ${ref.also ? `<p class="also-line"><bdi>${t('alsoLabel')} ${localized(ref.also)}</bdi></p>` : ''}
         ${url ? `<p><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${t('openSource')}</a></p>` : ''}</article>
     </div>
     <div class="belt" aria-hidden="true"><div class="belt-track">${belt}${belt}</div></div>
@@ -639,6 +637,12 @@ document.addEventListener('click', event => {
     case 'auditor': state.auditor = id; animateCards = true; refocus = `button[data-action="auditor"][data-id="${id}"]`; save(); break;
     case 'plan': showPlan(); break;
     case 'done': showDone(); break;
+    case 'paste': {
+      // Drops the item's standard remedy into the follow-up box; existing text is kept above it.
+      const box = control.closest('.field').querySelector('textarea'), std = localized(item.remedy);
+      if (!box.value.includes(std)) box.value = box.value.trim() ? box.value.trim() + '\n\n' + std : std;
+      item.follow = box.value.trim(); persist(); box.focus(); break;
+    }
     case 'reopen': item.outcome = undefined; flipId = item.id; save(); showDone(); break;
     case 'sort': state.sort = state.sort === 'asc' ? 'desc' : 'asc'; animateCards = true; refocus = 'button[data-action="sort"]'; save(); break;
     case 'hide': state.hide = !state.hide; refocus = 'button[data-action="hide"]'; save(); break;
