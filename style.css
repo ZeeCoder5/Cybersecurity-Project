@@ -2339,3 +2339,7 @@ html[lang=ar] .gc-sec span { letter-spacing:normal; text-transform:none; font-si
 .reopen.goto { margin:2px 0 0; justify-self:start; }
 html[lang=ar] dialog[data-kind] #dialog-title,html[lang=ar] .lamp-text,html[lang=ar] .reopen,html[lang=ar] .paste,html[lang=ar] .plan-lcd { letter-spacing:normal; text-transform:none; font-family:inherit; }
 html[lang=ar] .plan-lcd { font-size:13px; }
+/* Long lists in the plan and completed pop-ups scroll inside the dialog */
+dialog[data-kind=plan],dialog[data-kind=done],dialog[data-kind=pass],dialog[data-kind=gap] { overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; }
+/* Sort switch rests in the middle for the checklist's own order */
+.toggle.mid i { inset-block-end:auto; inset-block-start:calc(50% - 8px); }

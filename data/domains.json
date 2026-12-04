@@ -1,16 +1,5 @@
 [
   {
-    "key": "access",
-    "name": {
-      "en": "Access Control & Identity Management",
-      "ar": "إدارة الوصول والهوية"
-    },
-    "description": {
-      "en": "Who can reach which systems, and how they prove who they are.",
-      "ar": "من يمكنه الوصول إلى أي الأنظمة، وكيف يثبت هويته."
-    }
-  },
-  {
     "key": "risk",
     "name": {
       "en": "Risk Management",
@@ -19,17 +8,6 @@
     "description": {
       "en": "Knowing which systems matter most and protecting them in proportion to the risk.",
       "ar": "معرفة الأنظمة الأكثر أهمية وحمايتها بما يتناسب مع المخاطر."
-    }
-  },
-  {
-    "key": "network",
-    "name": {
-      "en": "Network & Infrastructure Security",
-      "ar": "أمن الشبكات والبنية التحتية"
-    },
-    "description": {
-      "en": "Firewalls, segmentation, and the safeguards on data in motion.",
-      "ar": "جدران الحماية وفصل الشبكات وضوابط حماية البيانات أثناء نقلها."
     }
   },
   {
@@ -44,28 +22,6 @@
     }
   },
   {
-    "key": "incident",
-    "name": {
-      "en": "Incident Response & Business Continuity",
-      "ar": "الاستجابة للحوادث واستمرارية الأعمال"
-    },
-    "description": {
-      "en": "Detecting, containing, and recovering from an attack while operations continue.",
-      "ar": "اكتشاف الهجوم واحتواؤه والتعافي منه مع استمرار العمليات."
-    }
-  },
-  {
-    "key": "data",
-    "name": {
-      "en": "Data Protection & Encryption",
-      "ar": "حماية البيانات والتشفير"
-    },
-    "description": {
-      "en": "Safeguarding sensitive information at rest and in transit.",
-      "ar": "حماية المعلومات الحساسة أثناء تخزينها ونقلها."
-    }
-  },
-  {
     "key": "vendor",
     "name": {
       "en": "Vendor & Supply Chain Risk",
@@ -77,6 +33,17 @@
     }
   },
   {
+    "key": "access",
+    "name": {
+      "en": "Access Control & Identity Management",
+      "ar": "إدارة الوصول والهوية"
+    },
+    "description": {
+      "en": "Who can reach which systems, and how they prove who they are.",
+      "ar": "من يمكنه الوصول إلى أي الأنظمة، وكيف يثبت هويته."
+    }
+  },
+  {
     "key": "training",
     "name": {
       "en": "Cybersecurity Awareness and Training",
@@ -85,6 +52,17 @@
     "description": {
       "en": "Making sure staff recognize threats and know their security duties.",
       "ar": "ضمان قدرة الموظفين على اكتشاف التهديدات ومعرفة مسؤولياتهم الأمنية."
+    }
+  },
+  {
+    "key": "network",
+    "name": {
+      "en": "Network & Infrastructure Security",
+      "ar": "أمن الشبكات والبنية التحتية"
+    },
+    "description": {
+      "en": "Firewalls, segmentation, and the safeguards on data in motion.",
+      "ar": "جدران الحماية وفصل الشبكات وضوابط حماية البيانات أثناء نقلها."
     }
   },
   {
@@ -110,6 +88,17 @@
     }
   },
   {
+    "key": "data",
+    "name": {
+      "en": "Data Protection & Encryption",
+      "ar": "حماية البيانات والتشفير"
+    },
+    "description": {
+      "en": "Safeguarding sensitive information at rest and in transit.",
+      "ar": "حماية المعلومات الحساسة أثناء تخزينها ونقلها."
+    }
+  },
+  {
     "key": "threat",
     "name": {
       "en": "Threat Intelligence and Monitoring",
@@ -118,6 +107,17 @@
     "description": {
       "en": "Collects security logs, tracks aviation-specific cyber threats, and raises alerts and regulator reports on suspicious activity in time to act.",
       "ar": "يجمع سجلات الأمن ويتتبع التهديدات السيبرانية الخاصة بالطيران، ويرفع التنبيهات والبلاغات للجهات التنظيمية عند الاشتباه بنشاط ضار في الوقت المناسب."
+    }
+  },
+  {
+    "key": "incident",
+    "name": {
+      "en": "Incident Response & Business Continuity",
+      "ar": "الاستجابة للحوادث واستمرارية الأعمال"
+    },
+    "description": {
+      "en": "Detecting, containing, and recovering from an attack while operations continue.",
+      "ar": "اكتشاف الهجوم واحتواؤه والتعافي منه مع استمرار العمليات."
     }
   }
 ]

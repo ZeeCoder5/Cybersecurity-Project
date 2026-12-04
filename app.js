@@ -22,7 +22,7 @@ const strings = {
   gapPlaceholder:['What did the client fail to show?','ما الذي عجز العميل عن إثباته؟'],
   risk:['Risk','الخطورة'], urgency:['Urgency','الأولوية الزمنية'], high:['High','مرتفعة'],
   medium:['Medium','متوسطة'], low:['Low','منخفضة'], immediate:['Immediate','فوري'],
-  days:['days','يومًا'], title:['Title','العنوان'], domain:['Domain','المجال'], question:['Audit question','سؤال التدقيق'],
+  days:['days','يومًا'], sixPlus:['6+ months','أكثر من 6 أشهر'], title:['Title','العنوان'], domain:['Domain','المجال'], question:['Audit question','سؤال التدقيق'],
   id:['Item ID','معرّف البند'], name:['Standard name and edition','اسم المعيار وإصداره'],
   clause:['Clause / control ID','رقم البند أو الضابط'], excerpt:['Relevant excerpt','المقتطف ذي الصلة'],
   url:['Source URL','رابط المصدر'], type:['Excerpt status','حالة المقتطف'],
@@ -47,7 +47,7 @@ const strings = {
   fullRef:['Open full reference','فتح المرجع الكامل'], definition:['Definition','التعريف'], standardCol:['Standard','المعيار'], controlCol:['Control','الضابط'],
   infoDomains:['Domains','المجالات'], infoStandards:['Standards and controls','المعايير والضوابط'],
   wording:['Exact wording','الصياغة الحرفية'], usedBy:['Used by items','البنود التي تستخدمه'], openSource:['Open source','فتح المصدر'],
-  sortBy:['Sort by priority','الترتيب حسب الأولوية'], sortDefault:['By domain','حسب المجال'], sortDesc:['Highest priority first','الأعلى أولوية أولًا'], sortAsc:['Lowest priority first','الأقل أولوية أولًا'],
+  sortBy:['Sort by priority','الترتيب حسب الأولوية'], sortFlow:['Checklist order','ترتيب القائمة'], sortDesc:['Highest priority first','الأعلى أولوية أولًا'], sortAsc:['Lowest priority first','الأقل أولوية أولًا'],
   questionsLabel:['Questions to ask','أسئلة للطرح'], evidenceLabel:['Evidence to request (tick when seen)','الأدلة المطلوب طلبها (علّم عند الاطلاع)'], skip:['Skip','تخطَّ'],
   splashLine:['Boarding the audit…','جارٍ الصعود إلى رحلة التدقيق…']
 };
@@ -116,7 +116,7 @@ async function start() {
     state = {lang: saved?.lang === 'ar' ? 'ar' : 'en', hide: !!saved?.hide,
       selected: Array.isArray(saved?.selected) ? saved.selected : [],
       auditor: auditors.some(person => person.key === saved?.auditor) ? saved.auditor : '',
-      sort: saved?.sort === 'asc' ? 'asc' : 'desc',
+      sort: ['flow','desc','asc'].includes(saved?.sortMode) ? saved.sortMode : 'flow',
       items: baseItems.map(base => ({...base, ...progress[base.id]}))};
     // The old "needs evidence" result is gone: those items simply return to Open.
     for (const item of state.items) if (item.outcome !== 'pass' && item.outcome !== 'gap') delete item.outcome;
@@ -129,9 +129,9 @@ async function start() {
 
 // A single save operation keeps checklist, summary, and register in sync.
 function persist() {
-  const {lang, hide, selected, auditor, sort} = state;
+  const {lang, hide, selected, auditor, sort: sortMode} = state;
   const progress = Object.fromEntries(state.items.map(item => [item.id, pickProgress(item, baseItems.find(base => base.id === item.id))]));
-  try { localStorage.setItem(storageKey, JSON.stringify({lang, hide, selected, auditor, sort, progress})); }
+  try { localStorage.setItem(storageKey, JSON.stringify({lang, hide, selected, auditor, sortMode, progress})); }
   catch { storageFailed = true; }
 }
 function save() {
@@ -141,7 +141,7 @@ function save() {
 
 const button = (action, key, id = '', classes = '') =>
   `<button type="button" data-action="${action}" data-id="${escape(id)}" class="${classes}">${t(key)}</button>`;
-const deadline = days => days === 0 ? t('immediate') : `${days} ${t('days')}`;
+const deadline = days => days === 0 ? t('immediate') : days >= 365 ? t('sixPlus') : `${days} ${t('days')}`;
 const label = (key, value) => `<section><small>${t(key)}</small><p class="preserve">${value}</p></section>`;
 // Workflow status follows the audit result: nothing recorded is Open, a gap is In progress until it
 // is remediated, and a control confirmed in place is Closed.
@@ -412,7 +412,7 @@ function domainGroup({domain, shown}, order) {
       <div class="domain-title"><h3 id="dg-${escape(domain.key)}">${localized(domain.name)}</h3>
         ${domain.description ? `<p>${localized(domain.description)}</p>` : ''}</div>
       <span class="count-badge">${countText(shown.length)}</span></div>
-    ${[...shown].sort((p, q) => state.sort === 'asc' ? byPriority(q, p) : byPriority(p, q)).map(item => card(item, order.next++)).join('')}</section>`;
+    ${(state.sort === 'flow' ? shown : [...shown].sort((p, q) => state.sort === 'asc' ? byPriority(q, p) : byPriority(p, q))).map(item => card(item, order.next++)).join('')}</section>`;
 }
 
 function render() {
@@ -469,15 +469,16 @@ function render() {
   // Domains stay as sections, but follow the sort too: the section holding the top (or lowest) priority item comes first.
   const level = item => rank[item.risk] * 1000 - item.days;
   const edge = group => state.sort === 'asc' ? Math.min(...group.shown.map(level)) : Math.max(...group.shown.map(level));
-  chosen.sort((g, h) => state.sort === 'asc' ? edge(g) - edge(h) : edge(h) - edge(g));
+  if (state.sort !== 'flow') chosen.sort((g, h) => state.sort === 'asc' ? edge(g) - edge(h) : edge(h) - edge(g));
   const order = {next:0};
+  const sortKey = {flow:'sortFlow', desc:'sortDesc', asc:'sortAsc'}[state.sort];
   document.querySelector('#checklist').innerHTML = `<h2 class="section-title">${t('checklist')}</h2>
     <div class="toolbar">${filterMenu(groups, items.length)}<div class="tools">
       <div class="tool sort-tool"><span class="tool-name">${t('sortBy')}</span><div class="sort-rig">
         <span class="arrow ${state.sort === 'desc' ? 'on' : ''}" title="${t('sortDesc')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M3.5 8 8 13l4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <button type="button" class="toggle ${state.sort === 'asc' ? 'up' : ''}" data-action="sort" role="switch" aria-checked="${state.sort === 'asc'}" aria-label="${t('sortBy')}: ${t(state.sort === 'asc' ? 'sortAsc' : 'sortDesc')}"><i></i></button>
+        <button type="button" class="toggle ${state.sort === 'asc' ? 'up' : state.sort === 'flow' ? 'mid' : ''}" data-action="sort" role="switch" aria-checked="${state.sort === 'flow' ? 'mixed' : state.sort === 'asc'}" aria-label="${t('sortBy')}: ${t(sortKey)}"><i></i></button>
         <span class="arrow ${state.sort === 'asc' ? 'on' : ''}" title="${t('sortAsc')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V4M3.5 8 8 3l4.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <span class="lcd" aria-live="polite">&gt; ${t(state.sort === 'asc' ? 'sortAsc' : 'sortDesc')}</span></div>
+        <span class="lcd" aria-live="polite">&gt; ${t(sortKey)}</span></div>
       <div class="tool"><span class="tool-name">${t('hide')}</span><div class="sort-rig"><i class="lamp-dot ${state.hide ? 'on' : ''}"></i>
         <button type="button" class="toggle ${state.hide ? 'up' : ''}" data-action="hide" role="switch" aria-checked="${state.hide}" aria-label="${t('hide')}"><i></i></button>
         <button type="button" class="peek" data-action="done" aria-label="${t('doneBtn')}" title="${t('doneBtn')}"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>${items.filter(item => item.outcome).length}</b></button></div></div>
@@ -646,7 +647,7 @@ document.addEventListener('click', event => {
       item.follow = box.value.trim(); persist(); box.focus(); break;
     }
     case 'reopen': item.outcome = undefined; flipId = item.id; save(); showDone(); break;
-    case 'sort': state.sort = state.sort === 'asc' ? 'desc' : 'asc'; animateCards = true; refocus = 'button[data-action="sort"]'; save(); break;
+    case 'sort': state.sort = {flow:'desc', desc:'asc', asc:'flow'}[state.sort]; animateCards = true; refocus = 'button[data-action="sort"]'; save(); break;
     case 'hide': state.hide = !state.hide; refocus = 'button[data-action="hide"]'; save(); break;
     case 'tab': setView(id); break;
     case 'info': showInfo(item); break;
