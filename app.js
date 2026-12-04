@@ -253,8 +253,8 @@ const byPriority = (a, b) => rank[b.risk] - rank[a.risk] || a.days - b.days || a
 // The action plan lists every gap, highest risk first, so it can be handed to the client.
 function showPlan() {
   const gaps = gapList(state.items);
-  dialog(t('plan'), `<div class="dialog-content"><p class="muted">${t('order')}</p>
-    ${gaps.map(gapCard).join('') || `<p class="muted">${t('noGaps')}</p>`}</div>`);
+  dialog(t('plan'), `<div class="dialog-content plan-list"><p class="lcd plan-lcd">&gt; ${t('order')}</p>
+    ${gaps.map(gapCard).join('') || `<p class="muted">${t('noGaps')}</p>`}</div>`, 'plan');
 }
 
 // Brief look at everything already marked done, with a way to take an item back out of that list.
@@ -263,14 +263,16 @@ function showDone() {
   dialog(t('doneTitle'), `<div class="dialog-content done-list">${done.map(item => `<article class="done-row done-${item.outcome}">
       <div class="panel-top"><span class="lamp" aria-hidden="true"></span><span class="lamp-text">${t(item.outcome === 'pass' ? 'passLamp' : 'gapLamp')}</span><span class="panel-id"><bdi>${escape(item.id)}</bdi></span></div>
       <p>${localized(item.question)}</p>
-      <button type="button" class="reopen" data-action="reopen" data-id="${escape(item.id)}"><i aria-hidden="true"></i>${t('reopen')}</button></article>`).join('') || `<p class="muted">${t('noneDone')}</p>`}</div>`, 'done');
+      <button type="button" class="reopen" data-action="reopen" data-id="${escape(item.id)}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2 2.4 20h19.2Z" fill="#ffd36b" stroke="#061a30" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v5.2M12 17.4v.4" stroke="#061a30" stroke-width="2.2" stroke-linecap="round"/></svg>${t('reopen')}</button></article>`).join('') || `<p class="muted">${t('noneDone')}</p>`}</div>`, 'done');
 }
 
-function gapCard(item) {
-  return `<article class="gap ${animateEntrance ? 'enter' : ''}"><div class="row"><small><bdi>${escape(item.id)}</bdi></small>${status(item)}</div>
-    <h3>${localized(item.title)}</h3><div class="meta">${riskBadge(item)}${urgencyBadge(item)}</div>
-    ${label('gapText',`<bdi>${escape(item.gapText || '—')}</bdi>`)}${label('follow',`<bdi>${escape(followOf(item))}</bdi>`)}
-    ${button('goto','goToItem',item.id)}</article>`;
+function gapCard(item, index) {
+  const sec = (key, text) => `<div class="gc-sec"><span>${t(key)}</span><p><bdi>${escape(text)}</bdi></p></div>`;
+  return `<article class="gap-card ${animateEntrance ? 'enter' : ''}" data-risk="${riskKey(item.risk)}">
+    <div class="panel-top"><span class="lamp" aria-hidden="true"></span><span class="lamp-text">${t('gapLamp')}</span><span class="panel-id"><bdi>${escape(item.id)}</bdi></span></div>
+    <div class="gc-body"><h3>${localized(item.title)}</h3><div class="meta">${riskBadge(item)}${urgencyBadge(item)}</div>
+      ${sec('gapText', item.gapText || '—')}${sec('follow', followOf(item) || '—')}
+      <button type="button" class="reopen goto" data-action="goto" data-id="${escape(item.id)}">${t('goToItem')}</button></div></article>`;
 }
 
 // Items point at a domain by key. Anything unmatched falls into an "Other" group instead of vanishing.

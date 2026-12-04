@@ -2309,13 +2309,33 @@ dialog[data-kind=done]::before { content:""; display:block; height:12px; margin:
 .done-row .lamp { animation:none; }
 .done-row p { margin:0; padding:14px 16px 6px; color:#0b2a4a; line-height:1.5; }
 .reopen { display:inline-flex; align-items:center; gap:9px; margin:6px 16px 14px; padding:7px 14px 7px 10px; color:#fff; font:600 .85rem/1 var(--mono,ui-monospace,monospace); letter-spacing:.04em; background:linear-gradient(180deg,#14385f,#0b2a4a); border:1px solid #061a30; border-radius:9px; box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #061a30; cursor:pointer; transition:transform .12s,filter .12s; }
-.reopen i { width:16px; height:26px; border-radius:6px; background:linear-gradient(180deg,#9aa6b4,#e6ecf3); box-shadow:inset 0 0 0 2px #061a30; position:relative; }
-.reopen i::after { content:""; position:absolute; inset:3px 3px auto; height:9px; border-radius:3px; background:#2ee59d; box-shadow:0 0 6px #2ee59d; }
-.reopen:hover { filter:brightness(1.2); transform:translateY(-1px); }
+.reopen svg { width:20px; height:20px; flex:none; filter:drop-shadow(0 0 4px rgba(255,211,107,.6)); }
+
 .reopen:active { transform:translateY(1px); }
 /* Follow-up field header with the paste button */
 .field-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .paste { padding:4px 10px; font:600 .75rem/1 var(--mono,ui-monospace,monospace); letter-spacing:.03em; color:#fff; background:linear-gradient(180deg,#14385f,#0b2a4a); border:1px solid #061a30; border-radius:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,.14); cursor:pointer; }
-.paste:hover { filter:brightness(1.25); }
+
 .field-head label { color:var(--muted); font-size:14px; font-weight:500; }
 .gap-fields .paste { color:#fff; }
+/* Hover on the new instrument buttons: stay dark, no white flash */
+.peek:hover,.peek:active { background:linear-gradient(180deg,#1a3a5e,#102642); filter:none; }
+.paste:hover,.paste:active { background:linear-gradient(180deg,#1d4776,#0f3156); filter:none; }
+.reopen:hover,.reopen:active { background:linear-gradient(180deg,#1d4776,#0f3156); filter:none; }
+/* Action plan pop-up */
+dialog[data-kind=plan] { --tone:#d93a50; --tone-lamp:#ff5468; border-top:0; padding-top:0; overflow:hidden; }
+dialog[data-kind=plan]::before { content:""; display:block; height:12px; margin:0 -22px 18px; background:repeating-linear-gradient(-45deg,#d93a50 0 12px,#0b2a4a 12px 24px); }
+.plan-list { display:grid; gap:14px; margin-top:6px; }
+.plan-lcd { display:block; padding:7px 12px; font-size:11px; }
+.gap-card { overflow:hidden; border:1px solid #e3b9bf; border-inline-start:5px solid #d93a50; border-radius:14px; background:linear-gradient(180deg,#fffaf6,#f7efe6); box-shadow:0 8px 18px -12px rgba(11,42,74,.6); }
+.gap-card.enter { animation:rise .5s cubic-bezier(.2,.7,.2,1) both; }
+.gap-card .panel-top { border-radius:0; }
+.gc-body { display:grid; gap:10px; padding:14px 16px 16px; }
+.gc-body h3 { margin:0; color:#0b2a4a; font-size:1.02rem; line-height:1.4; }
+.gc-sec { padding:9px 12px; background:#fff; border:1px dashed #c7a9ad; border-radius:10px; }
+.gc-sec span { display:block; margin-bottom:3px; font:700 10.5px var(--mono,ui-monospace,monospace); letter-spacing:.12em; text-transform:uppercase; color:#8a6a70; }
+html[lang=ar] .gc-sec span { letter-spacing:normal; text-transform:none; font-size:12.5px; }
+.gc-sec p { margin:0; color:#0b2a4a; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.5; }
+.reopen.goto { margin:2px 0 0; justify-self:start; }
+html[lang=ar] dialog[data-kind] #dialog-title,html[lang=ar] .lamp-text,html[lang=ar] .reopen,html[lang=ar] .paste,html[lang=ar] .plan-lcd { letter-spacing:normal; text-transform:none; font-family:inherit; }
+html[lang=ar] .plan-lcd { font-size:13px; }
