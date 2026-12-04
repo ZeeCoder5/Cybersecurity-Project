@@ -47,7 +47,7 @@ const strings = {
   fullRef:['Open full reference','فتح المرجع الكامل'], definition:['Definition','التعريف'], standardCol:['Standard','المعيار'], controlCol:['Control','الضابط'],
   infoDomains:['Domains','المجالات'], infoStandards:['Standards and controls','المعايير والضوابط'],
   wording:['Exact wording','الصياغة الحرفية'], usedBy:['Used by items','البنود التي تستخدمه'], openSource:['Open source','فتح المصدر'],
-  sortBy:['Sort by priority','الترتيب حسب الأولوية'], sortFlow:['Checklist order','ترتيب القائمة'], sortDesc:['Highest priority first','الأعلى أولوية أولًا'], sortAsc:['Lowest priority first','الأقل أولوية أولًا'],
+  sortBy:['Sort by priority','الترتيب حسب الأولوية'], sortFlow:['Most appropriate flow','التسلسل الأنسب'], sortDesc:['Highest priority first','الأعلى أولوية أولًا'], sortAsc:['Lowest priority first','الأقل أولوية أولًا'],
   questionsLabel:['Questions to ask','أسئلة للطرح'], evidenceLabel:['Evidence to request (tick when seen)','الأدلة المطلوب طلبها (علّم عند الاطلاع)'], skip:['Skip','تخطَّ'],
   splashLine:['Boarding the audit…','جارٍ الصعود إلى رحلة التدقيق…']
 };
@@ -475,9 +475,9 @@ function render() {
   document.querySelector('#checklist').innerHTML = `<h2 class="section-title">${t('checklist')}</h2>
     <div class="toolbar">${filterMenu(groups, items.length)}<div class="tools">
       <div class="tool sort-tool"><span class="tool-name">${t('sortBy')}</span><div class="sort-rig">
-        <span class="arrow ${state.sort === 'desc' ? 'on' : ''}" title="${t('sortDesc')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M3.5 8 8 13l4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <button type="button" class="toggle ${state.sort === 'asc' ? 'up' : state.sort === 'flow' ? 'mid' : ''}" data-action="sort" role="switch" aria-checked="${state.sort === 'flow' ? 'mixed' : state.sort === 'asc'}" aria-label="${t('sortBy')}: ${t(sortKey)}"><i></i></button>
-        <span class="arrow ${state.sort === 'asc' ? 'on' : ''}" title="${t('sortAsc')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V4M3.5 8 8 3l4.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <button type="button" class="arrow ${state.sort === 'desc' ? 'on' : ''}" data-action="sortset" data-value="desc" title="${t('sortDesc')}" aria-label="${t('sortDesc')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M3.5 8 8 13l4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="slider ${state.sort}" data-action="sort" role="slider" aria-valuemin="0" aria-valuemax="2" aria-valuenow="${{desc:0,flow:1,asc:2}[state.sort]}" aria-valuetext="${t(sortKey)}" aria-label="${t('sortBy')}"><i></i></button>
+        <button type="button" class="arrow ${state.sort === 'asc' ? 'on' : ''}" data-action="sortset" data-value="asc" title="${t('sortAsc')}" aria-label="${t('sortAsc')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V4M3.5 8 8 3l4.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         <span class="lcd" aria-live="polite">&gt; ${t(sortKey)}</span></div>
       <div class="tool"><span class="tool-name">${t('hide')}</span><div class="sort-rig"><i class="lamp-dot ${state.hide ? 'on' : ''}"></i>
         <button type="button" class="toggle ${state.hide ? 'up' : ''}" data-action="hide" role="switch" aria-checked="${state.hide}" aria-label="${t('hide')}"><i></i></button>
@@ -647,7 +647,16 @@ document.addEventListener('click', event => {
       item.follow = box.value.trim(); persist(); box.focus(); break;
     }
     case 'reopen': item.outcome = undefined; flipId = item.id; save(); showDone(); break;
-    case 'sort': state.sort = {flow:'desc', desc:'asc', asc:'flow'}[state.sort]; animateCards = true; refocus = 'button[data-action="sort"]'; save(); break;
+    case 'sortset': state.sort = state.sort === control.dataset.value ? 'flow' : control.dataset.value; animateCards = true; refocus = `button[data-value="${control.dataset.value}"]`; save(); break;
+    case 'sort': {
+      // Click on the track moves the knob one notch toward the side clicked; keyboard presses ping-pong through the notches.
+      const box = control.getBoundingClientRect(), rtl = document.documentElement.dir === 'rtl';
+      const toward = (event.clientX - box.left) / box.width < .5 !== rtl ? 'desc' : 'asc';
+      if (!event.detail) state.sort = state.sort === 'flow' ? (state.lastSide === 'desc' ? 'asc' : 'desc') : 'flow';
+      else state.sort = state.sort === 'flow' ? toward : state.sort === toward ? toward : 'flow';
+      if (state.sort !== 'flow') state.lastSide = state.sort;
+      animateCards = true; refocus = 'button[data-action="sort"]'; save(); break;
+    }
     case 'hide': state.hide = !state.hide; refocus = 'button[data-action="hide"]'; save(); break;
     case 'tab': setView(id); break;
     case 'info': showInfo(item); break;

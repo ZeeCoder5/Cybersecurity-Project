@@ -2343,3 +2343,14 @@ html[lang=ar] .plan-lcd { font-size:13px; }
 dialog[data-kind=plan],dialog[data-kind=done],dialog[data-kind=pass],dialog[data-kind=gap] { overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; }
 /* Sort switch rests in the middle for the checklist's own order */
 .toggle.mid i { inset-block-end:auto; inset-block-start:calc(50% - 8px); }
+
+/* Three-position slider for sorting */
+.slider { position:relative; width:64px; height:22px; padding:0; cursor:pointer; background:linear-gradient(180deg,#040c18,#16283f 50%,#040c18); border:1px solid #02070d; border-radius:8px; box-shadow:inset 0 2px 5px rgba(0,0,0,.8); }
+.slider::before { content:''; position:absolute; inset-block:4px; inset-inline-start:50%; width:2px; margin-inline-start:-1px; background:rgba(143,176,212,.35); border-radius:1px; }
+.slider i { position:absolute; inset-block:3px; width:20px; background:linear-gradient(180deg,#dfe7f0,#8795a5 55%,#7a8896); border-radius:5px; box-shadow:0 2px 3px rgba(0,0,0,.6); transition:inset-inline-start .15s; inset-inline-start:calc(50% - 10px); }
+.slider.desc i { inset-inline-start:3px; }
+.slider.asc i { inset-inline-start:calc(100% - 23px); }
+.slider:hover,.slider:active { background:linear-gradient(180deg,#040c18,#16283f 50%,#040c18); transform:none; filter:brightness(1.25); }
+.slider:focus-visible { outline:3px solid #ffd666; outline-offset:2px; }
+button.arrow { padding:0; cursor:pointer; }
+button.arrow:hover { background:#0a1a2e; transform:none; filter:brightness(1.3); }
