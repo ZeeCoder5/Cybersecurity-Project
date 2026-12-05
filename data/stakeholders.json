@@ -1,0 +1,77 @@
+[
+  {
+    "key": "ciso",
+    "name": {
+      "en": "Chief Information Security Officer (CISO)",
+      "ar": "رئيس أمن المعلومات (CISO)"
+    },
+    "short": {
+      "en": "CISO",
+      "ar": "رئيس أمن المعلومات"
+    },
+    "role": {
+      "en": "Owns security strategy, risk decisions, supplier governance, and contact with aviation authorities.",
+      "ar": "يتولى استراتيجية الأمن وقرارات المخاطر وحوكمة الموردين والتواصل مع جهات الطيران."
+    }
+  },
+  {
+    "key": "secmgr",
+    "name": {
+      "en": "Security Team Manager",
+      "ar": "مدير فريق الأمن"
+    },
+    "short": {
+      "en": "Security Manager",
+      "ar": "مدير الأمن"
+    },
+    "role": {
+      "en": "Runs the security programs: training, physical security, secure development, and incident readiness.",
+      "ar": "يدير برامج الأمن: التدريب والأمن المادي والتطوير الآمن والجاهزية للحوادث."
+    }
+  },
+  {
+    "key": "itadmin",
+    "name": {
+      "en": "IT & Network Administrator",
+      "ar": "مسؤول تقنية المعلومات والشبكات"
+    },
+    "short": {
+      "en": "IT & Network Admin",
+      "ar": "مسؤول التقنية والشبكات"
+    },
+    "role": {
+      "en": "Configures and operates systems, networks, accounts, encryption, and backups.",
+      "ar": "يهيّئ الأنظمة والشبكات والحسابات والتشفير والنسخ الاحتياطي ويشغّلها."
+    }
+  },
+  {
+    "key": "analyst",
+    "name": {
+      "en": "Security Analyst",
+      "ar": "محلل أمن"
+    },
+    "short": {
+      "en": "Security Analyst",
+      "ar": "محلل أمن"
+    },
+    "role": {
+      "en": "Monitors logs and traffic, tracks vulnerabilities and threats, and investigates alerts.",
+      "ar": "يراقب السجلات وحركة الشبكة ويتتبع الثغرات والتهديدات ويحقق في التنبيهات."
+    }
+  },
+  {
+    "key": "vendor",
+    "name": {
+      "en": "External Cybersecurity Provider",
+      "ar": "مزوّد خدمات الأمن السيبراني الخارجي"
+    },
+    "short": {
+      "en": "External Provider",
+      "ar": "مزوّد خارجي"
+    },
+    "role": {
+      "en": "Third-party specialists brought in for independent testing and specialist threat intelligence.",
+      "ar": "متخصصون من طرف ثالث للاختبار المستقل ومعلومات التهديدات المتخصصة."
+    }
+  }
+]

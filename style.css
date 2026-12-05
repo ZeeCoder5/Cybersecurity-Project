@@ -2354,3 +2354,89 @@ dialog[data-kind=plan],dialog[data-kind=done],dialog[data-kind=pass],dialog[data
 .slider:focus-visible { outline:3px solid #ffd666; outline-offset:2px; }
 button.arrow { padding:0; cursor:pointer; }
 button.arrow:hover { background:#0a1a2e; transform:none; filter:brightness(1.3); }
+
+/* Responsible-stakeholder stamp */
+.stamp,.om,.rp-owner { --ink:#1d4e89; --ink-lt:#9cc4f5; }
+[data-owner=ciso] { --ink:#a4262c; --ink-lt:#ff9aa0; }
+[data-owner=secmgr] { --ink:#1d4e89; --ink-lt:#9cc4f5; }
+[data-owner=itadmin] { --ink:#17694f; --ink-lt:#8fe0c0; }
+[data-owner=analyst] { --ink:#6b3fa0; --ink-lt:#cfb0f5; }
+[data-owner=vendor] { --ink:#9a5a08; --ink-lt:#ffd08a; }
+.stamp { position:relative; margin-inline-start:auto; display:inline-flex; align-items:center; gap:8px; padding:5px 11px 5px 9px; color:var(--ink); border:2px solid var(--ink); border-radius:8px; background:rgba(255,255,255,.28); transform:rotate(-3deg); opacity:.93; line-height:1; text-transform:uppercase; cursor:help; user-select:none; box-shadow:inset 0 0 0 3px rgba(255,255,255,.0); }
+.stamp::before { content:''; position:absolute; inset:2px; border:1px solid var(--ink); border-radius:5px; opacity:.55; pointer-events:none; }
+.stamp::after { content:''; position:absolute; inset:0; border-radius:6px; pointer-events:none; background:radial-gradient(circle at 12% 30%,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 38% 78%,#fff 0 .7px,transparent 1.3px),radial-gradient(circle at 63% 22%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 86% 64%,#fff 0 .7px,transparent 1.3px),radial-gradient(circle at 52% 52%,#fff 0 .6px,transparent 1.1px),radial-gradient(circle at 24% 60%,#fff 0 .6px,transparent 1.1px); opacity:.85; }
+.stamp svg { width:21px; height:21px; flex:none; }
+.stamp-in { display:grid; gap:3px; text-align:start; }
+.stamp-in small { font-size:8.5px; font-weight:700; letter-spacing:.24em; opacity:.8; }
+.stamp-in b { font-size:12px; font-weight:800; letter-spacing:.07em; white-space:nowrap; }
+.stamp.small { padding:3px 8px 3px 6px; gap:6px; }
+.stamp.small svg { width:16px; height:16px; }
+.stamp.small .stamp-in small { font-size:7.5px; }
+.stamp.small .stamp-in b { font-size:10.5px; }
+html[lang=ar] .stamp { text-transform:none; }
+html[lang=ar] .stamp-in small,html[lang=ar] .stamp-in b { letter-spacing:0; }
+html[lang=ar] .stamp { transform:rotate(3deg); }
+.card.enter .stamp { animation:stampIn .45s cubic-bezier(.2,1.5,.4,1) both; animation-delay:calc(var(--i,0) * 70ms + 420ms); }
+@keyframes stampIn { 0% { opacity:0; transform:rotate(-14deg) scale(1.8); } 62% { opacity:1; transform:rotate(-2deg) scale(.93); } 100% { opacity:.93; transform:rotate(-3deg) scale(1); } }
+html[lang=ar] .card.enter .stamp { animation-name:stampInAr; }
+@keyframes stampInAr { 0% { opacity:0; transform:rotate(14deg) scale(1.8); } 62% { opacity:1; transform:rotate(2deg) scale(.93); } 100% { opacity:.93; transform:rotate(3deg) scale(1); } }
+@media (prefers-reduced-motion:reduce) { .card.enter .stamp { animation:none; } }
+.meta .stamp { align-self:center; }
+
+/* Action plan: accountability strip and export button */
+.plan-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.plan-bar .plan-lcd { margin:0; flex:1 1 220px; }
+.reopen.export { display:inline-flex; align-items:center; gap:8px; }
+.reopen.export svg { width:16px; height:16px; flex:none; }
+.owner-matrix { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin:12px 0 14px; }
+.om { display:flex; align-items:center; gap:8px; padding:8px 10px; color:#12335e; font-size:12px; font-weight:700; background:color-mix(in srgb,var(--ink) 9%,#fff); border:1px solid color-mix(in srgb,var(--ink) 30%,#fff); border-inline-start:4px solid var(--ink); border-radius:8px; }
+.om svg { width:17px; height:17px; flex:none; color:var(--ink); }
+.om span { flex:1; line-height:1.2; }
+.om b { font-size:16px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.om[data-zero] { opacity:.4; }
+.gap-card .meta { align-items:center; }
+
+/* Printable action plan */
+#print-report { display:none; }
+@media print {
+  @page { size:A4; margin:14mm 13mm 16mm; }
+  body > *:not(#print-report) { display:none !important; }
+  html,body { background:#fff !important; }
+  #print-report { display:block; color:#12263f; font:11px/1.5 Inter,Cairo,system-ui,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #print-report * { box-sizing:border-box; }
+  .rp-head { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; padding-bottom:10px; border-bottom:3px solid #12335e; margin-bottom:14px; }
+  .rp-head small { display:block; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#52698a; }
+  .rp-head h1 { margin:3px 0 0; font-size:21px; line-height:1.2; color:#12335e; }
+  .rp-head p { margin:0; text-align:end; font-size:10.5px; color:#3c5272; }
+  .rp-sum { display:flex; gap:8px; margin-bottom:16px; }
+  .rp-sum div { flex:1; padding:8px 10px; border:1px solid #cdd8e6; border-radius:7px; background:#f3f7fc; }
+  .rp-sum b { display:block; font-size:20px; line-height:1.1; color:#12335e; }
+  .rp-sum span { font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#52698a; }
+  .rp-sum [data-risk=high] { background:#fdecec; border-color:#f0b9b9; } .rp-sum [data-risk=high] b { color:#a4262c; }
+  .rp-sum [data-risk=medium] { background:#fff6dc; border-color:#ecd48a; } .rp-sum [data-risk=medium] b { color:#8a5d00; }
+  #print-report h2 { margin:16px 0 8px; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:#12335e; break-after:avoid; }
+  .rp-table { width:100%; border-collapse:collapse; margin-bottom:6px; }
+  .rp-table th { padding:6px 8px; text-align:start; font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:#fff; background:#12335e; }
+  .rp-table td { padding:6px 8px; vertical-align:top; border-bottom:1px solid #d5deea; }
+  .rp-table td small { display:block; margin-top:1px; font-size:9.5px; color:#52698a; }
+  .rp-table .num { width:54px; text-align:center; font-weight:800; }
+  .rp-table .ids { color:#3c5272; font-size:10px; }
+  .rp-item { break-inside:avoid; margin:0 0 10px; padding:9px 11px 8px; border:1px solid #cdd8e6; border-inline-start:5px solid #7e93b0; border-radius:7px; }
+  .rp-item[data-risk=high] { border-inline-start-color:#c0392b; } .rp-item[data-risk=medium] { border-inline-start-color:#d9a515; }
+  .rp-item header { display:flex; align-items:baseline; gap:9px; }
+  .rp-id { flex:none; padding:1px 7px; font:700 10.5px/1.5 ui-monospace,Menlo,Consolas,monospace; color:#fff; background:#12335e; border-radius:4px; }
+  .rp-item h3 { margin:0; font-size:12px; line-height:1.35; color:#12263f; }
+  .rp-meta { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 7px; }
+  .rp-chip { padding:1px 8px; font-size:9.5px; font-weight:700; border:1px solid #c3d0e1; border-radius:20px; color:#3c5272; background:#f3f7fc; }
+  .rp-chip[data-risk=high] { color:#a4262c; background:#fdecec; border-color:#f0b9b9; } .rp-chip[data-risk=medium] { color:#8a5d00; background:#fff6dc; border-color:#ecd48a; }
+  .rp-item dl { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin:0; }
+  .rp-item dl .wide { grid-column:1 / -1; }
+  .rp-item dt { font-size:8.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#52698a; }
+  .rp-item dd { margin:1px 0 0; white-space:pre-line; }
+  .rp-owner b { display:inline-block; padding:1px 9px; font-size:10.5px; color:var(--ink); border:1.5px solid var(--ink); border-radius:5px; transform:rotate(-1.5deg); }
+  html[lang=ar] .rp-head small,html[lang=ar] #print-report h2,html[lang=ar] .rp-table th,html[lang=ar] .rp-sum span,html[lang=ar] .rp-item dt { letter-spacing:0; text-transform:none; }
+  .rp-note { margin:14px 0 0; font-size:10px; color:#52698a; }
+  .rp-sign { display:flex; gap:30px; margin-top:26px; break-inside:avoid; }
+  .rp-sign span { flex:1; padding-top:5px; border-top:1px solid #12263f; font-size:9.5px; color:#3c5272; }
+  .rp-sign span:last-child { flex:.45; }
+}

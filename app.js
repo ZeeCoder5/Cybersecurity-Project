@@ -13,6 +13,12 @@ const strings = {
   confirmPassAsk:['Are you sure this control is in place?','هل أنت متأكد أن هذا الضابط قائم؟'], confirmGapAsk:['Are you sure this control is lacking?','هل أنت متأكد أن هذا الضابط غير مطبَّق؟'],
   verifyLabel:['What was verified','ما تم التحقق منه'], remedyLabel:['Remedy if the control is lacking','المعالجة عند غياب الضابط'],
   confirmPassYes:['Yes, control in place','نعم، الضابط قائم'], confirmGapYes:['Yes, record the gap','نعم، سجّل الفجوة'], says:['says','يقول'], clarify:['Should I clarify?','هل أوضّح؟'], hideClarify:['Got it','فهمت'], preflight:['Pre-flight check','فحص ما قبل الإقلاع'], passLamp:['Control verified','الضابط مُتحقَّق منه'], gapLamp:['Gap flagged','تم رصد فجوة'], checkLine:['Check','الفحص'], fixLine:['Fix','المعالجة'],
+  responsible:['Responsible','المسؤول'], exportPdf:['Export PDF','تصدير PDF'], accountability:['Accountability','المساءلة'],
+  reportTitle:['Information Security Audit: Action Plan','تدقيق أمن المعلومات: خطة العمل'], reportFile:['EgyptAir-Action-Plan','خطة-العمل-مصر-للطيران'],
+  preparedOn:['Prepared on','تاريخ الإعداد'], preparedBy:['Audit team','فريق التدقيق'], gapsLabel:['Gaps','الفجوات'], deadlineLabel:['Deadline','الموعد'],
+  findingsTitle:['Findings and required actions','النتائج والإجراءات المطلوبة'], accountTitle:['Accountability matrix','مصفوفة المساءلة'],
+  stakeholderCol:['Stakeholder','الجهة المسؤولة'], itemsCol:['Items','البنود'], reviewedBy:['Reviewed by (CISO)','راجعه (رئيس أمن المعلومات)'], signDate:['Date','التاريخ'],
+  reportNote:['Every action is assigned to a responsible stakeholder and linked to a recognized industry standard.','كل إجراء مسند إلى جهة مسؤولة ومرتبط بمعيار صناعي معتمد.'],
   noGaps:['No active gaps recorded.','لا توجد فجوات نشطة مسجّلة.'],
   empty:['No checklist items to show.','لا توجد بنود لعرضها.'], 
   hide:['Hide completed','إخفاء البنود المكتملة'], doneBtn:['View completed items','عرض البنود المكتملة'], doneTitle:['Completed items','البنود المكتملة'], reopen:['Mark uncompleted','إعادة فتح البند'], pasteStd:['Paste standard procedure','لصق الإجراء القياسي'], noneDone:['Nothing is marked complete yet.','لا توجد بنود مكتملة بعد.'], milky:['Meh, even Milky would understand it','عادي، حتى ميلكي هتفهمها'], details:['Justification','المبرر'],
@@ -66,6 +72,7 @@ let flipId = null;
 let domains = [];
 let auditors = [];
 let standards = [];
+let stakeholders = [];
 // Filtering replays only the card entrance, not the counters or the runway.
 let animateCards = false;
 // The domain menu stays open across rerenders so several domains can be ticked in a row.
@@ -104,9 +111,10 @@ async function start() {
   try {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch { storageFailed = true; }
-    const [domainResponse, itemResponse, auditorResponse, standardResponse] = await Promise.all([fetch('./data/domains.json'), fetch('./data/checklist.json'), fetch('./data/auditors.json'), fetch('./data/standards.json')]);
-    if (!domainResponse.ok || !itemResponse.ok || !auditorResponse.ok || !standardResponse.ok) throw new Error('Checklist fetch failed');
+    const [domainResponse, itemResponse, auditorResponse, standardResponse, stakeholderResponse] = await Promise.all([fetch('./data/domains.json'), fetch('./data/checklist.json'), fetch('./data/auditors.json'), fetch('./data/standards.json'), fetch('./data/stakeholders.json')]);
+    if (!domainResponse.ok || !itemResponse.ok || !auditorResponse.ok || !standardResponse.ok || !stakeholderResponse.ok) throw new Error('Checklist fetch failed');
     standards = await standardResponse.json();
+    stakeholders = await stakeholderResponse.json();
     domains = await domainResponse.json();
     auditors = await auditorResponse.json();
     baseItems = await itemResponse.json();
@@ -151,6 +159,20 @@ const status = item => `<span class="pill st-${statusOf(item)} ${item.id === fli
 const auditorPill = item => {
   const who = auditors.find(person => person.key === item.auditor);
   return who ? `<span class="pill who">${t('auditorTag')} · ${localized(who.name)}</span>` : '';
+};
+// Every item is assigned to one accountable stakeholder, shown as a rubber stamp on the ticket.
+const ownerIcons = {
+  ciso:'<path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6Z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/>',
+  secmgr:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7M8.5 17.5h4"/>',
+  itadmin:'<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
+  analyst:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/>',
+  vendor:'<path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>'
+};
+const ownerIcon = key => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ownerIcons[key] || ownerIcons.itadmin}</svg>`;
+const stakeholderOf = item => stakeholders.find(who => who.key === item.owner);
+const ownerStamp = (item, small = false) => {
+  const who = stakeholderOf(item);
+  return who ? `<span class="stamp ${small ? 'small' : ''}" data-owner="${escape(who.key)}" title="${localized(who.name)}: ${localized(who.role)}">${ownerIcon(who.key)}<span class="stamp-in"><small>${t('responsible')}</small><b>${localized(who.short)}</b></span></span>` : '';
 };
 // Colors follow heat: red for Immediate and Critical, yellow for High, calmer blue for the rest.
 const urgencyLevel = days => days === 0 ? 'now' : days <= 14 ? 'soon' : days <= 90 ? 'mid' : 'later';
@@ -213,7 +235,7 @@ function card(item, index = 0) {
     <div class="row pass-head"><small class="pass-id">${planeIcon}<bdi>${escape(item.id)}</bdi></small>${status(item)}</div>
     <h4>${localized(item.title)}</h4>
     <p class="question">${localized(item.question)}</p>
-    <div class="meta">${riskBadge(item)}${urgencyBadge(item)}${state.auditor ? '' : auditorPill(item)}</div>
+    <div class="meta">${riskBadge(item)}${urgencyBadge(item)}${state.auditor ? '' : auditorPill(item)}${ownerStamp(item)}</div>
     <div class="lower"><div class="lower-main">
       <details data-record="${escape(item.id)}" ${openedDetails.has(item.id) ? 'open' : ''}><summary>${t('details')}</summary>
         <section><p class="preserve">${localized(item.why)}</p></section>
@@ -255,8 +277,53 @@ const byPriority = (a, b) => rank[b.risk] - rank[a.risk] || a.days - b.days || a
 // The action plan lists every gap, highest risk first, so it can be handed to the client.
 function showPlan() {
   const gaps = gapList(state.items);
-  dialog(t('plan'), `<div class="dialog-content plan-list"><p class="lcd plan-lcd">&gt; ${t('order')}</p>
+  const matrix = gaps.length ? `<div class="owner-matrix" aria-label="${t('accountability')}">${stakeholders.map(who => {
+    const count = gaps.filter(item => item.owner === who.key).length;
+    return `<div class="om" data-owner="${escape(who.key)}" ${count ? '' : 'data-zero'} title="${localized(who.name)}">${ownerIcon(who.key)}<span>${localized(who.short)}</span><b>${count}</b></div>`;
+  }).join('')}</div>` : '';
+  const exportBtn = gaps.length ? `<button type="button" class="reopen export" data-action="export"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>${t('exportPdf')}</button>` : '';
+  dialog(t('plan'), `<div class="dialog-content plan-list"><div class="plan-bar"><p class="lcd plan-lcd">&gt; ${t('order')}</p>${exportBtn}</div>${matrix}
     ${gaps.map(gapCard).join('') || `<p class="muted">${t('noGaps')}</p>`}</div>`, 'plan');
+}
+
+// The action plan leaves as a printable report: the browser's print dialog saves it as a PDF.
+function exportPlan() {
+  const gaps = gapList(state.items);
+  if (!gaps.length) return;
+  const ar = state.lang === 'ar';
+  const date = new Date().toLocaleDateString(ar ? 'ar-EG' : 'en-GB', {day:'numeric', month:'long', year:'numeric'});
+  const team = auditors.map(person => localized(person.name)).join(ar ? '، ' : ', ');
+  const domainName = item => localized((domains.find(domain => domain.key === item.domainKey) || {name:{}}).name);
+  const risks = Object.keys(rank).sort((a, b) => rank[b] - rank[a]).map(key => [key, gaps.filter(item => riskKey(item.risk) === key).length]).filter(([, count]) => count);
+  const rows = stakeholders.map(who => {
+    const mine = gaps.filter(item => item.owner === who.key);
+    return mine.length ? `<tr><td><b>${localized(who.name)}</b><small>${localized(who.role)}</small></td><td class="num">${mine.length}</td><td class="ids"><bdi>${mine.map(item => escape(item.id)).join(' · ')}</bdi></td></tr>` : '';
+  }).join('');
+  const block = item => {
+    const ref = item.standard || {}, [name] = String(localized(ref.name || {})).split(' — '), who = stakeholderOf(item);
+    return `<article class="rp-item" data-risk="${riskKey(item.risk)}"><header><span class="rp-id"><bdi>${escape(item.id)}</bdi></span><h3>${localized(item.title)}</h3></header>
+      <div class="rp-meta"><span class="rp-chip" data-risk="${riskKey(item.risk)}">${t('risk')}: ${t(item.risk)}</span><span class="rp-chip">${t('deadlineLabel')}: ${deadline(item.days)}</span><span class="rp-chip">${t('domain')}: ${domainName(item)}</span></div>
+      <dl><div><dt>${t('responsible')}</dt><dd><span class="rp-owner" data-owner="${escape(item.owner)}"><b>${who ? localized(who.name) : ''}</b></span></dd></div>
+      <div><dt>${t('standard')}</dt><dd>${name} · <bdi>${escape(ref.clause || '')}</bdi></dd></div>
+      <div class="wide"><dt>${t('gapText')}</dt><dd><bdi>${escape(item.gapText || '—')}</bdi></dd></div>
+      <div class="wide"><dt>${t('follow')}</dt><dd><bdi>${escape(followOf(item) || '—')}</bdi></dd></div></dl></article>`;
+  };
+  const root = document.createElement('div');
+  root.id = 'print-report'; root.lang = state.lang; root.dir = ar ? 'rtl' : 'ltr';
+  root.innerHTML = `<header class="rp-head"><div><small>EgyptAir · BINF 711</small><h1>${t('reportTitle')}</h1></div>
+      <p>${t('preparedOn')}: <b>${date}</b><br>${t('preparedBy')}: <b>${team}</b></p></header>
+    <section class="rp-sum"><div><b>${gaps.length}</b><span>${t('gapsLabel')}</span></div>${risks.map(([key, count]) => `<div data-risk="${key}"><b>${count}</b><span>${t('risk')} · ${t(key)}</span></div>`).join('')}</section>
+    <h2>${t('accountTitle')}</h2>
+    <table class="rp-table"><thead><tr><th>${t('stakeholderCol')}</th><th class="num">${t('gapsLabel')}</th><th>${t('itemsCol')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <h2>${t('findingsTitle')}</h2>${gaps.map(block).join('')}
+    <p class="rp-note">${t('reportNote')}</p>
+    <div class="rp-sign"><span>${t('reviewedBy')}</span><span>${t('signDate')}</span></div>`;
+  document.body.append(root);
+  const previous = document.title;
+  document.title = t('reportFile');
+  const cleanup = () => { root.remove(); document.title = previous; window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', cleanup);
+  window.print();
 }
 
 // Brief look at everything already marked done, with a way to take an item back out of that list.
@@ -272,7 +339,7 @@ function gapCard(item, index) {
   const sec = (key, text) => `<div class="gc-sec"><span>${t(key)}</span><p><bdi>${escape(text)}</bdi></p></div>`;
   return `<article class="gap-card ${animateEntrance ? 'enter' : ''}" data-risk="${riskKey(item.risk)}">
     <div class="panel-top"><span class="lamp" aria-hidden="true"></span><span class="lamp-text">${t('gapLamp')}</span><span class="panel-id"><bdi>${escape(item.id)}</bdi></span></div>
-    <div class="gc-body"><h3>${localized(item.title)}</h3><div class="meta">${riskBadge(item)}${urgencyBadge(item)}</div>
+    <div class="gc-body"><h3>${localized(item.title)}</h3><div class="meta">${riskBadge(item)}${urgencyBadge(item)}${ownerStamp(item, true)}</div>
       ${sec('gapText', item.gapText || '—')}${sec('follow', followOf(item) || '—')}
       <button type="button" class="reopen goto" data-action="goto" data-id="${escape(item.id)}">${t('goToItem')}</button></div></article>`;
 }
@@ -641,10 +708,11 @@ document.addEventListener('click', event => {
     case 'menu': setMenu(!filterOpen); break;
     case 'auditor': state.auditor = id; animateCards = true; refocus = `button[data-action="auditor"][data-id="${id}"]`; save(); break;
     case 'plan': showPlan(); break;
+    case 'export': exportPlan(); break;
     case 'done': showDone(); break;
     case 'paste': {
       // Drops the item's standard remedy into the follow-up box; existing text is kept above it.
-      const box = control.closest('.field').querySelector('textarea'), std = localized(item.remedy);
+      const box = control.closest('.field').querySelector('textarea'), std = item.remedy?.[state.lang] ?? '';
       if (!box.value.includes(std)) box.value = box.value.trim() ? box.value.trim() + '\n\n' + std : std;
       const was = isDone(item); item.follow = box.value.trim();
       if (state.hide && !was && isDone(item)) { flipId = item.id; save(); } else { persist(); box.focus(); }
