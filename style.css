@@ -2299,8 +2299,8 @@ html[lang=ar] .progress { letter-spacing:normal; text-transform:none; font-size:
 .peek svg { width:16px; height:16px; }
 .peek b { font:700 .8rem/1 ui-monospace,monospace; color:#8fd0ff; }
 .peek:hover { background:linear-gradient(180deg,#14304f,#0c1d34); }
-dialog[data-kind=done] { --tone:#2f6fd0; --tone-lamp:#6ec1ff; border-top:0; padding-top:0; overflow:hidden; }
-dialog[data-kind=done]::before { content:""; display:block; height:12px; margin:0 -22px 18px; background:repeating-linear-gradient(-45deg,#ffd36b 0 12px,#0b2a4a 12px 24px); }
+dialog[data-kind=done],dialog[data-kind=owner] { --tone:#2f6fd0; --tone-lamp:#6ec1ff; border-top:0; padding-top:0; overflow:hidden; }
+dialog[data-kind=done]::before,dialog[data-kind=owner]::before { content:""; display:block; height:12px; margin:0 -22px 18px; background:repeating-linear-gradient(-45deg,#ffd36b 0 12px,#0b2a4a 12px 24px); }
 .done-list { display:grid; gap:14px; margin-top:6px; }
 .done-row { overflow:hidden; border:1px solid #b9c7d8; border-radius:14px; background:linear-gradient(180deg,#fdfaf0,#f3efe0); box-shadow:0 8px 18px -12px rgba(11,42,74,.6); }
 .done-row .panel-top { border-radius:0; }
@@ -2340,7 +2340,7 @@ html[lang=ar] .gc-sec span { letter-spacing:normal; text-transform:none; font-si
 html[lang=ar] dialog[data-kind] #dialog-title,html[lang=ar] .lamp-text,html[lang=ar] .reopen,html[lang=ar] .paste,html[lang=ar] .plan-lcd { letter-spacing:normal; text-transform:none; font-family:inherit; }
 html[lang=ar] .plan-lcd { font-size:13px; }
 /* Long lists in the plan and completed pop-ups scroll inside the dialog */
-dialog[data-kind=plan],dialog[data-kind=done],dialog[data-kind=pass],dialog[data-kind=gap] { overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; }
+dialog[data-kind=plan],dialog[data-kind=done],dialog[data-kind=owner],dialog[data-kind=pass],dialog[data-kind=gap] { overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; }
 /* Sort switch rests in the middle for the checklist's own order */
 .toggle.mid i { inset-block-end:auto; inset-block-start:calc(50% - 8px); }
 
@@ -2440,3 +2440,32 @@ html[lang=ar] .card.enter .stamp { animation-name:stampInAr; }
   .rp-sign span { flex:1; padding-top:5px; border-top:1px solid #12263f; font-size:9.5px; color:#3c5272; }
   .rp-sign span:last-child { flex:.45; }
 }
+
+/* Clickable stamp and stakeholder pop-up */
+button.stamp { font:inherit; padding:5px 11px 5px 9px; background:rgba(255,255,255,.28); border:2px solid var(--ink); color:var(--ink); border-radius:8px; cursor:pointer; text-transform:uppercase; filter:none; transition:transform .15s ease, background .15s ease; }
+button.stamp.small { padding:3px 8px 3px 6px; }
+button.stamp:hover,button.stamp:focus-visible { background:color-mix(in srgb,var(--ink) 12%,#fff); transform:rotate(-3deg) scale(1.06); filter:none; }
+button.stamp:active { transform:rotate(-3deg) scale(.97); background:color-mix(in srgb,var(--ink) 18%,#fff); }
+html[lang=ar] button.stamp { text-transform:none; }
+html[lang=ar] button.stamp:hover,html[lang=ar] button.stamp:focus-visible { transform:rotate(3deg) scale(1.06); }
+button.stamp:focus-visible { outline:3px solid #ffd36b; outline-offset:3px; }
+.owner-pop { display:flex; gap:18px; align-items:flex-start; padding:4px 2px 8px; }
+.op-fig { flex:none; width:128px; height:150px; display:grid; place-items:end center; overflow:hidden; border-radius:16px; border:2px solid var(--ink); background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 10%,#fff),color-mix(in srgb,var(--ink) 24%,#fff)); }
+.op-fig .person { width:100%; height:100%; }
+.op-fig svg { width:100%; height:100%; display:block; }
+.op-body { min-width:0; flex:1; }
+.op-body h3 { margin:0 0 6px; font-size:1.1rem; line-height:1.25; color:var(--ink); }
+.op-body p { margin:0 0 12px; line-height:1.5; color:#0b2a4a; }
+.op-label { display:block; margin-bottom:6px; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+html[lang=ar] .op-label { letter-spacing:0; text-transform:none; }
+.op-ids { display:flex; flex-wrap:wrap; gap:6px; }
+.op-ids .id-chip.cur { background:var(--ink); color:#fff; border-color:var(--ink); }
+.op-ids .id-chip.cur:hover { background:var(--ink); }
+@media (max-width:520px) { .owner-pop { flex-direction:column; align-items:center; text-align:center; } .op-ids { justify-content:center; } }
+[data-owner=hr] { --ink:#8a2f4a; --ink-lt:#f3a9bf; }
+[data-owner=procure] { --ink:#7a5a2b; --ink-lt:#e8cf9a; }
+[data-owner=compliance] { --ink:#3b3f4a; --ink-lt:#c3c8d4; }
+[data-owner=appdev] { --ink:#2c5ea8; --ink-lt:#a5c5f2; }
+[data-owner=avionics] { --ink:#c25a00; --ink-lt:#ffc58a; }
+[data-owner=dpo] { --ink:#5a3fa0; --ink-lt:#cdbdf5; }
+[data-owner=airops] { --ink:#17325c; --ink-lt:#9db9e6; }

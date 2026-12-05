@@ -101,7 +101,7 @@
       }
     },
     "auditor": "jana",
-    "owner": "ciso",
+    "owner": "compliance",
     "verify": {
       "en": "Request the cybersecurity risk management policy. Review documented criteria for selecting risk responses. Check whether the four risk response options are addressed. Review risk registers for documented response decisions and approvals.",
       "ar": "اطلب سياسة إدارة مخاطر الأمن السيبراني. راجع المعايير الموثقة لاختيار الاستجابة للمخاطر. تحقق من أن خيارات الاستجابة الأربعة مشمولة. راجع سجلات المخاطر للتأكد من توثيق قرارات الاستجابة والموافقات عليها."
@@ -360,7 +360,7 @@
       }
     },
     "auditor": "youssef",
-    "owner": "itadmin",
+    "owner": "airops",
     "verify": {
       "en": "Ask the client whether USB and unused Ethernet ports on kiosks and gate PCs are physically blocked or logically disabled, whether kiosks are bolted down and locked into single-app kiosk mode, and whether gate monitors use privacy filters and short auto-lock timeouts. Inspect a sample of kiosks and gate terminals at the airport.",
       "ar": "اسأل العميل عمّا إذا كانت منافذ USB ومنافذ Ethernet غير المستخدمة في الأكشاك وأجهزة البوابات محجوبة فعليًا أو معطلة منطقيًا، وهل الأكشاك مثبتة بإحكام ومقفلة على وضع التطبيق الواحد، وهل تستخدم شاشات البوابات مرشحات الخصوصية ومهلًا قصيرة للقفل التلقائي. افحص عينة من الأكشاك وأجهزة البوابات في المطار."
@@ -685,7 +685,7 @@
       }
     },
     "auditor": "fareed",
-    "owner": "ciso",
+    "owner": "procure",
     "verify": {
       "en": "Check when each critical supplier’s security was last reviewed. Check that contracts require suppliers to report incidents within a set time. Check that suppliers are named in the incident response plan.",
       "ar": "تحقق من تاريخ آخر مراجعة لأمن كل مورّد حرج. وتحقق من أن العقود تلزم الموردين بالإبلاغ عن الحوادث خلال مدة محددة. وتحقق من أن الموردين مذكورون في خطة الاستجابة للحوادث."
@@ -751,7 +751,7 @@
       }
     },
     "auditor": "jana",
-    "owner": "secmgr",
+    "owner": "hr",
     "verify": {
       "en": "Ask for the background check policy and check which employees it covers. Select a sample of recently hired employees and contractors and check whether their background checks were completed. Check whether background checks are completed before access to important systems is given. Check whether contractors hired through external companies are also included.",
       "ar": "اطلب سياسة فحص الخلفية وتحقق من الموظفين الذين تشملهم. اختر عينة من الموظفين والمتعاقدين المعيّنين حديثًا وتحقق من إتمام فحوص الخلفية الخاصة بهم. تحقق من إتمام فحوص الخلفية قبل منح الوصول إلى الأنظمة المهمة. تحقق من أن المتعاقدين الذين تم توظيفهم عبر شركات خارجية مشمولون أيضًا."
@@ -1314,7 +1314,7 @@
       }
     },
     "auditor": "zaina",
-    "owner": "secmgr",
+    "owner": "hr",
     "verify": {
       "en": "Ask for an example from the most recent cybersecurity training for all staff. What did they learn? Who provided the training?",
       "ar": "اطلب مثالًا من أحدث تدريب على الأمن السيبراني لجميع الموظفين: ماذا تعلموا، ومن قدّم التدريب؟"
@@ -1377,7 +1377,7 @@
       }
     },
     "auditor": "jana",
-    "owner": "secmgr",
+    "owner": "dpo",
     "verify": {
       "en": "Request the information-handling policy. Review training materials to confirm they cover secure storage and sharing of sensitive information. Check employee training records. Ask a sample of employees how they securely handle sensitive information.",
       "ar": "اطلب سياسة التعامل مع المعلومات وراجع المواد التدريبية للتأكد من أنها تغطي التخزين الآمن للمعلومات الحساسة ومشاركتها. افحص سجلات تدريب الموظفين، واسأل عيّنة منهم عن كيفية تعاملهم الآمن مع المعلومات الحساسة."
@@ -1693,7 +1693,7 @@
       }
     },
     "auditor": "youssef",
-    "owner": "itadmin",
+    "owner": "avionics",
     "verify": {
       "en": "Ask the client to confirm whether cabin Wi-Fi and in-flight entertainment networks are physically separated from the Aircraft Control Domain, or separated by certified aviation firewalls or gateways, and whether those interfaces are documented in the airline's risk assessment. Request the onboard network architecture document from the aircraft manufacturer or connectivity vendor and the latest interface risk register.",
       "ar": "اطلب من العميل تأكيد ما إذا كانت شبكة Wi-Fi في المقصورة وشبكات الترفيه على متن الطائرة معزولة فعليًا عن نطاق التحكم في الطائرة، أو مفصولة بجدران حماية أو بوابات معتمدة في مجال الطيران، وهل هذه الواجهات موثقة في تقييم المخاطر لدى شركة الطيران. اطلب وثيقة بنية الشبكة على متن الطائرة من الشركة المصنّعة للطائرة أو مزوّد الاتصال، وأحدث سجل لمخاطر الواجهات."
@@ -1754,7 +1754,7 @@
       }
     },
     "auditor": "youssef",
-    "owner": "itadmin",
+    "owner": "avionics",
     "verify": {
       "en": "Ask the client how Field Loadable Software is checked for tampering when it is received from the manufacturer (for example, checksums or digital signatures), and whether portable data loaders and maintenance laptops are dedicated to aircraft software, access-controlled, and scanned or air-gapped before they connect to an aircraft. Request the software loading procedure and a sample load record.",
       "ar": "اسأل العميل كيف يُفحص البرنامج القابل للتحميل في الميدان للتأكد من عدم العبث به عند استلامه من الشركة المصنّعة (مثل مجاميع التحقق أو التواقيع الرقمية)، وهل أجهزة تحميل البيانات المحمولة وحواسيب الصيانة المحمولة مخصصة لبرمجيات الطائرات ومضبوطة الوصول ويجري فحصها أو عزلها عن الشبكات قبل توصيلها بالطائرة. اطلب إجراء تحميل البرنامج وعينة من سجل تحميل."
@@ -1819,7 +1819,7 @@
       }
     },
     "auditor": "jana",
-    "owner": "secmgr",
+    "owner": "appdev",
     "verify": {
       "en": "Ask for the procedure developers follow to include security in application development. Select a sample of recent application updates and check whether security requirements were considered. Check whether developers review the code for security problems before releasing updates. Check whether identified security problems were fixed before the application was released.",
       "ar": "اطلب الإجراء الذي يتبعه المطورون لتضمين الأمن في تطوير التطبيقات. اختر عينة من تحديثات التطبيقات الحديثة وتحقق من مراعاة المتطلبات الأمنية فيها. تحقق من أن المطورين يراجعون الشيفرة بحثًا عن المشكلات الأمنية قبل إصدار التحديثات. تحقق من إصلاح المشكلات الأمنية المحددة قبل إصدار التطبيق."
@@ -1884,7 +1884,7 @@
       "controlTitle": "Access to source code"
     },
     "auditor": "zaina",
-    "owner": "itadmin",
+    "owner": "appdev",
     "verify": {
       "en": "Review the policy for source code access. Check who can approve requests to view code and who can approve requests to change it. Ask the application owner to show the access settings for one critical application. Check who currently has permission to change and view its code and that the access permissions comply with the access policy. Review a recent request for read-only access. Confirm that the person who received the approved permission cannot make changes.",
       "ar": "راجع سياسة الوصول إلى الشيفرة المصدرية. تحقق ممن يستطيع الموافقة على طلبات الاطلاع على الشيفرة ومن يستطيع الموافقة على طلبات تعديلها. اطلب من مالك التطبيق أن يعرض إعدادات الوصول لتطبيق حرج واحد. تحقق ممن لديه حاليًا صلاحية تعديل شيفرته والاطلاع عليها، ومن توافق صلاحيات الوصول مع سياسة الوصول. راجع طلبًا حديثًا للوصول بصلاحية القراءة فقط. تأكد من أن الشخص الذي مُنح الصلاحية المعتمدة لا يستطيع إجراء تغييرات."
@@ -2192,7 +2192,7 @@
       "controlTitle": "Data masking"
     },
     "auditor": "zaina",
-    "owner": "itadmin",
+    "owner": "dpo",
     "verify": {
       "en": "Ask to see the documented data masking policy. Review a sample of a masked PII export (report or test data), ensure that it complies with the policy.",
       "ar": "اطلب الاطلاع على سياسة إخفاء البيانات الموثقة. راجع عينة من تصدير معلومات شخصية مخفاة (تقرير أو بيانات اختبار) وتأكد من توافقها مع السياسة."
@@ -2319,7 +2319,7 @@
       "controlTitle": "Information deletion"
     },
     "auditor": "zaina",
-    "owner": "itadmin",
+    "owner": "dpo",
     "verify": {
       "en": "Ask to see the documented retention/deletion policy. Ask who is responsible for enforcing this policy. Ask the client to provide you with an example of data that was recently deleted.",
       "ar": "اطلب الاطلاع على سياسة الاحتفاظ والحذف الموثقة. اسأل من المسؤول عن فرض هذه السياسة. اطلب من العميل أن يقدم لك مثالًا على بيانات حُذفت مؤخرًا."
@@ -2561,7 +2561,7 @@
       }
     },
     "auditor": "youssef",
-    "owner": "ciso",
+    "owner": "compliance",
     "verify": {
       "en": "Ask the client whether EgyptAir receives threat updates from aviation security groups (for example Aviation ISAC), whether regulator contact lists and report forms are ready in advance, and whether legal reporting deadlines are included in the incident plan. Request the incident response plan and the regulator reporting procedure.",
       "ar": "اسأل العميل عمّا إذا كانت مصر للطيران تتلقى تحديثات عن التهديدات من مجموعات أمن الطيران (مثل Aviation ISAC)، وهل قوائم الاتصال بالجهات التنظيمية ونماذج البلاغات جاهزة مسبقًا، وهل المهل القانونية للإبلاغ مدرجة في خطة الحوادث. اطلب خطة الاستجابة للحوادث وإجراء الإبلاغ إلى الجهة التنظيمية."
@@ -2815,7 +2815,7 @@
       }
     },
     "auditor": "youssef",
-    "owner": "secmgr",
+    "owner": "airops",
     "verify": {
       "en": "Ask the client if written manual backup guides exist for check-in, baggage tracking, and flight weight sheets, how often ground staff practice them, and how long systems can be down before flights get canceled. Request the continuity plan and the record of the last drill.",
       "ar": "اسأل العميل عمّا إذا كانت توجد أدلة احتياطية يدوية مكتوبة لإنهاء إجراءات السفر وتتبع الأمتعة وأوراق أوزان الرحلات، وكم مرة يتدرب عليها موظفو الخدمات الأرضية، وكم من الوقت يمكن أن تتوقف الأنظمة قبل أن تُلغى الرحلات. اطلب خطة استمرارية الأعمال وسجل آخر تمرين."

@@ -19,6 +19,7 @@ const strings = {
   findingsTitle:['Findings and required actions','النتائج والإجراءات المطلوبة'], accountTitle:['Accountability matrix','مصفوفة المساءلة'],
   stakeholderCol:['Stakeholder','الجهة المسؤولة'], itemsCol:['Items','البنود'], reviewedBy:['Reviewed by (CISO)','راجعه (رئيس أمن المعلومات)'], signDate:['Date','التاريخ'],
   reportNote:['Every action is assigned to a responsible stakeholder and linked to a recognized industry standard.','كل إجراء مسند إلى جهة مسؤولة ومرتبط بمعيار صناعي معتمد.'],
+  ownsItems: ['Accountable for these items', 'مسؤول عن هذه البنود'],
   noGaps:['No active gaps recorded.','لا توجد فجوات نشطة مسجّلة.'],
   empty:['No checklist items to show.','لا توجد بنود لعرضها.'], 
   hide:['Hide completed','إخفاء البنود المكتملة'], doneBtn:['View completed items','عرض البنود المكتملة'], doneTitle:['Completed items','البنود المكتملة'], reopen:['Mark uncompleted','إعادة فتح البند'], pasteStd:['Paste standard procedure','لصق الإجراء القياسي'], noneDone:['Nothing is marked complete yet.','لا توجد بنود مكتملة بعد.'], milky:['Meh, even Milky would understand it','عادي، حتى ميلكي هتفهمها'], details:['Justification','المبرر'],
@@ -166,13 +167,20 @@ const ownerIcons = {
   secmgr:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7M8.5 17.5h4"/>',
   itadmin:'<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
   analyst:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/>',
-  vendor:'<path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>'
+  vendor:'<path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
+  hr:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>',
+  procure:'<path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+  compliance:'<path d="M12 4v16M7 20h10M5 8h14"/><path d="m5 8-3 6a3 3 0 0 0 6 0ZM19 8l-3 6a3 3 0 0 0 6 0Z"/>',
+  appdev:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+  avionics:'<path d="M21 15v-2l-8-5V4a1.5 1.5 0 0 0-3 0v4l-8 5v2l8-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4Z"/>',
+  dpo:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
+  airops:'<path d="M3 9h18v11H3ZM8 9V5h8v4M12 13v4"/>'
 };
 const ownerIcon = key => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ownerIcons[key] || ownerIcons.itadmin}</svg>`;
 const stakeholderOf = item => stakeholders.find(who => who.key === item.owner);
 const ownerStamp = (item, small = false) => {
   const who = stakeholderOf(item);
-  return who ? `<span class="stamp ${small ? 'small' : ''}" data-owner="${escape(who.key)}" title="${localized(who.name)}: ${localized(who.role)}">${ownerIcon(who.key)}<span class="stamp-in"><small>${t('responsible')}</small><b>${localized(who.short)}</b></span></span>` : '';
+  return who ? `<button type="button" class="stamp ${small ? 'small' : ''}" data-action="owner" data-key="${escape(who.key)}" data-id="${escape(item.id)}" data-owner="${escape(who.key)}" aria-label="${t('responsible')}: ${localized(who.name)}" title="${localized(who.name)}">${ownerIcon(who.key)}<span class="stamp-in"><small>${t('responsible')}</small><b>${localized(who.short)}</b></span></button>` : '';
 };
 // Colors follow heat: red for Immediate and Critical, yellow for High, calmer blue for the rest.
 const urgencyLevel = days => days === 0 ? 'now' : days <= 14 ? 'soon' : days <= 90 ? 'mid' : 'later';
@@ -682,6 +690,68 @@ function showInfo(item) {
     <p class="pop-actions">${button('fullinfo','fullRef',item.id)}</p>`, 'info');
 }
 
+// Professional characters for each stakeholder, drawn like the auditor avatars but dressed for the job.
+const roleLooks = {
+  ciso:{skin:'#dfb48b',hair:'#4a4a52',jacket:'#1b2a4a',tie:'#c8283d',glasses:'square',extra:'pin'},
+  secmgr:{skin:'#f2d0ae',hair:'#3a2418',female:true,jacket:'#24406b',lanyard:true},
+  itadmin:{skin:'#ebc6a2',hair:'#2a1d16',jacket:'#2a9d8f',lanyard:true,extra:'headset',glasses:'round'},
+  analyst:{skin:'#f2d0ae',hair:'#2a1d16',female:true,hijab:true,scarf:'#5b6b8c',jacket:'#3a3f4b',glasses:'round'},
+  vendor:{skin:'#ebc6a2',hair:'#5a3b24',jacket:'#6b7280',tie:'#2a9d8f',extra:'visitor'},
+  hr:{skin:'#dfb48b',hair:'#5a2e1c',female:true,jacket:'#8a2f4a',lanyard:true},
+  procure:{skin:'#ebc6a2',hair:'#1f1712',jacket:'#5b4636',tie:'#d8b04a',extra:'clipboard',glasses:'square'},
+  compliance:{skin:'#f2d0ae',hair:'#6b6b73',female:true,jacket:'#22252d',extra:'pin'},
+  appdev:{skin:'#dfb48b',hair:'#2a1d16',jacket:'#4b5563',extra:'phones',glasses:'round',casual:true},
+  avionics:{skin:'#ebc6a2',hair:'#2a1d16',jacket:'#2f5fb0',extra:'hardhat',vest:true},
+  dpo:{skin:'#dfb48b',hair:'#8a8d93',jacket:'#2f3e5c',tie:'#6c5aa8',glasses:'square',extra:'lock'},
+  airops:{skin:'#f2d0ae',hair:'#2a1d16',female:true,jacket:'#17325c',extra:'uniform'}
+};
+const roleExtras = {
+  pin:'<circle cx="98" cy="128" r="5" fill="#d8b04a"/>',
+  lock:'<rect x="93" y="125" width="10" height="8" rx="2" fill="#6c5aa8"/><path d="M95 125v-3a3 3 0 0 1 6 0v3" fill="none" stroke="#6c5aa8" stroke-width="2"/>',
+  visitor:'<rect x="90" y="122" width="24" height="15" rx="2" fill="#fff" stroke="#9fb3c8"/><text x="102" y="133" text-anchor="middle" font-size="8" font-weight="800" fill="#c8283d">EXT</text>',
+  clipboard:'<rect x="92" y="124" width="26" height="36" rx="3" fill="#8a6a45"/><rect x="95" y="129" width="20" height="28" fill="#fff"/><path d="M98 137h14M98 142h14M98 147h9" stroke="#9fb3c8"/>',
+  phones:'<path d="M49 98C49 118 91 118 91 98" fill="none" stroke="#111827" stroke-width="5"/><rect x="45" y="96" width="9" height="15" rx="3" fill="#111827"/><rect x="86" y="96" width="9" height="15" rx="3" fill="#111827"/>',
+  headset:'<path d="M44 60C40 26 100 26 96 60" fill="none" stroke="#1f2937" stroke-width="3"/><rect x="38" y="57" width="8" height="15" rx="3" fill="#1f2937"/><path d="M42 72 53 85" stroke="#1f2937" stroke-width="2.5"/><circle cx="54" cy="86" r="3.2" fill="#1f2937"/>',
+  uniform:'<path d="M57 104 70 124 83 104Z" fill="#c8283d"/><rect x="24" y="116" width="22" height="6" rx="1" fill="#d8b04a" transform="rotate(-20 35 119)"/><rect x="94" y="116" width="22" height="6" rx="1" fill="#d8b04a" transform="rotate(20 105 119)"/>'
+};
+function roleFigure(key) {
+  const look = roleLooks[key] || roleLooks.itadmin, female = look.female, hijab = look.hijab;
+  const hair = hijab ? '' : female ? `<path d="M43 64C37 22 103 22 97 64L102 112C88 106 52 106 38 112Z" fill="${look.hair}"/>` : '';
+  const fringe = hijab ? '' : female
+    ? `<path d="M45 56C49 33 91 33 95 56C84 45 58 43 45 56Z" fill="${look.hair}"/>`
+    : `<path d="M45 58C42 28 98 28 95 58C90 44 50 44 45 58Z" fill="${look.hair}"/>`;
+  const scarf = hijab ? `<path d="M70 26C42 26 38 52 41 72C41 90 34 102 20 118C50 130 90 130 120 118C106 102 99 90 99 72C102 52 98 26 70 26Z" fill="${look.scarf}"/>` : '';
+  const neck = hijab ? '' : `<rect x="60" y="88" width="20" height="20" rx="8" fill="${look.skin}"/>`;
+  const frames = {round:'<circle cx="61" cy="63" r="8"/><circle cx="79" cy="63" r="8"/><path d="M69 63h2"/>', square:'<rect x="52" y="56" width="17" height="13" rx="3"/><rect x="71" y="56" width="17" height="13" rx="3"/><path d="M69 62h2"/>'};
+  const glasses = look.glasses ? `<g fill="none" stroke="#1f2937" stroke-width="2">${frames[look.glasses]}</g>` : '';
+  const inner = look.casual ? '' : `<path d="M57 102 70 124 83 102Z" fill="#fff"/><path d="M57 102 70 128 50 150M83 102 70 128 90 150" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2"/>`;
+  const tie = look.tie ? `<path d="M66 108h8l1 6-5 4-5-4Z" fill="${look.tie}"/><path d="M66 114h8l3 30-7 7-7-7Z" fill="${look.tie}"/>` : '';
+  const vest = look.vest ? '<path d="M30 170 40 120 57 106 58 170Z M110 170 100 120 83 106 82 170Z" fill="#ff8a1f"/><path d="M36 150h22M82 150h22" stroke="#e8ff6b" stroke-width="4"/>' : '';
+  const lanyard = look.lanyard ? '<path d="M58 104 66 140M82 104 74 140" stroke="#c8283d" stroke-width="3"/><rect x="63" y="138" width="14" height="18" rx="2" fill="#fff" stroke="#9fb3c8"/><rect x="66" y="142" width="8" height="3" fill="#c8283d"/>' : '';
+  const hardhat = look.extra === 'hardhat' ? '<path d="M42 50C42 20 98 20 98 50Z" fill="#f4f6f9" stroke="#c4cfdc"/><rect x="37" y="47" width="66" height="7" rx="3.5" fill="#e6ebf2" stroke="#c4cfdc"/><rect x="65" y="20" width="10" height="14" fill="#e6ebf2"/>' : '';
+  const extra = look.extra === 'hardhat' ? '' : (roleExtras[look.extra] || '');
+  const behind = look.extra === 'phones' ? extra : '';
+  return `<div class="person role-fig"><svg viewBox="0 0 140 170" focusable="false" aria-hidden="true">
+    ${hijab ? '' : hair}
+    <path d="M12 170C12 124 38 102 70 102C102 102 128 124 128 170Z" fill="${look.jacket}"/>
+    ${vest}${scarf}${neck}${inner}${tie}${lanyard}
+    ${face(look)}${fringe}
+    <g fill="#1b2a3a"><circle cx="62" cy="64" r="2.6"/><circle cx="78" cy="64" r="2.6"/></g>${glasses}
+    <path d="M62 76Q70 83 78 76" fill="none" stroke="#7a3b2e" stroke-width="2.2" stroke-linecap="round"/>
+    ${hardhat}${look.extra === 'headset' ? extra : ''}${look.extra === 'headset' || look.extra === 'hardhat' ? '' : extra}
+  </svg></div>`;
+  function face(l) { return `<ellipse cx="70" cy="62" rx="${hijab ? 18 : 24}" ry="${hijab ? 22 : 28}" fill="${l.skin}"/>`; }
+}
+function showOwner(key, fromId) {
+  const who = stakeholders.find(entry => entry.key === key);
+  if (!who) return;
+  const mine = state.items.filter(item => item.owner === key);
+  const chips = mine.map(item => `<button type="button" class="id-chip ${item.id === fromId ? 'cur' : ''}" data-action="goto" data-id="${escape(item.id)}"><bdi>${escape(item.id)}</bdi></button>`).join('');
+  dialog(t('responsible'), `<div class="owner-pop" data-owner="${escape(who.key)}"><div class="op-fig">${roleFigure(who.key)}</div>
+    <div class="op-body"><h3>${localized(who.name)}</h3><p>${localized(who.role)}</p>
+    <small class="op-label">${t('ownsItems')} (${mine.length})</small><div class="op-ids">${chips}</div></div></div>`, 'owner');
+}
+
 function dialog(title, content, kind = '') {
   modal.dataset.kind = kind;
   modal.innerHTML = `<div class="row"><h2 id="dialog-title">${title}</h2>${button('close','close')}</div>${content}`;
@@ -707,6 +777,7 @@ document.addEventListener('click', event => {
     case 'lang': if (state.lang !== id) animateEntrance = true; state.lang = id; save(); break;
     case 'menu': setMenu(!filterOpen); break;
     case 'auditor': state.auditor = id; animateCards = true; refocus = `button[data-action="auditor"][data-id="${id}"]`; save(); break;
+    case 'owner': showOwner(control.dataset.key, id); break;
     case 'plan': showPlan(); break;
     case 'export': exportPlan(); break;
     case 'done': showDone(); break;

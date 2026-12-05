@@ -25,8 +25,8 @@
       "ar": "مدير الأمن"
     },
     "role": {
-      "en": "Runs the security programs: training, physical security, secure development, and incident readiness.",
-      "ar": "يدير برامج الأمن: التدريب والأمن المادي والتطوير الآمن والجاهزية للحوادث."
+      "en": "Runs the security team: physical security, incident response planning, and day-to-day security operations.",
+      "ar": "يدير فريق الأمن: الأمن المادي وخطط الاستجابة للحوادث والعمليات الأمنية اليومية."
     }
   },
   {
@@ -72,6 +72,111 @@
     "role": {
       "en": "Third-party specialists brought in for independent testing and specialist threat intelligence.",
       "ar": "متخصصون من طرف ثالث للاختبار المستقل ومعلومات التهديدات المتخصصة."
+    }
+  },
+  {
+    "key": "hr",
+    "name": {
+      "en": "HR & Training Manager",
+      "ar": "مدير الموارد البشرية والتدريب"
+    },
+    "short": {
+      "en": "HR & Training",
+      "ar": "الموارد البشرية والتدريب"
+    },
+    "role": {
+      "en": "Runs staff screening, onboarding, and the security awareness training programs.",
+      "ar": "يتولى فحص الموظفين والتهيئة وبرامج التدريب والتوعية الأمنية."
+    }
+  },
+  {
+    "key": "procure",
+    "name": {
+      "en": "Procurement & Vendor Manager",
+      "ar": "مدير المشتريات والموردين"
+    },
+    "short": {
+      "en": "Procurement",
+      "ar": "المشتريات"
+    },
+    "role": {
+      "en": "Owns supplier contracts, security clauses, and ongoing supplier performance reviews.",
+      "ar": "يتولى عقود الموردين وبنود الأمن ومراجعة أداء الموردين بشكل دوري."
+    }
+  },
+  {
+    "key": "compliance",
+    "name": {
+      "en": "Risk & Compliance Manager",
+      "ar": "مدير المخاطر والامتثال"
+    },
+    "short": {
+      "en": "Risk & Compliance",
+      "ar": "المخاطر والامتثال"
+    },
+    "role": {
+      "en": "Sets risk criteria, tracks regulatory obligations, and handles reporting to aviation authorities.",
+      "ar": "يضع معايير المخاطر ويتابع الالتزامات التنظيمية ويتولى الإبلاغ لجهات الطيران."
+    }
+  },
+  {
+    "key": "appdev",
+    "name": {
+      "en": "Application Development Manager",
+      "ar": "مدير تطوير التطبيقات"
+    },
+    "short": {
+      "en": "App Development",
+      "ar": "تطوير التطبيقات"
+    },
+    "role": {
+      "en": "Leads software development, code reviews, and access to source code.",
+      "ar": "يقود تطوير البرمجيات ومراجعة الشيفرة والتحكم في الوصول إلى الشيفرة المصدرية."
+    }
+  },
+  {
+    "key": "avionics",
+    "name": {
+      "en": "Aircraft Systems Engineering Manager",
+      "ar": "مدير هندسة أنظمة الطائرات"
+    },
+    "short": {
+      "en": "Aircraft Systems",
+      "ar": "أنظمة الطائرات"
+    },
+    "role": {
+      "en": "Maintains avionics and cabin systems and controls software loading on aircraft.",
+      "ar": "يتولى صيانة أنظمة الطائرة الإلكترونية وأنظمة الكابينة ويتحكم في تحميل البرمجيات."
+    }
+  },
+  {
+    "key": "dpo",
+    "name": {
+      "en": "Data Protection Officer",
+      "ar": "مسؤول حماية البيانات"
+    },
+    "short": {
+      "en": "Data Protection",
+      "ar": "حماية البيانات"
+    },
+    "role": {
+      "en": "Protects passenger and employee personal data, including retention, masking, and handling rules.",
+      "ar": "يحمي البيانات الشخصية للمسافرين والموظفين، ويشمل ذلك الاحتفاظ والإخفاء وقواعد التعامل."
+    }
+  },
+  {
+    "key": "airops",
+    "name": {
+      "en": "Airport Operations Manager",
+      "ar": "مدير عمليات المطار"
+    },
+    "short": {
+      "en": "Airport Operations",
+      "ar": "عمليات المطار"
+    },
+    "role": {
+      "en": "Runs check-in, boarding, and gate operations, including kiosks and manual fallback procedures.",
+      "ar": "يدير إجراءات التسجيل والصعود والبوابات، بما فيها أكشاك الخدمة الذاتية والإجراءات اليدوية البديلة."
     }
   }
 ]
