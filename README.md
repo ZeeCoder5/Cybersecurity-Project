@@ -1,5 +1,5 @@
 # Cybersecurity-Project
-An English/Arabic cybersecurity audit checklist for an EgyptAir class role-play.
+An English/Arabic cybersecurity audit checklist for an EgyptAir class role-play
 
 ## Publish
 
