@@ -182,6 +182,8 @@ const resultIcons = {
   gap:'<path d="M12 4 2.5 20h19Z"/><path d="M12 10v4.5M12 17.5v.5"/>'
 };
 const followOf = item => item.follow ?? '';
+// An item counts as completed once it has a result; a gap also needs both notes written, so it stays in view while they are filled in.
+const isDone = item => item.outcome === 'pass' || (item.outcome === 'gap' && !!String(item.gapText ?? '').trim() && !!String(followOf(item)).trim());
 function resultBar(item) {
   const buttons = ['pass','gap'].map(key => `<button type="button" class="res res-${key}" data-action="result" data-id="${escape(item.id)}" data-value="${key}"
     aria-pressed="${item.outcome === key}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${resultIcons[key]}</svg>${t(key)}</button>`).join('');
@@ -259,7 +261,7 @@ function showPlan() {
 
 // Brief look at everything already marked done, with a way to take an item back out of that list.
 function showDone() {
-  const done = state.items.filter(item => item.outcome).sort(byPriority);
+  const done = state.items.filter(isDone).sort(byPriority);
   dialog(t('doneTitle'), `<div class="dialog-content done-list">${done.map(item => `<article class="done-row done-${item.outcome}">
       <div class="panel-top"><span class="lamp" aria-hidden="true"></span><span class="lamp-text">${t(item.outcome === 'pass' ? 'passLamp' : 'gapLamp')}</span><span class="panel-id"><bdi>${escape(item.id)}</bdi></span></div>
       <p>${localized(item.question)}</p>
@@ -462,7 +464,7 @@ function render() {
   if (items.some(item => domainKeyOf(item) === 'other')) known.push(otherDomain());
   const groups = known.map(domain => {
     const all = items.filter(item => domainKeyOf(item) === domain.key);
-    return {domain, all, shown:all.filter(item => !state.hide || !item.outcome)};
+    return {domain, all, shown:all.filter(item => !state.hide || !isDone(item))};
   }).filter(group => group.all.length);
   state.selected = state.selected.filter(key => groups.some(group => group.domain.key === key));
   const chosen = groups.filter(group => (!state.selected.length || state.selected.includes(group.domain.key)) && group.shown.length);
@@ -481,7 +483,7 @@ function render() {
         <span class="lcd" aria-live="polite">&gt; ${t(sortKey)}</span></div>
       <div class="tool"><span class="tool-name">${t('hide')}</span><div class="sort-rig"><i class="lamp-dot ${state.hide ? 'on' : ''}"></i>
         <button type="button" class="toggle ${state.hide ? 'up' : ''}" data-action="hide" role="switch" aria-checked="${state.hide}" aria-label="${t('hide')}"><i></i></button>
-        <button type="button" class="peek" data-action="done" aria-label="${t('doneBtn')}" title="${t('doneBtn')}"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>${items.filter(item => item.outcome).length}</b></button></div></div>
+        <button type="button" class="peek" data-action="done" aria-label="${t('doneBtn')}" title="${t('doneBtn')}"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>${items.filter(isDone).length}</b></button></div></div>
       <button type="button" class="notebook" data-action="plan"><svg viewBox="0 0 40 48" aria-hidden="true" focusable="false"><rect x="6" y="3" width="30" height="42" rx="3" fill="#1d4f91" stroke="#0a1a2e" stroke-width="2"/><rect x="11" y="9" width="21" height="14" rx="1.5" fill="#fdfaf0"/><path d="M14 14h15M14 18h10" stroke="#8a93a0" stroke-width="1.4"/><g fill="#d7dee8" stroke="#0a1a2e" stroke-width="1.2"><circle cx="6" cy="10" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="6" cy="28" r="2.4"/><circle cx="6" cy="37" r="2.4"/></g></svg>
         <span class="nb-text">${t('plan')}</span><span class="nb-count">${teamGaps.length}</span></button>
 </div></div>
@@ -644,7 +646,9 @@ document.addEventListener('click', event => {
       // Drops the item's standard remedy into the follow-up box; existing text is kept above it.
       const box = control.closest('.field').querySelector('textarea'), std = localized(item.remedy);
       if (!box.value.includes(std)) box.value = box.value.trim() ? box.value.trim() + '\n\n' + std : std;
-      item.follow = box.value.trim(); persist(); box.focus(); break;
+      const was = isDone(item); item.follow = box.value.trim();
+      if (state.hide && !was && isDone(item)) { flipId = item.id; save(); } else { persist(); box.focus(); }
+      break;
     }
     case 'reopen': item.outcome = undefined; flipId = item.id; save(); showDone(); break;
     case 'sortset': state.sort = state.sort === control.dataset.value ? 'flow' : control.dataset.value; animateCards = true; refocus = `button[data-value="${control.dataset.value}"]`; save(); break;
@@ -701,7 +705,11 @@ document.addEventListener('change',event=>{
   if (box.dataset.gap) {
     // Notes save quietly so typing is never interrupted by a rerender.
     const note = state.items.find(candidate => candidate.id === box.dataset.id);
-    if (note) { note[box.dataset.gap] = box.value.trim(); persist(); }
+    if (note) {
+      const was = isDone(note); note[box.dataset.gap] = box.value.trim();
+      // With completed items hidden, an item leaves the list the moment its second note is filled in.
+      if (state.hide && was !== isDone(note)) { flipId = note.id; save(); } else persist();
+    }
     return;
   }
   if (box.dataset.evidence !== undefined) {
