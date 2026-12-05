@@ -698,132 +698,6 @@
   },
   {
     "id": "AV-12",
-    "domainKey": "vendor",
-    "risk": "high",
-    "days": 90,
-    "title": {
-      "en": "Set and verify cybersecurity requirements for suppliers that support critical airline systems.",
-      "ar": "تحديد متطلبات الأمن السيبراني للموردين الذين يدعمون أنظمة الطيران الحرجة والتحقق منها."
-    },
-    "question": {
-      "en": "Do you require suppliers that support critical airline systems to follow specific cybersecurity standards or safeguards, and do you check that they meet those requirements?",
-      "ar": "هل تُلزمون الموردين الذين يدعمون أنظمة شركة الطيران الحرجة باتباع معايير أو ضوابط أمن سيبراني محددة، وهل تتحققون من استيفائهم لهذه المتطلبات؟"
-    },
-    "example": {
-      "en": "Say a supplier runs your baggage tracking system. What cybersecurity requirements do you include in their contract? For example, do you specify a standard they must follow or require them to encrypt data when it’s stored or shared?",
-      "ar": "لنفترض أن أحد الموردين يشغّل نظام تتبّع الأمتعة لديكم. ما متطلبات الأمن السيبراني التي تضمّنونها عقده؟ على سبيل المثال، هل تحددون معيارًا يجب اتباعه أو تشترطون تشفير البيانات عند تخزينها أو مشاركتها؟"
-    },
-    "why": {
-      "en": "A weakness in a supplier's systems could expose shared data or disrupt airline services, even when EgyptAir's own safeguards are working.",
-      "ar": "قد يعرّض الضعف في أنظمة المورد البيانات المشتركة للخطر أو يعطل خدمات الطيران، حتى عندما تكون ضوابط مصر للطيران نفسها فعّالة."
-    },
-    "standard": {
-      "name": {
-        "en": "ICAO Annex 17",
-        "ar": "ملحق الإيكاو 17"
-      },
-      "clause": "4.9.2 (Recommended Practice)",
-      "excerpt": {
-        "en": "Each Contracting State should ensure that the measures implemented protect, as appropriate, the confidentiality, integrity and availability of the identified critical systems and/or data. The measures should include, inter alia, security by design, supply chain security, network separation, and the protection and/or limitation of any remote access capabilities, as appropriate and in accordance with the risk assessment carried out by its relevant national authorities.",
-        "ar": "Each Contracting State should ensure that the measures implemented protect, as appropriate, the confidentiality, integrity and availability of the identified critical systems and/or data. The measures should include, inter alia, security by design, supply chain security, network separation, and the protection and/or limitation of any remote access capabilities, as appropriate and in accordance with the risk assessment carried out by its relevant national authorities."
-      },
-      "type": "unverified",
-      "url": "https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20Cyber%20security%20Workshop%20and%20TTX/5-Presentations/SP03-Setting_Cyber_Scene.pdf",
-      "publicationUrl": "",
-      "summary": {
-        "en": "Protect the confidentiality, integrity and availability of critical systems and data.",
-        "ar": "حماية سرية الأنظمة والبيانات الحرجة وسلامتها وإتاحتها."
-      }
-    },
-    "auditor": "zaina",
-    "verify": {
-      "en": "Select one supplier that supports a critical airline system and check that its contract specifies cybersecurity safeguards related to the service it provides.",
-      "ar": "اختر موردًا واحدًا يدعم نظامًا حرجًا للطيران وتحقق من أن عقده ينص على ضوابط الأمن السيبراني المتعلقة بالخدمة التي يقدمها."
-    },
-    "remedy": {
-      "en": "Define safeguards for each critical supplier and include them in the contract and specify what evidence the supplier must provide and how often. Assign an EgyptAir owner to review that evidence. If a safeguard is missing, agree on a correction deadline with the supplier and verify the fix before closing the issue.",
-      "ar": "حدد ضوابط الحماية لكل مورد حرج وضمّنها في العقد، وحدد الأدلة التي يجب أن يقدمها المورد ومدى تكرارها. كلّف مالكًا من مصر للطيران بمراجعة تلك الأدلة. وإذا كان أحد الضوابط مفقودًا، فاتفق مع المورد على مهلة للتصحيح وتحقق من الإصلاح قبل إغلاق المسألة."
-    },
-    "evidence": {
-      "en": [
-        "Supplier contract or security agreement",
-        "Incident reporting terms: what, to whom and by when",
-        "Current incident contact details for both parties"
-      ],
-      "ar": [
-        "عقد المورّد أو اتفاقية الأمن",
-        "شروط الإبلاغ عن الحوادث: ماذا ولمن ومتى",
-        "بيانات جهات الاتصال الحالية للحوادث لدى الطرفين"
-      ]
-    }
-  },
-  {
-    "id": "AV-13",
-    "domainKey": "vendor",
-    "risk": "medium",
-    "days": 14,
-    "title": {
-      "en": "Securely remove supplier access when a contract ends",
-      "ar": "إلغاء وصول المورد بأمان عند انتهاء العقد"
-    },
-    "question": {
-      "en": "Does EgyptAir have a process to ensure that all access granted to suppliers and third parties is promptly revoked when their contracts end or their services are no longer required?",
-      "ar": "هل لدى مصر للطيران إجراء يضمن إلغاء كل صلاحيات الوصول الممنوحة للموردين والأطراف الخارجية فور انتهاء عقودهم أو انتفاء الحاجة إلى خدماتهم؟"
-    },
-    "example": {
-      "en": "For example, when an IT supplier's contract ends, are their VPN accounts, system accounts, remote access permissions, API keys, and physical access cards revoked?",
-      "ar": "على سبيل المثال، عند انتهاء عقد مورد خدمات تقنية، هل تُلغى حسابات الـVPN وحسابات الأنظمة وصلاحيات الوصول عن بُعد ومفاتيح الـAPI وبطاقات الدخول المادي الخاصة به؟"
-    },
-    "why": {
-      "en": "Its implementation requires coordination between procurement, IT, and relevant departments to identify and revoke all supplier access properly.",
-      "ar": "يتطلب تنفيذه تنسيقًا بين المشتريات وتقنية المعلومات والإدارات المعنية لتحديد كل صلاحيات الموردين وإلغائها على الوجه الصحيح."
-    },
-    "standard": {
-      "name": {
-        "en": "NIST CSF 2.0",
-        "ar": "إطار الأمن السيبراني من NIST (الإصدار 2.0)"
-      },
-      "clause": "PR.AA-05",
-      "excerpt": {
-        "en": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
-        "ar": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties"
-      },
-      "type": "verified",
-      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
-      "publicationUrl": "",
-      "summary": {
-        "en": "Define, enforce and review access permissions using least privilege.",
-        "ar": "تحديد صلاحيات الوصول وتطبيقها ومراجعتها وفق مبدأ أقل قدر من الصلاحيات."
-      },
-      "also": {
-        "en": "ISO/IEC 27002:2022 – 5.18 Access rights",
-        "ar": "ISO/IEC 27002:2022 – 5.18 حقوق الوصول"
-      }
-    },
-    "auditor": "jana",
-    "verify": {
-      "en": "Request the third-party access termination procedure. Review records of recently terminated supplier contracts. Check whether their system accounts, VPN access, and access cards were revoked. Verify that access removal was completed and documented.",
-      "ar": "اطلب إجراء إنهاء وصول الأطراف الخارجية. راجع سجلات العقود التي أُنهيت مؤخرًا مع الموردين. تحقق من سحب حسابات أنظمتهم ووصولهم عبر VPN وبطاقات دخولهم. تحقق من إتمام إزالة الوصول وتوثيقها."
-    },
-    "evidence": {
-      "en": [
-        "Third-party access termination procedure",
-        "Records of recently terminated supplier contracts",
-        "Evidence that accounts, VPN access, and access cards were revoked"
-      ],
-      "ar": [
-        "إجراء إنهاء وصول الأطراف الخارجية",
-        "سجلات عقود الموردين التي انتهت مؤخرًا",
-        "دليل إلغاء الحسابات والوصول عبر VPN وبطاقات الدخول"
-      ]
-    },
-    "remedy": {
-      "en": "Establish a formal supplier offboarding procedure. Revoke all supplier access when contracts end. Include system accounts, remote access, credentials, and physical access. Maintain records confirming access removal.",
-      "ar": "ضع إجراءً رسميًا لإنهاء تعامل الموردين. اسحب جميع صلاحيات الوصول الممنوحة للمورد عند انتهاء العقد، بما يشمل حسابات الأنظمة والوصول عن بُعد وبيانات الاعتماد والوصول المادي. احتفظ بسجلات تؤكد إزالة الوصول."
-    }
-  },
-  {
-    "id": "AV-14",
     "domainKey": "access",
     "risk": "medium",
     "days": 180,
@@ -890,66 +764,7 @@
     }
   },
   {
-    "id": "AV-15",
-    "domainKey": "access",
-    "risk": "high",
-    "days": 0,
-    "title": {
-      "en": "Verify a new employee’s identity before creating their account.",
-      "ar": "التحقق من هوية الموظف الجديد قبل إنشاء حسابه."
-    },
-    "question": {
-      "en": "Before creating an account for a critical airline system, how do you verify the employee’s identity?",
-      "ar": "قبل إنشاء حساب على نظام حرج في شركة الطيران، كيف تتحققون من هوية الموظف؟"
-    },
-    "example": {
-      "en": "Suppose someone emails IT saying, 'I just joined EgyptAir's airport operations team and need an account.' How would IT check that the person is who they say they are before creating the account?",
-      "ar": "لنفترض أن شخصًا أرسل بريدًا إلى قسم تقنية المعلومات يقول فيه: «انضممت للتو إلى فريق عمليات المطار في مصر للطيران وأحتاج إلى حساب». كيف سيتحقق القسم من أن هذا الشخص هو من يدّعي قبل إنشاء الحساب؟"
-    },
-    "why": {
-      "en": "If an account is issued to the wrong person, that person could gain access under another employee's identity and perform malicious acts or gain access to sensitive information.",
-      "ar": "إذا صدر حساب لشخص غير صحيح، فقد يتمكن هذا الشخص من الوصول بهوية موظف آخر وتنفيذ أعمال خبيثة أو الاطلاع على معلومات حساسة."
-    },
-    "standard": {
-      "name": {
-        "en": "NIST CSF 2.0",
-        "ar": "إطار الأمن السيبراني من NIST (الإصدار 2.0)"
-      },
-      "clause": "PR.AA-02",
-      "excerpt": {
-        "en": "Identities are proofed and bound to credentials based on the context of interactions",
-        "ar": "Identities are proofed and bound to credentials based on the context of interactions"
-      },
-      "type": "unverified",
-      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
-      "publicationUrl": "",
-      "summary": {
-        "en": "Verify who a person is before binding them to credentials.",
-        "ar": "التحقق من هوية الشخص قبل ربطه ببيانات الدخول."
-      }
-    },
-    "auditor": "zaina",
-    "verify": {
-      "en": "Ask for an example of an identity check during onboarding. Ask how IT is informed of the result of the identity check from HR.",
-      "ar": "اطلب مثالًا على التحقق من الهوية أثناء الانضمام. اسأل كيف يُبلَّغ قسم تقنية المعلومات بنتيجة التحقق من الهوية من الموارد البشرية."
-    },
-    "remedy": {
-      "en": "If the identity of an active account's owner is uncertain, suspend access until HR verifies the employee's identity. Update the onboarding process so IT creates the account only after HR confirms the identity check. Give the verified employee the enrollment instructions directly through a verified contact method.",
-      "ar": "إذا كانت هوية صاحب حساب نشط غير مؤكدة، فعلّق الوصول إلى أن تتحقق الموارد البشرية من هوية الموظف. حدّث عملية الانضمام بحيث ينشئ قسم تقنية المعلومات الحساب فقط بعد أن تؤكد الموارد البشرية إتمام التحقق من الهوية. زوّد الموظف الذي جرى التحقق منه بتعليمات التسجيل مباشرة عبر وسيلة اتصال موثقة."
-    },
-    "evidence": {
-      "en": [
-        "Verified HR record used to create an account",
-        "Identity tool entry showing credential registration tied to the account"
-      ],
-      "ar": [
-        "سجل موارد بشرية موثّق استُخدم لإنشاء حساب",
-        "بند في أداة الهوية يُظهر ربط تسجيل بيانات الاعتماد بالحساب"
-      ]
-    }
-  },
-  {
-    "id": "AV-16",
+    "id": "AV-13",
     "domainKey": "access",
     "risk": "medium",
     "days": 90,
@@ -1012,7 +827,7 @@
     }
   },
   {
-    "id": "AV-17",
+    "id": "AV-14",
     "domainKey": "access",
     "risk": "high",
     "days": 14,
@@ -1071,7 +886,7 @@
     }
   },
   {
-    "id": "AV-18",
+    "id": "AV-15",
     "domainKey": "access",
     "risk": "high",
     "days": 14,
@@ -1130,7 +945,7 @@
     }
   },
   {
-    "id": "AV-19",
+    "id": "AV-16",
     "domainKey": "access",
     "risk": "high",
     "days": 14,
@@ -1189,7 +1004,7 @@
     }
   },
   {
-    "id": "AV-20",
+    "id": "AV-17",
     "domainKey": "access",
     "risk": "high",
     "days": 14,
@@ -1251,7 +1066,7 @@
     }
   },
   {
-    "id": "AV-21",
+    "id": "AV-18",
     "domainKey": "access",
     "risk": "high",
     "days": 0,
@@ -1310,7 +1125,7 @@
     }
   },
   {
-    "id": "AV-22",
+    "id": "AV-19",
     "domainKey": "access",
     "risk": "high",
     "days": 14,
@@ -1375,7 +1190,7 @@
     }
   },
   {
-    "id": "AV-23",
+    "id": "AV-20",
     "domainKey": "access",
     "risk": "high",
     "days": 0,
@@ -1440,7 +1255,7 @@
     }
   },
   {
-    "id": "AV-24",
+    "id": "AV-21",
     "domainKey": "training",
     "risk": "medium",
     "days": 180,
@@ -1501,25 +1316,25 @@
     }
   },
   {
-    "id": "AV-25",
+    "id": "AV-22",
     "domainKey": "training",
     "risk": "high",
     "days": 14,
     "title": {
-      "en": "Educate employees on how to safely handle, share, store, and dispose of sensitive company and passenger information",
-      "ar": "توعية الموظفين بكيفية التعامل الآمن مع معلومات الشركة والركاب الحساسة ومشاركتها وتخزينها والتخلص منها"
+      "en": "Educate employees on how to safely handle, share, and store sensitive company and passenger information",
+      "ar": "توعية الموظفين بكيفية التعامل الآمن مع معلومات الشركة والركاب الحساسة ومشاركتها وتخزينها"
     },
     "question": {
-      "en": "Does EgyptAir provide employees with clear guidance and training on how to securely handle, store, share, transfer, and dispose of sensitive company and passenger information?",
-      "ar": "هل توفّر مصر للطيران للموظفين إرشادات وتدريبًا واضحين حول كيفية التعامل الآمن مع معلومات الشركة والركاب الحساسة وتخزينها ومشاركتها ونقلها والتخلص منها؟"
+      "en": "Does EgyptAir provide employees with clear guidance and training on how to securely handle, store, share, and transfer sensitive company and passenger information?",
+      "ar": "هل توفّر مصر للطيران للموظفين إرشادات وتدريبًا واضحين حول كيفية التعامل الآمن مع معلومات الشركة والركاب الحساسة وتخزينها ومشاركتها ونقلها؟"
     },
     "example": {
-      "en": "Suppose an employee needs to share a passenger's passport copy with another department. Do they know which approved channel to use, who is authorized to receive it, and how to store or delete the copy once it is no longer needed?",
-      "ar": "لنفترض أن موظفًا يحتاج إلى مشاركة صورة جواز سفر أحد الركاب مع إدارة أخرى. هل يعرف القناة المعتمدة التي يستخدمها، ومن المصرّح له باستلامها، وكيف يخزّن النسخة أو يحذفها عندما لا تعود لازمة؟"
+      "en": "Suppose an employee needs to share a passenger's passport copy with another department. Do they know which approved channel to use, who is authorized to receive it, and how to store the copy securely?",
+      "ar": "لنفترض أن موظفًا يحتاج إلى مشاركة صورة جواز سفر أحد الركاب مع إدارة أخرى. هل يعرف القناة المعتمدة التي يستخدمها، ومن المصرّح له باستلامها، وكيف يخزّن النسخة بأمان؟"
     },
     "why": {
-      "en": "Employees must quickly understand how to securely handle, store, share, and dispose of sensitive information to reduce the risk of data breaches and unauthorized disclosure of passenger and company information.",
-      "ar": "يجب أن يفهم الموظفون بسرعة كيفية التعامل الآمن مع المعلومات الحساسة وتخزينها ومشاركتها والتخلص منها، لتقليل خطر اختراق البيانات والإفصاح غير المصرّح به عن معلومات الركاب والشركة."
+      "en": "Employees must quickly understand how to securely handle, store, and share sensitive information to reduce the risk of data breaches and unauthorized disclosure of passenger and company information.",
+      "ar": "يجب أن يفهم الموظفون بسرعة كيفية التعامل الآمن مع المعلومات الحساسة وتخزينها ومشاركتها، لتقليل خطر اختراق البيانات والإفصاح غير المصرّح به عن معلومات الركاب والشركة."
     },
     "standard": {
       "name": {
@@ -1542,90 +1357,28 @@
     },
     "auditor": "jana",
     "verify": {
-      "en": "Request the information-handling policy. Review training materials to confirm they cover secure storage, sharing, and disposal of sensitive information. Check employee training records. Ask a sample of employees how they securely handle sensitive information.",
-      "ar": "اطلب سياسة التعامل مع المعلومات وراجع المواد التدريبية للتأكد من أنها تغطي التخزين الآمن للمعلومات الحساسة ومشاركتها والتخلص منها. افحص سجلات تدريب الموظفين، واسأل عيّنة منهم عن كيفية تعاملهم الآمن مع المعلومات الحساسة."
+      "en": "Request the information-handling policy. Review training materials to confirm they cover secure storage and sharing of sensitive information. Check employee training records. Ask a sample of employees how they securely handle sensitive information.",
+      "ar": "اطلب سياسة التعامل مع المعلومات وراجع المواد التدريبية للتأكد من أنها تغطي التخزين الآمن للمعلومات الحساسة ومشاركتها. افحص سجلات تدريب الموظفين، واسأل عيّنة منهم عن كيفية تعاملهم الآمن مع المعلومات الحساسة."
     },
     "evidence": {
       "en": [
         "Information-handling policy",
-        "Training materials covering storage, sharing, and disposal",
+        "Training materials covering storage and sharing",
         "Employee training records"
       ],
       "ar": [
         "سياسة التعامل مع المعلومات",
-        "مواد تدريبية تغطي التخزين والمشاركة والتخلص",
+        "مواد تدريبية تغطي التخزين والمشاركة",
         "سجلات تدريب الموظفين"
       ]
     },
     "remedy": {
-      "en": "Establish clear rules for handling sensitive information. Train employees on secure storage, sharing, and disposal. Provide regular refresher training. Test employees' understanding of the procedures.",
-      "ar": "ضع قواعد واضحة للتعامل مع المعلومات الحساسة ودرّب الموظفين على تخزينها ومشاركتها والتخلص منها بأمان. وفّر تدريبًا تنشيطيًا دوريًا واختبر فهم الموظفين للإجراءات."
+      "en": "Establish clear rules for handling sensitive information. Train employees on secure storage and sharing. Provide regular refresher training. Test employees' understanding of the procedures.",
+      "ar": "ضع قواعد واضحة للتعامل مع المعلومات الحساسة ودرّب الموظفين على تخزينها ومشاركتها بأمان. وفّر تدريبًا تنشيطيًا دوريًا واختبر فهم الموظفين للإجراءات."
     }
   },
   {
-    "id": "AV-26",
-    "domainKey": "training",
-    "risk": "medium",
-    "days": 365,
-    "title": {
-      "en": "Repeat cybersecurity awareness training regularly to keep employees updated on new threats and reinforce safe practices",
-      "ar": "تكرار التدريب على الوعي بالأمن السيبراني بانتظام لإبقاء الموظفين على اطلاع بالتهديدات الجديدة وترسيخ الممارسات الآمنة"
-    },
-    "question": {
-      "en": "Does EgyptAir provide cybersecurity refresher training regularly and update its training materials to address new and emerging cyber threats?",
-      "ar": "هل توفّر مصر للطيران تدريبًا تنشيطيًا منتظمًا في الأمن السيبراني وتحدّث موادها التدريبية لتواكب التهديدات السيبرانية الجديدة والناشئة؟"
-    },
-    "example": {
-      "en": "For example, if new phishing techniques or ransomware threats emerge, does EgyptAir update its training materials and inform employees how to recognize and respond to them?",
-      "ar": "على سبيل المثال، إذا ظهرت أساليب تصيّد جديدة أو تهديدات فدية جديدة، فهل تحدّث مصر للطيران موادها التدريبية وتُعلم الموظفين بكيفية التعرف عليها والاستجابة لها؟"
-    },
-    "why": {
-      "en": "This is an ongoing improvement activity rather than an immediate corrective action. Training content can be reviewed and updated periodically, while important threat-related updates should still be communicated to employees when necessary.",
-      "ar": "هذا نشاط تحسين مستمر وليس إجراءً تصحيحيًا فوريًا. يمكن مراجعة المحتوى التدريبي وتحديثه دوريًا، مع إبلاغ الموظفين بالتحديثات المهمة المتعلقة بالتهديدات عند الحاجة."
-    },
-    "standard": {
-      "name": {
-        "en": "ISO/IEC 27002:2022",
-        "ar": "ISO/IEC 27002:2022"
-      },
-      "clause": "6.3",
-      "controlTitle": "Information security awareness, education and training",
-      "excerpt": {
-        "en": "To ensure personnel and relevant interested parties are aware of and fulfil their information security responsibilities",
-        "ar": "To ensure personnel and relevant interested parties are aware of and fulfil their information security responsibilities"
-      },
-      "type": "secondary",
-      "url": "https://www.educacao.pr.gov.br/sites/seed/files/documento/2025-08/sd_iso_27002_controles_seguranca_informacao.pdf",
-      "publicationUrl": "",
-      "summary": {
-        "en": "Give personnel appropriate security awareness, education and training, and keep it up to date.",
-        "ar": "تزويد العاملين بالتوعية والتعليم والتدريب المناسب في أمن المعلومات وإبقاؤه محدّثًا."
-      }
-    },
-    "auditor": "jana",
-    "verify": {
-      "en": "Request the cybersecurity training schedule. Review recent training materials for updates on new threats. Check employee attendance and training records. Ask employees about recent cybersecurity training.",
-      "ar": "اطلب جدول التدريب على الأمن السيبراني. راجع المواد التدريبية الحديثة للتأكد من تضمينها تحديثات عن التهديدات الجديدة. تحقق من حضور الموظفين وسجلات التدريب. اسأل الموظفين عن التدريب الأخير الذي تلقوه في الأمن السيبراني."
-    },
-    "evidence": {
-      "en": [
-        "Cybersecurity training schedule",
-        "Recent training materials with threat updates",
-        "Employee attendance and training records"
-      ],
-      "ar": [
-        "جدول التدريب في الأمن السيبراني",
-        "مواد تدريبية حديثة تتضمن تحديثات التهديدات",
-        "سجلات حضور الموظفين وتدريبهم"
-      ]
-    },
-    "remedy": {
-      "en": "Establish a regular refresher training schedule. Update training materials to cover new threats. Share important threat updates with employees. Test employees' understanding of the updated material.",
-      "ar": "ضع جدولًا منتظمًا للتدريب التنشيطي. حدّث المواد التدريبية لتغطي التهديدات الجديدة. شارك الموظفين التحديثات المهمة عن التهديدات. اختبر فهم الموظفين للمواد المحدّثة."
-    }
-  },
-  {
-    "id": "AV-27",
+    "id": "AV-23",
     "domainKey": "network",
     "risk": "high",
     "days": 14,
@@ -1690,7 +1443,7 @@
     }
   },
   {
-    "id": "AV-28",
+    "id": "AV-24",
     "domainKey": "network",
     "risk": "high",
     "days": 14,
@@ -1749,7 +1502,7 @@
     }
   },
   {
-    "id": "AV-29",
+    "id": "AV-25",
     "domainKey": "network",
     "risk": "medium",
     "days": 90,
@@ -1814,7 +1567,7 @@
     }
   },
   {
-    "id": "AV-30",
+    "id": "AV-26",
     "domainKey": "network",
     "risk": "high",
     "days": 14,
@@ -1875,7 +1628,7 @@
     }
   },
   {
-    "id": "AV-31",
+    "id": "AV-27",
     "domainKey": "aircraft",
     "risk": "high",
     "days": 14,
@@ -1934,7 +1687,7 @@
     }
   },
   {
-    "id": "AV-32",
+    "id": "AV-28",
     "domainKey": "aircraft",
     "risk": "high",
     "days": 14,
@@ -1994,7 +1747,7 @@
     }
   },
   {
-    "id": "AV-33",
+    "id": "AV-29",
     "domainKey": "application",
     "risk": "high",
     "days": 90,
@@ -2062,7 +1815,7 @@
     }
   },
   {
-    "id": "AV-34",
+    "id": "AV-30",
     "domainKey": "application",
     "risk": "high",
     "days": 0,
@@ -2124,7 +1877,7 @@
     }
   },
   {
-    "id": "AV-35",
+    "id": "AV-31",
     "domainKey": "application",
     "risk": "medium",
     "days": 90,
@@ -2184,7 +1937,7 @@
     }
   },
   {
-    "id": "AV-36",
+    "id": "AV-32",
     "domainKey": "data",
     "risk": "high",
     "days": 14,
@@ -2243,7 +1996,7 @@
     }
   },
   {
-    "id": "AV-37",
+    "id": "AV-33",
     "domainKey": "data",
     "risk": "high",
     "days": 14,
@@ -2306,7 +2059,7 @@
     }
   },
   {
-    "id": "AV-38",
+    "id": "AV-34",
     "domainKey": "data",
     "risk": "high",
     "days": 14,
@@ -2365,7 +2118,7 @@
     }
   },
   {
-    "id": "AV-39",
+    "id": "AV-35",
     "domainKey": "data",
     "risk": "high",
     "days": 0,
@@ -2425,7 +2178,7 @@
     }
   },
   {
-    "id": "AV-40",
+    "id": "AV-36",
     "domainKey": "data",
     "risk": "medium",
     "days": 90,
@@ -2490,7 +2243,7 @@
     }
   },
   {
-    "id": "AV-41",
+    "id": "AV-37",
     "domainKey": "data",
     "risk": "medium",
     "days": 180,
@@ -2552,7 +2305,7 @@
     }
   },
   {
-    "id": "AV-42",
+    "id": "AV-38",
     "domainKey": "data",
     "risk": "high",
     "days": 14,
@@ -2611,7 +2364,7 @@
     }
   },
   {
-    "id": "AV-43",
+    "id": "AV-39",
     "domainKey": "threat",
     "risk": "medium",
     "days": 180,
@@ -2670,7 +2423,7 @@
     }
   },
   {
-    "id": "AV-44",
+    "id": "AV-40",
     "domainKey": "threat",
     "risk": "medium",
     "days": 180,
@@ -2729,7 +2482,7 @@
     }
   },
   {
-    "id": "AV-45",
+    "id": "AV-41",
     "domainKey": "threat",
     "risk": "medium",
     "days": 90,
@@ -2788,7 +2541,7 @@
     }
   },
   {
-    "id": "AV-46",
+    "id": "AV-42",
     "domainKey": "threat",
     "risk": "high",
     "days": 14,
@@ -2847,7 +2600,7 @@
     }
   },
   {
-    "id": "AV-47",
+    "id": "AV-43",
     "domainKey": "incident",
     "risk": "high",
     "days": 14,
@@ -2912,73 +2665,7 @@
     }
   },
   {
-    "id": "AV-48",
-    "domainKey": "incident",
-    "risk": "medium",
-    "days": 90,
-    "title": {
-      "en": "Give all staff a simple, well-known way to report suspected security events quickly",
-      "ar": "منح جميع الموظفين وسيلة بسيطة ومعروفة للإبلاغ السريع عن الأحداث الأمنية المشتبه بها"
-    },
-    "question": {
-      "en": "Do all EgyptAir staff (office, airport, crew, and maintenance) know how to report a suspected security event, such as a phishing email or a lost device, and is there a time limit for reporting?",
-      "ar": "هل يعرف جميع موظفي مصر للطيران (في المكاتب والمطارات والطواقم والصيانة) كيف يبلّغون عن حدث أمني مشتبه به، مثل بريد تصيّد أو جهاز مفقود، وهل توجد مدة محددة للإبلاغ؟"
-    },
-    "example": {
-      "en": "“Say a gate agent at Cairo airport loses their access badge, or a pilot’s tablet starts acting strangely after connecting to hotel Wi-Fi. Do they know exactly who to tell and how, such as a phone number or a ‘Report phishing’ button? Do they feel safe reporting it even if it was their own mistake?”",
-      "ar": "«لنفترض أن موظف بوابة في مطار القاهرة فقد بطاقة دخوله، أو أن جهاز طيار لوحي بدأ يتصرف بغرابة بعد اتصاله بشبكة واي فاي في فندق. هل يعرفون بالضبط من يُبلَّغ وكيف، مثل رقم هاتف أو زر ‘الإبلاغ عن تصيّد’؟ وهل يشعرون بالأمان عند الإبلاغ حتى لو كان الخطأ خطأهم؟»"
-    },
-    "why": {
-      "en": "Staff are often the first to notice something wrong. Early reports let the security team act before an attack spreads. Aviation already relies on staff reporting safety issues without fear of blame (‘just culture’), and the same idea applies to cyber events.",
-      "ar": "الموظفون غالبًا أول من يلاحظ أن شيئًا ما خطأ. والبلاغات المبكرة تتيح لفريق الأمن التحرك قبل انتشار الهجوم. والطيران يعتمد أصلًا على إبلاغ الموظفين عن مشكلات السلامة دون خوف من اللوم (‘الثقافة العادلة’)، والفكرة نفسها تنطبق على الأحداث السيبرانية."
-    },
-    "standard": {
-      "name": {
-        "en": "NIST SP 800-53 Rev. 5",
-        "ar": "NIST SP 800-53 (المراجعة 5)"
-      },
-      "clause": "IR-6",
-      "excerpt": {
-        "en": "Require personnel to report suspected incidents to the organizational incident response capability within [Assignment: organization-defined time period]",
-        "ar": "Require personnel to report suspected incidents to the organizational incident response capability within [Assignment: organization-defined time period]"
-      },
-      "type": "verified",
-      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
-      "publicationUrl": "",
-      "controlTitle": "Incident Reporting",
-      "summary": {
-        "en": "Require staff to report suspected incidents within a set time.",
-        "ar": "إلزام الموظفين بالإبلاغ عن الحوادث المشتبه بها خلال مدة محددة."
-      },
-      "also": {
-        "en": "ISO/IEC 27002:2022 – 6.8 Information security event reporting",
-        "ar": "ISO/IEC 27002:2022 – 6.8 الإبلاغ عن أحداث أمن المعلومات"
-      }
-    },
-    "auditor": "fareed",
-    "verify": {
-      "en": "Ask what channels staff use to report events (hotline, \"report phishing\" button). Check that these are covered in training and available 24/7 at all stations.",
-      "ar": "اسأل عن القنوات التي يستخدمها الموظفون للإبلاغ عن الأحداث، مثل خط ساخن أو زر «الإبلاغ عن تصيّد». وتحقق من أنها مشمولة بالتدريب ومتاحة على مدار الساعة في جميع المحطات."
-    },
-    "evidence": {
-      "en": [
-        "List of reporting channels",
-        "Training material covering reporting",
-        "Proof of 24/7 availability at all stations"
-      ],
-      "ar": [
-        "قائمة قنوات الإبلاغ",
-        "مادة تدريبية تغطي الإبلاغ",
-        "دليل توفرها على مدار الساعة في جميع المحطات"
-      ]
-    },
-    "remedy": {
-      "en": "Set up simple 24/7 reporting channels and publish them to all staff. Set a reporting time limit and a no-blame approach for honest mistakes.",
-      "ar": "أنشئ قنوات إبلاغ بسيطة على مدار الساعة وانشرها على جميع الموظفين. وحدّد مهلة للإبلاغ واعتمد نهجًا خاليًا من اللوم تجاه الأخطاء الصادقة."
-    }
-  },
-  {
-    "id": "AV-49",
+    "id": "AV-44",
     "domainKey": "incident",
     "risk": "high",
     "days": 90,
@@ -3045,7 +2732,7 @@
     }
   },
   {
-    "id": "AV-50",
+    "id": "AV-45",
     "domainKey": "incident",
     "risk": "high",
     "days": 14,
