@@ -19,7 +19,6 @@ const strings = {
   findingsTitle:['Findings and required actions','النتائج والإجراءات المطلوبة'], accountTitle:['Accountability matrix','مصفوفة المساءلة'],
   stakeholderCol:['Stakeholder','الجهة المسؤولة'], itemsCol:['Items','البنود'], reviewedBy:['Reviewed by (CISO)','راجعه (رئيس أمن المعلومات)'], signDate:['Date','التاريخ'],
   reportNote:['Every action is assigned to a responsible stakeholder and linked to a recognized industry standard.','كل إجراء مسند إلى جهة مسؤولة ومرتبط بمعيار صناعي معتمد.'],
-  ownsItems: ['Accountable for these items', 'مسؤول عن هذه البنود'],
   noGaps:['No active gaps recorded.','لا توجد فجوات نشطة مسجّلة.'],
   empty:['No checklist items to show.','لا توجد بنود لعرضها.'], 
   hide:['Hide completed','إخفاء البنود المكتملة'], doneBtn:['View completed items','عرض البنود المكتملة'], doneTitle:['Completed items','البنود المكتملة'], reopen:['Mark uncompleted','إعادة فتح البند'], pasteStd:['Paste standard procedure','لصق الإجراء القياسي'], noneDone:['Nothing is marked complete yet.','لا توجد بنود مكتملة بعد.'], milky:['Meh, even Milky would understand it','عادي، حتى ميلكي هتفهمها'], details:['Justification','المبرر'],
@@ -692,18 +691,18 @@ function showInfo(item) {
 
 // Professional characters for each stakeholder, drawn like the auditor avatars but dressed for the job.
 const roleLooks = {
-  ciso:{skin:'#dfb48b',hair:'#4a4a52',jacket:'#1b2a4a',tie:'#c8283d',glasses:'square',extra:'pin'},
-  secmgr:{skin:'#f2d0ae',hair:'#3a2418',female:true,jacket:'#24406b',lanyard:true},
-  itadmin:{skin:'#ebc6a2',hair:'#2a1d16',jacket:'#2a9d8f',lanyard:true,extra:'headset',glasses:'round'},
-  analyst:{skin:'#f2d0ae',hair:'#2a1d16',female:true,hijab:true,scarf:'#5b6b8c',jacket:'#3a3f4b',glasses:'round'},
-  vendor:{skin:'#ebc6a2',hair:'#5a3b24',jacket:'#6b7280',tie:'#2a9d8f',extra:'visitor'},
-  hr:{skin:'#dfb48b',hair:'#5a2e1c',female:true,jacket:'#8a2f4a',lanyard:true},
-  procure:{skin:'#ebc6a2',hair:'#1f1712',jacket:'#5b4636',tie:'#d8b04a',extra:'clipboard',glasses:'square'},
-  compliance:{skin:'#f2d0ae',hair:'#6b6b73',female:true,jacket:'#22252d',extra:'pin'},
-  appdev:{skin:'#dfb48b',hair:'#2a1d16',jacket:'#4b5563',extra:'phones',glasses:'round',casual:true},
-  avionics:{skin:'#ebc6a2',hair:'#2a1d16',jacket:'#2f5fb0',extra:'hardhat',vest:true},
-  dpo:{skin:'#dfb48b',hair:'#8a8d93',jacket:'#2f3e5c',tie:'#6c5aa8',glasses:'square',extra:'lock'},
-  airops:{skin:'#f2d0ae',hair:'#2a1d16',female:true,jacket:'#17325c',extra:'uniform'}
+  ciso:{skin:'#dfb48b',hair:'#8d9199',hairStyle:'bald',beard:'goatee',rx:26,ry:30,brow:'thick',mouth:'neutral',jacket:'#1b2a4a',tie:'#c8283d',glasses:'square',extra:'pin'},
+  secmgr:{skin:'#f2d0ae',hair:'#4a2a1a',hairStyle:'bob',rx:23,ry:27,mouth:'smile',jacket:'#24406b',lanyard:true},
+  itadmin:{skin:'#b9825a',hair:'#17110d',hairStyle:'curly',beard:'stubble',rx:25,ry:28,brow:'thick',mouth:'grin',jacket:'#2a9d8f',lanyard:true,extra:'headset'},
+  analyst:{skin:'#8f5c3e',hair:'#120d0a',hairStyle:'buzz',beard:'goatee',rx:24,ry:29,mouth:'neutral',jacket:'#3a3f4b',glasses:'round'},
+  vendor:{skin:'#ebc6a2',hair:'#9a6b3c',hairStyle:'sidepart',beard:'mustache',rx:22,ry:29,mouth:'smile',jacket:'#6b7280',tie:'#2a9d8f',extra:'visitor'},
+  hr:{skin:'#e0b48a',hair:'#8a3b1e',hairStyle:'ponytail',rx:22,ry:27,mouth:'grin',jacket:'#8a2f4a',lanyard:true},
+  procure:{skin:'#e3bb93',hair:'#1f1712',hairStyle:'sidepart',beard:'beard',rx:25,ry:28,brow:'thick',mouth:'smile',jacket:'#5b4636',tie:'#d8b04a',extra:'clipboard',glasses:'square'},
+  compliance:{skin:'#f2d0ae',hair:'#1b1b22',hairStyle:'bun',rx:22,ry:28,mouth:'neutral',jacket:'#22252d',extra:'pin',glasses:'round'},
+  appdev:{skin:'#7b4d33',hair:'#0e0a08',hairStyle:'afro',rx:24,ry:27,mouth:'grin',jacket:'#4b5563',extra:'phones',casual:true},
+  avionics:{skin:'#d9a679',hair:'#4a3020',hairStyle:'hat',beard:'beard',rx:26,ry:29,brow:'thick',mouth:'smile',jacket:'#2f5fb0',extra:'hardhat',vest:true},
+  dpo:{skin:'#ebc6a2',hair:'#b9bdc6',hairStyle:'pixie',rx:21,ry:27,mouth:'smile',jacket:'#2f3e5c',glasses:'square',extra:'lock'},
+  airops:{skin:'#c68d5f',hair:'#1a1210',hairStyle:'cap',rx:22,ry:27,mouth:'grin',jacket:'#17325c',extra:'uniform'}
 };
 const roleExtras = {
   pin:'<circle cx="98" cy="128" r="5" fill="#d8b04a"/>',
@@ -714,14 +713,29 @@ const roleExtras = {
   headset:'<path d="M44 60C40 26 100 26 96 60" fill="none" stroke="#1f2937" stroke-width="3"/><rect x="38" y="57" width="8" height="15" rx="3" fill="#1f2937"/><path d="M42 72 53 85" stroke="#1f2937" stroke-width="2.5"/><circle cx="54" cy="86" r="3.2" fill="#1f2937"/>',
   uniform:'<path d="M57 104 70 124 83 104Z" fill="#c8283d"/><rect x="24" y="116" width="22" height="6" rx="1" fill="#d8b04a" transform="rotate(-20 35 119)"/><rect x="94" y="116" width="22" height="6" rx="1" fill="#d8b04a" transform="rotate(20 105 119)"/>'
 };
+const hairArt = {
+  bald:{back:() => '', front:c => `<path d="M46 64C43 52 45 44 50 41L51 62Z" fill="${c}"/><path d="M94 64C97 52 95 44 90 41L89 62Z" fill="${c}"/>`},
+  buzz:{back:() => '', front:c => `<path d="M46 56C43 30 97 30 94 56C88 43 52 43 46 56Z" fill="${c}"/>`},
+  sidepart:{back:() => '', front:c => `<path d="M45 58C39 25 101 21 95 58C93 46 82 38 66 40C56 42 49 49 45 58Z" fill="${c}"/><path d="M62 40C70 44 80 44 88 40" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>`},
+  curly:{back:() => '', front:c => [[48,50],[53,39],[63,33],[75,32],[86,37],[92,47],[70,38]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${c}"/>`).join('')},
+  afro:{back:c => `<circle cx="70" cy="50" r="38" fill="${c}"/>`, front:c => `<path d="M47 52C50 38 90 38 93 52C84 44 56 44 47 52Z" fill="${c}"/>`},
+  bob:{back:c => `<path d="M41 62C35 22 105 22 99 62L101 102C90 97 50 97 39 102Z" fill="${c}"/>`, front:c => `<path d="M44 60C48 30 94 30 96 54C86 48 62 42 44 60Z" fill="${c}"/>`},
+  ponytail:{back:c => `<path d="M92 40C122 44 124 84 108 114C108 88 100 72 92 62Z" fill="${c}"/><path d="M45 60C42 28 98 28 95 60Z" fill="${c}"/>`, front:c => `<path d="M45 56C50 36 92 36 95 56C82 46 60 44 45 56Z" fill="${c}"/>`},
+  bun:{back:c => `<circle cx="70" cy="21" r="12" fill="${c}"/><path d="M44 60C42 28 98 28 96 60Z" fill="${c}"/>`, front:c => `<path d="M46 56C50 36 90 36 94 56C84 44 58 44 46 56Z" fill="${c}"/><path d="M70 36V44" stroke="rgba(255,255,255,.2)" stroke-width="2"/>`},
+  pixie:{back:() => '', front:c => `<path d="M43 62C36 24 104 18 97 56C93 45 82 35 64 37C54 39 47 49 43 62Z" fill="${c}"/>`},
+  hat:{back:() => '', front:() => ''},
+  cap:{back:c => `<path d="M92 46C120 52 120 88 106 112C104 86 98 68 92 58Z" fill="${c}"/>`, front:() => `<path d="M44 50C44 20 96 20 96 50Z" fill="#17325c"/><path d="M46 50Q70 44 94 50L100 56Q70 62 40 56Z" fill="#0f2442"/><circle cx="70" cy="36" r="5" fill="#d8b04a"/>`}
+};
+const beardArt = {
+  beard:c => `<path d="M46 64C45 100 95 100 94 64C90 82 80 88 70 88C60 88 50 82 46 64Z" fill="${c}"/>`,
+  stubble:c => `<path d="M46 64C45 98 95 98 94 64C90 80 80 86 70 86C60 86 50 80 46 64Z" fill="${c}" opacity=".3"/>`,
+  goatee:c => `<path d="M60 80C61 94 79 94 80 80C76 85 64 85 60 80Z" fill="${c}"/>`,
+  mustache:c => `<path d="M57 74C63 69 68 73 70 74C72 73 77 69 83 74C78 79 72 77 70 76C68 77 62 79 57 74Z" fill="${c}"/>`
+};
+const mouths = {smile:'M62 77Q70 84 78 77', grin:'M60 75Q70 88 80 75Z', neutral:'M63 79Q70 80 77 79'};
 function roleFigure(key) {
-  const look = roleLooks[key] || roleLooks.itadmin, female = look.female, hijab = look.hijab;
-  const hair = hijab ? '' : female ? `<path d="M43 64C37 22 103 22 97 64L102 112C88 106 52 106 38 112Z" fill="${look.hair}"/>` : '';
-  const fringe = hijab ? '' : female
-    ? `<path d="M45 56C49 33 91 33 95 56C84 45 58 43 45 56Z" fill="${look.hair}"/>`
-    : `<path d="M45 58C42 28 98 28 95 58C90 44 50 44 45 58Z" fill="${look.hair}"/>`;
-  const scarf = hijab ? `<path d="M70 26C42 26 38 52 41 72C41 90 34 102 20 118C50 130 90 130 120 118C106 102 99 90 99 72C102 52 98 26 70 26Z" fill="${look.scarf}"/>` : '';
-  const neck = hijab ? '' : `<rect x="60" y="88" width="20" height="20" rx="8" fill="${look.skin}"/>`;
+  const look = roleLooks[key] || roleLooks.itadmin, rx = look.rx || 24, ry = look.ry || 28, ink = look.hair;
+  const art = hairArt[look.hairStyle] || hairArt.buzz;
   const frames = {round:'<circle cx="61" cy="63" r="8"/><circle cx="79" cy="63" r="8"/><path d="M69 63h2"/>', square:'<rect x="52" y="56" width="17" height="13" rx="3"/><rect x="71" y="56" width="17" height="13" rx="3"/><path d="M69 62h2"/>'};
   const glasses = look.glasses ? `<g fill="none" stroke="#1f2937" stroke-width="2">${frames[look.glasses]}</g>` : '';
   const inner = look.casual ? '' : `<path d="M57 102 70 124 83 102Z" fill="#fff"/><path d="M57 102 70 128 50 150M83 102 70 128 90 150" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2"/>`;
@@ -730,26 +744,27 @@ function roleFigure(key) {
   const lanyard = look.lanyard ? '<path d="M58 104 66 140M82 104 74 140" stroke="#c8283d" stroke-width="3"/><rect x="63" y="138" width="14" height="18" rx="2" fill="#fff" stroke="#9fb3c8"/><rect x="66" y="142" width="8" height="3" fill="#c8283d"/>' : '';
   const hardhat = look.extra === 'hardhat' ? '<path d="M42 50C42 20 98 20 98 50Z" fill="#f4f6f9" stroke="#c4cfdc"/><rect x="37" y="47" width="66" height="7" rx="3.5" fill="#e6ebf2" stroke="#c4cfdc"/><rect x="65" y="20" width="10" height="14" fill="#e6ebf2"/>' : '';
   const extra = look.extra === 'hardhat' ? '' : (roleExtras[look.extra] || '');
-  const behind = look.extra === 'phones' ? extra : '';
+  const brow = look.brow === 'thick' ? 4 : 2.4;
+  const beard = look.beard ? beardArt[look.beard](ink) : '';
+  const mouthColor = ['beard'].includes(look.beard) ? '#f1d4bd' : '#7a3b2e';
   return `<div class="person role-fig"><svg viewBox="0 0 140 170" focusable="false" aria-hidden="true">
-    ${hijab ? '' : hair}
+    ${art.back(ink)}
     <path d="M12 170C12 124 38 102 70 102C102 102 128 124 128 170Z" fill="${look.jacket}"/>
-    ${vest}${scarf}${neck}${inner}${tie}${lanyard}
-    ${face(look)}${fringe}
+    ${vest}<rect x="60" y="88" width="20" height="20" rx="8" fill="${look.skin}"/>${inner}${tie}${lanyard}
+    <circle cx="${70 - rx}" cy="64" r="5" fill="${look.skin}"/><circle cx="${70 + rx}" cy="64" r="5" fill="${look.skin}"/>
+    <ellipse cx="70" cy="62" rx="${rx}" ry="${ry}" fill="${look.skin}"/>${art.front(ink)}${beard}
+    <path d="M54 55q6-4 12 0M74 55q6-4 12 0" fill="none" stroke="${ink}" stroke-width="${brow}" stroke-linecap="round"/>
     <g fill="#1b2a3a"><circle cx="62" cy="64" r="2.6"/><circle cx="78" cy="64" r="2.6"/></g>${glasses}
-    <path d="M62 76Q70 83 78 76" fill="none" stroke="#7a3b2e" stroke-width="2.2" stroke-linecap="round"/>
-    ${hardhat}${look.extra === 'headset' ? extra : ''}${look.extra === 'headset' || look.extra === 'hardhat' ? '' : extra}
+    <path d="M70 66v7q-3 2-6 0" fill="none" stroke="rgba(90,50,30,.45)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="${mouths[look.mouth] || mouths.smile}" fill="${look.mouth === 'grin' ? '#fff' : 'none'}" stroke="${mouthColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${hardhat}${extra}
   </svg></div>`;
-  function face(l) { return `<ellipse cx="70" cy="62" rx="${hijab ? 18 : 24}" ry="${hijab ? 22 : 28}" fill="${l.skin}"/>`; }
 }
-function showOwner(key, fromId) {
+function showOwner(key) {
   const who = stakeholders.find(entry => entry.key === key);
   if (!who) return;
-  const mine = state.items.filter(item => item.owner === key);
-  const chips = mine.map(item => `<button type="button" class="id-chip ${item.id === fromId ? 'cur' : ''}" data-action="goto" data-id="${escape(item.id)}"><bdi>${escape(item.id)}</bdi></button>`).join('');
   dialog(t('responsible'), `<div class="owner-pop" data-owner="${escape(who.key)}"><div class="op-fig">${roleFigure(who.key)}</div>
-    <div class="op-body"><h3>${localized(who.name)}</h3><p>${localized(who.role)}</p>
-    <small class="op-label">${t('ownsItems')} (${mine.length})</small><div class="op-ids">${chips}</div></div></div>`, 'owner');
+    <div class="op-body"><h3>${localized(who.name)}</h3><p>${localized(who.role)}</p></div></div>`, 'owner');
 }
 
 function dialog(title, content, kind = '') {
@@ -777,7 +792,7 @@ document.addEventListener('click', event => {
     case 'lang': if (state.lang !== id) animateEntrance = true; state.lang = id; save(); break;
     case 'menu': setMenu(!filterOpen); break;
     case 'auditor': state.auditor = id; animateCards = true; refocus = `button[data-action="auditor"][data-id="${id}"]`; save(); break;
-    case 'owner': showOwner(control.dataset.key, id); break;
+    case 'owner': showOwner(control.dataset.key); break;
     case 'plan': showPlan(); break;
     case 'export': exportPlan(); break;
     case 'done': showDone(); break;

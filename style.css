@@ -2456,11 +2456,6 @@ button.stamp:focus-visible { outline:3px solid #ffd36b; outline-offset:3px; }
 .op-body { min-width:0; flex:1; }
 .op-body h3 { margin:0 0 6px; font-size:1.1rem; line-height:1.25; color:var(--ink); }
 .op-body p { margin:0 0 12px; line-height:1.5; color:#0b2a4a; }
-.op-label { display:block; margin-bottom:6px; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
-html[lang=ar] .op-label { letter-spacing:0; text-transform:none; }
-.op-ids { display:flex; flex-wrap:wrap; gap:6px; }
-.op-ids .id-chip.cur { background:var(--ink); color:#fff; border-color:var(--ink); }
-.op-ids .id-chip.cur:hover { background:var(--ink); }
 @media (max-width:520px) { .owner-pop { flex-direction:column; align-items:center; text-align:center; } .op-ids { justify-content:center; } }
 [data-owner=hr] { --ink:#8a2f4a; --ink-lt:#f3a9bf; }
 [data-owner=procure] { --ink:#7a5a2b; --ink-lt:#e8cf9a; }
