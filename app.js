@@ -19,6 +19,7 @@ const strings = {
   findingsTitle:['Findings and required actions','النتائج والإجراءات المطلوبة'], accountTitle:['Accountability matrix','مصفوفة المساءلة'],
   stakeholderCol:['Stakeholder','الجهة المسؤولة'], itemsCol:['Items','البنود'], reviewedBy:['Reviewed by (CISO)','راجعه (رئيس أمن المعلومات)'], signDate:['Date','التاريخ'],
   reportNote:['Every action is assigned to a responsible stakeholder and linked to a recognized industry standard.','كل إجراء مسند إلى جهة مسؤولة ومرتبط بمعيار صناعي معتمد.'],
+  whyRole: ['Why this role', 'لماذا هذا الدور'],
   noGaps:['No active gaps recorded.','لا توجد فجوات نشطة مسجّلة.'],
   empty:['No checklist items to show.','لا توجد بنود لعرضها.'], 
   hide:['Hide completed','إخفاء البنود المكتملة'], doneBtn:['View completed items','عرض البنود المكتملة'], doneTitle:['Completed items','البنود المكتملة'], reopen:['Mark uncompleted','إعادة فتح البند'], pasteStd:['Paste standard procedure','لصق الإجراء القياسي'], noneDone:['Nothing is marked complete yet.','لا توجد بنود مكتملة بعد.'], milky:['Meh, even Milky would understand it','عادي، حتى ميلكي هتفهمها'], details:['Justification','المبرر'],
@@ -691,14 +692,14 @@ function showInfo(item) {
 
 // Professional characters for each stakeholder, drawn like the auditor avatars but dressed for the job.
 const roleLooks = {
-  ciso:{skin:'#dfb48b',hair:'#8d9199',hairStyle:'bald',beard:'goatee',rx:26,ry:30,brow:'thick',mouth:'neutral',jacket:'#1b2a4a',tie:'#c8283d',glasses:'square',extra:'pin'},
+  ciso:{skin:'#dfb48b',hair:'#8d9199',hairStyle:'sidepart',beard:'goatee',rx:26,ry:30,brow:'thick',mouth:'neutral',jacket:'#1b2a4a',tie:'#c8283d',glasses:'square',extra:'pin'},
   secmgr:{skin:'#f2d0ae',hair:'#4a2a1a',hairStyle:'bob',rx:23,ry:27,mouth:'smile',jacket:'#24406b',lanyard:true},
   itadmin:{skin:'#b9825a',hair:'#17110d',hairStyle:'curly',beard:'stubble',rx:25,ry:28,brow:'thick',mouth:'grin',jacket:'#2a9d8f',lanyard:true,extra:'headset'},
   analyst:{skin:'#8f5c3e',hair:'#120d0a',hairStyle:'buzz',beard:'goatee',rx:24,ry:29,mouth:'neutral',jacket:'#3a3f4b',glasses:'round'},
   vendor:{skin:'#ebc6a2',hair:'#9a6b3c',hairStyle:'sidepart',beard:'mustache',rx:22,ry:29,mouth:'smile',jacket:'#6b7280',tie:'#2a9d8f',extra:'visitor'},
   hr:{skin:'#e0b48a',hair:'#8a3b1e',hairStyle:'ponytail',rx:22,ry:27,mouth:'grin',jacket:'#8a2f4a',lanyard:true},
   procure:{skin:'#e3bb93',hair:'#1f1712',hairStyle:'sidepart',beard:'beard',rx:25,ry:28,brow:'thick',mouth:'smile',jacket:'#5b4636',tie:'#d8b04a',extra:'clipboard',glasses:'square'},
-  compliance:{skin:'#f2d0ae',hair:'#1b1b22',hairStyle:'bun',rx:22,ry:28,mouth:'neutral',jacket:'#22252d',extra:'pin',glasses:'round'},
+  compliance:{skin:'#f2d0ae',hair:'#5a3322',hairStyle:'wavy',rx:22,ry:28,mouth:'neutral',jacket:'#22252d',extra:'pin',glasses:'round'},
   appdev:{skin:'#7b4d33',hair:'#0e0a08',hairStyle:'afro',rx:24,ry:27,mouth:'grin',jacket:'#4b5563',extra:'phones',casual:true},
   avionics:{skin:'#d9a679',hair:'#4a3020',hairStyle:'hat',beard:'beard',rx:26,ry:29,brow:'thick',mouth:'smile',jacket:'#2f5fb0',extra:'hardhat',vest:true},
   dpo:{skin:'#ebc6a2',hair:'#b9bdc6',hairStyle:'pixie',rx:21,ry:27,mouth:'smile',jacket:'#2f3e5c',glasses:'square',extra:'lock'},
@@ -713,16 +714,17 @@ const roleExtras = {
   headset:'<path d="M44 60C40 26 100 26 96 60" fill="none" stroke="#1f2937" stroke-width="3"/><rect x="38" y="57" width="8" height="15" rx="3" fill="#1f2937"/><path d="M42 72 53 85" stroke="#1f2937" stroke-width="2.5"/><circle cx="54" cy="86" r="3.2" fill="#1f2937"/>',
   uniform:'<path d="M57 104 70 124 83 104Z" fill="#c8283d"/><rect x="24" y="116" width="22" height="6" rx="1" fill="#d8b04a" transform="rotate(-20 35 119)"/><rect x="94" y="116" width="22" height="6" rx="1" fill="#d8b04a" transform="rotate(20 105 119)"/>'
 };
+const hairBase = c => `<path d="M44 60C37 14 103 14 96 60C94 50 90 45 83 43C75 40 63 40 55 43C49 46 45 50 44 60Z" fill="${c}"/>`;
 const hairArt = {
   bald:{back:() => '', front:c => `<path d="M46 64C43 52 45 44 50 41L51 62Z" fill="${c}"/><path d="M94 64C97 52 95 44 90 41L89 62Z" fill="${c}"/>`},
-  buzz:{back:() => '', front:c => `<path d="M46 56C43 30 97 30 94 56C88 43 52 43 46 56Z" fill="${c}"/>`},
-  sidepart:{back:() => '', front:c => `<path d="M45 58C39 25 101 21 95 58C93 46 82 38 66 40C56 42 49 49 45 58Z" fill="${c}"/><path d="M62 40C70 44 80 44 88 40" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>`},
+  buzz:{back:() => '', front:hairBase},
+  sidepart:{back:() => '', front:c => `<path d="M44 60C37 12 103 12 96 60C95 50 90 43 80 41C70 38 56 44 48 54C46 56 45 58 44 60Z" fill="${c}"/><path d="M60 32C72 27 84 30 89 40" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2.2" stroke-linecap="round"/>`},
   curly:{back:() => '', front:c => [[48,50],[53,39],[63,33],[75,32],[86,37],[92,47],[70,38]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${c}"/>`).join('')},
   afro:{back:c => `<circle cx="70" cy="50" r="38" fill="${c}"/>`, front:c => `<path d="M47 52C50 38 90 38 93 52C84 44 56 44 47 52Z" fill="${c}"/>`},
   bob:{back:c => `<path d="M41 62C35 22 105 22 99 62L101 102C90 97 50 97 39 102Z" fill="${c}"/>`, front:c => `<path d="M44 60C48 30 94 30 96 54C86 48 62 42 44 60Z" fill="${c}"/>`},
-  ponytail:{back:c => `<path d="M92 40C122 44 124 84 108 114C108 88 100 72 92 62Z" fill="${c}"/><path d="M45 60C42 28 98 28 95 60Z" fill="${c}"/>`, front:c => `<path d="M45 56C50 36 92 36 95 56C82 46 60 44 45 56Z" fill="${c}"/>`},
-  bun:{back:c => `<circle cx="70" cy="21" r="12" fill="${c}"/><path d="M44 60C42 28 98 28 96 60Z" fill="${c}"/>`, front:c => `<path d="M46 56C50 36 90 36 94 56C84 44 58 44 46 56Z" fill="${c}"/><path d="M70 36V44" stroke="rgba(255,255,255,.2)" stroke-width="2"/>`},
-  pixie:{back:() => '', front:c => `<path d="M43 62C36 24 104 18 97 56C93 45 82 35 64 37C54 39 47 49 43 62Z" fill="${c}"/>`},
+  ponytail:{back:c => `<path d="M92 40C122 44 124 84 108 114C108 88 100 72 92 62Z" fill="${c}"/>`, front:hairBase},
+  wavy:{back:c => `<path d="M40 60C34 18 106 18 100 60C108 76 106 92 100 100C96 108 86 106 82 98L58 98C54 106 44 108 40 100C34 92 32 76 40 60Z" fill="${c}"/>`, front:c => `<path d="M43 62C38 18 102 18 97 62C94 50 84 40 70 38C56 40 46 50 43 62Z" fill="${c}"/><path d="M70 38C62 42 52 50 46 60" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>`},
+  pixie:{back:() => '', front:c => `<path d="M42 62C33 14 107 10 98 58C96 48 90 40 78 38C62 34 48 44 42 62Z" fill="${c}"/>`},
   hat:{back:() => '', front:() => ''},
   cap:{back:c => `<path d="M92 46C120 52 120 88 106 112C104 86 98 68 92 58Z" fill="${c}"/>`, front:() => `<path d="M44 50C44 20 96 20 96 50Z" fill="#17325c"/><path d="M46 50Q70 44 94 50L100 56Q70 62 40 56Z" fill="#0f2442"/><circle cx="70" cy="36" r="5" fill="#d8b04a"/>`}
 };
@@ -760,11 +762,12 @@ function roleFigure(key) {
     ${hardhat}${extra}
   </svg></div>`;
 }
-function showOwner(key) {
+function showOwner(key, itemId) {
   const who = stakeholders.find(entry => entry.key === key);
   if (!who) return;
+  const why = (state.items.find(entry => entry.id === itemId) || {}).ownerWhy;
   dialog(t('responsible'), `<div class="owner-pop" data-owner="${escape(who.key)}"><div class="op-fig">${roleFigure(who.key)}</div>
-    <div class="op-body"><h3>${localized(who.name)}</h3><p>${localized(who.role)}</p></div></div>`, 'owner');
+    <div class="op-body"><h3>${localized(who.name)}</h3><p>${localized(who.role)}</p>${why ? `<div class="op-why"><small>${t('whyRole')}</small><p>${localized(why)}</p></div>` : ''}</div></div>`, 'owner');
 }
 
 function dialog(title, content, kind = '') {
@@ -792,7 +795,7 @@ document.addEventListener('click', event => {
     case 'lang': if (state.lang !== id) animateEntrance = true; state.lang = id; save(); break;
     case 'menu': setMenu(!filterOpen); break;
     case 'auditor': state.auditor = id; animateCards = true; refocus = `button[data-action="auditor"][data-id="${id}"]`; save(); break;
-    case 'owner': showOwner(control.dataset.key); break;
+    case 'owner': showOwner(control.dataset.key, id); break;
     case 'plan': showPlan(); break;
     case 'export': exportPlan(); break;
     case 'done': showDone(); break;
